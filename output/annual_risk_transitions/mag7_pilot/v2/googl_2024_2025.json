@@ -1,0 +1,1342 @@
+{
+  "generated_at_utc": "2026-12-06T13:13:04.674531+00:00",
+  "purpose": "mag7_annual_risk_transition_pilot_source",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/mag7_10k_pilot/GOOGL/0001652044-25-000014/original.htm",
+      "source_sha256": "1f30e9a9a5264f610bb55096c52d9730cdaba8bd5b7302149c679cf7c0bf7135",
+      "item_1a_word_count": 12344,
+      "segmented_factor_count": 28,
+      "filing": {
+        "company": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "cik": "0001652044",
+        "form": "10-K",
+        "filing_date": "2025-02-05",
+        "report_date": "2024-12-31",
+        "accession_number": "0001652044-25-000014"
+      }
+    },
+    "current": {
+      "source_path": "data/mag7_10k_pilot/GOOGL/0001652044-26-000018/original.htm",
+      "source_sha256": "46964d4f5b7b3fc7019b50782e4888f5cd676f6771d1d5342fd6e69c27cee56d",
+      "item_1a_word_count": 12583,
+      "segmented_factor_count": 28,
+      "filing": {
+        "company": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "cik": "0001652044",
+        "form": "10-K",
+        "filing_date": "2026-02-05",
+        "report_date": "2025-12-31",
+        "accession_number": "0001652044-26-000018"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "GOOGL",
+    "prior_filing": {
+      "company": "Alphabet Inc.",
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "form": "10-K",
+      "filing_date": "2025-02-05",
+      "report_date": "2024-12-31",
+      "accession_number": "0001652044-25-000014",
+      "document_url": "local:data/mag7_10k_pilot/GOOGL/0001652044-25-000014/original.htm"
+    },
+    "current_filing": {
+      "company": "Alphabet Inc.",
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "form": "10-K",
+      "filing_date": "2026-02-05",
+      "report_date": "2025-12-31",
+      "accession_number": "0001652044-26-000018",
+      "document_url": "local:data/mag7_10k_pilot/GOOGL/0001652044-26-000018/original.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 28,
+      "current_factor_count": 28,
+      "matched_factor_count": 27,
+      "unchanged_factor_count": 3,
+      "editorial_factor_count": 6,
+      "incremental_factor_count": 15,
+      "substantive_factor_count": 3,
+      "unclear_factor_count": 0,
+      "added_factor_count": 1,
+      "removed_factor_count": 1,
+      "prior_word_count": 12226,
+      "current_word_count": 12464,
+      "word_count_delta": 238,
+      "mean_match_score": 0.9749
+    },
+    "matched": [
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 1,
+          "category": "Risks Specific to our Company",
+          "heading": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers, a loss of partners, or new and existing technologies that block ads online and/or affect our ability to personalize ads could harm our business.",
+          "word_count": 300,
+          "sentence_count": 10,
+          "text_sha256": "46e498950a69e6f41f75e84794fa5bc0ae929781b14ebd80665122b82ae5003b",
+          "body_excerpt": "We generated more than 75% of total revenues from online advertising in 2024. Many of our advertisers, companies that distribute our products and services, digital publishers, and content providers can terminate their contracts with us at any time. These partners may not continue to do business with us if we do not create more value (such as increased numbers of users or customers, new sales leads, increased brand awareness, or more effective\nmonetization) than their available alternatives. Chan"
+        },
+        "current": {
+          "order": 1,
+          "category": "Risks Specific to our Company",
+          "heading": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers, a loss of partners, shifts in online advertising, new and evolving advertising formats, or new or existing technologies that block ads online or affect our ability to personalize ads could harm our business.",
+          "word_count": 330,
+          "sentence_count": 12,
+          "text_sha256": "87126e88704dd2bc8a5377600b052ed9065c780d3b7e26e571e94a32b142d129",
+          "body_excerpt": "We generated more than 70% of total revenues from online advertising in 2025. Many of our advertisers, companies that distribute our products and services, digital publishers, and content providers can terminate their contracts with us at any time. These partners may not continue to do business with us if we do not create more value (such as increased numbers of users or customers, new sales leads, increased brand awareness, or more effective monetization) than their available alternatives.\nWe b"
+        },
+        "similarity": {
+          "heading": 0.8656,
+          "body_token_cosine": 0.8683,
+          "match_score": 0.8669,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 30,
+          "relative_word_count_delta": 0.1
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 2,
+          "category": "Risks Specific to our Company",
+          "heading": "We face intense competition. If we do not continue to innovate and provide products and services that are useful to users, customers, and other partners, we may not remain competitive, which could harm our business, financial condition, and operating results.",
+          "word_count": 593,
+          "sentence_count": 23,
+          "text_sha256": "5d83df4e24c9581515c0b908130d718c5ef98199f6390f97f49899d8cf6eb630",
+          "body_excerpt": "Our business environment is rapidly evolving and intensely competitive. Our businesses face changing technologies, shifting user needs, and frequent introductions of rival products and services. To compete successfully, we must accurately anticipate technology developments and deliver innovative, relevant and useful products, services, and technologies in a timely manner. As our businesses evolve, the competitive pressure to innovate will encompass a wider range of products and services. We must"
+        },
+        "current": {
+          "order": 3,
+          "category": "Risks Specific to our Company",
+          "heading": "We face intense competition. If we do not continue to innovate and provide products and services that are useful to users, customers, and other partners, we may not remain competitive, which could harm our business, financial condition, and operating results.",
+          "word_count": 652,
+          "sentence_count": 23,
+          "text_sha256": "e9a2a72c1158175fab1357b7fce781112359f3d57fb19424a20456639d0af93e",
+          "body_excerpt": "Our business environment is rapidly evolving and intensely competitive. Our businesses face changing technologies, shifting user needs, and frequent introductions of rival products and services. To compete successfully, we must accurately anticipate technology developments and deliver innovative, relevant, and useful products, services, and technologies in a timely manner. For example, with the rise of AI in recent years, we have increasingly focused our investments in building powerful AI tools"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9708,
+          "match_score": 0.9854,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 59,
+          "relative_word_count_delta": 0.0995
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 3,
+          "category": "Risks Specific to our Company",
+          "heading": "Our ongoing investment in new businesses, products, services, and technologies is inherently risky, and could divert management attention and harm our business, financial condition, and operating results.",
+          "word_count": 670,
+          "sentence_count": 21,
+          "text_sha256": "07a99ab185a031535dfe10016e64fc4e099c7fb611ac840302c92db48d875a57",
+          "body_excerpt": "We have invested and expect to continue to invest in new businesses, products, services, and technologies in a wide range of industries beyond online advertising. The investments that we are making across our businesses, such\nas building AI capabilities into new and existing products and services, reflect our ongoing efforts to innovate and provide products and services that are helpful to users, advertisers, publishers, customers, and content providers. Our investments ultimately may not be com"
+        },
+        "current": {
+          "order": 2,
+          "category": "Risks Specific to our Company",
+          "heading": "Our increasing investment in new businesses, products, services, and technologies is inherently risky, and could divert management attention and harm our business, financial condition, and operating results.",
+          "word_count": 781,
+          "sentence_count": 24,
+          "text_sha256": "901f6d06f5be2e26c58728a315efe33ba2deac07274a25feba8bd377239dd7de",
+          "body_excerpt": "We have invested and expect to expand our investment in new businesses, products, services, and technologies in a wide range of industries beyond online advertising. The investments that we are making across our businesses - such as building AI-optimized infrastructure, including our custom TPUs, and integrating AI capabilities into new and existing products and services - reflect our ongoing efforts to innovate and provide products and services that are helpful to users, advertisers, publishers"
+        },
+        "similarity": {
+          "heading": 0.9723,
+          "body_token_cosine": 0.926,
+          "match_score": 0.9491,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 111,
+          "relative_word_count_delta": 0.1657
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 4,
+          "category": "Risks Specific to our Company",
+          "heading": "Our revenue growth rate could decline over time, and we may experience downward pressure on our operating margin in the future.",
+          "word_count": 334,
+          "sentence_count": 9,
+          "text_sha256": "b4c146ec06eced3d25b3fb90fa50060b69ebdeeff080938b97909b6217c65299",
+          "body_excerpt": "Our revenue growth rate could decline over time as a result of a number of factors, including changes in the devices and modalities used to access our products and services; changes in geographic mix; deceleration or declines in advertiser spending; competition; changes in customer usage and demand for our existing products and increasing demand for new technologies; decreases in the pricing of our products and services; ongoing product and policy changes; and shifts to lower priced products and"
+        },
+        "current": {
+          "order": 4,
+          "category": "Risks Specific to our Company",
+          "heading": "Our revenue growth rate could decline over time, and we may experience downward pressure on our operating margin in the future.",
+          "word_count": 313,
+          "sentence_count": 9,
+          "text_sha256": "84a4c685790427ddd98b1a3addce81963ff89748b273f2df64ba13f4c1c1740c",
+          "body_excerpt": "Our revenue growth rate could decline over time as a result of a number of factors, including changes in customer usage and demand for our existing products and increasing demand for competing technologies; changes in the devices and modalities used to access our products and services; changes in geographic mix; deceleration or declines in advertiser spending; competition; decreases in the pricing of our products and services; ongoing product and policy changes; and shifts to lower priced produc"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9392,
+          "match_score": 0.9696,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -21,
+          "relative_word_count_delta": -0.0629
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened"
+          ]
+        },
+        "prior": {
+          "order": 5,
+          "category": "Risks Specific to our Company",
+          "heading": "Our intellectual property rights are valuable, and any inability to protect them could reduce the value of our products, services, and brands as well as affect our ability to compete.",
+          "word_count": 364,
+          "sentence_count": 16,
+          "text_sha256": "3a98f46680dda65fda586916e60c80bf4261201363e1b363755e78d1e4cc8353",
+          "body_excerpt": "Our patents, trademarks, trade secrets, copyrights, and other intellectual property rights are important assets for us. Various events outside of our control pose a threat to our intellectual property rights, as well as to our products, services, and technologies. For example, effective intellectual property protection may not be available in every country in which our products and services are distributed or made available through the Internet. Also, the efforts we have taken to protect our pro"
+        },
+        "current": {
+          "order": 5,
+          "category": "Risks Specific to our Company",
+          "heading": "Our intellectual property rights are valuable, and any inability to protect them could reduce the value of our products, services, and brands as well as affect our ability to compete.",
+          "word_count": 301,
+          "sentence_count": 14,
+          "text_sha256": "75aeb8af8ae2a9524e41977af64c5bf61e6a98232a1d20b6c73bdd2a49c37be6",
+          "body_excerpt": "Our patents, trademarks, trade secrets, copyrights, and other intellectual property rights are important assets for us. Various events outside of our control pose a threat to our intellectual property rights, as well as to our products, services, and technologies. For example, effective intellectual property protection may not be available in every country in which our products and services are distributed or made available through the Internet. Also, the efforts we have taken and may take in th"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9381,
+          "match_score": 0.969,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -63,
+          "relative_word_count_delta": -0.1731
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 6,
+          "category": "Risks Specific to our Company",
+          "heading": "Our business depends on strong brands, and failing to maintain and enhance our brands would hurt our ability to expand our base of users, advertisers, customers, content providers, and other partners.",
+          "word_count": 223,
+          "sentence_count": 7,
+          "text_sha256": "80f19b5cee542fadb995559c826f845ba9f513a45029874026ac747e6207de28",
+          "body_excerpt": "Our strong brands have significantly contributed to the success of our business. Maintaining and enhancing the brands within Google Services, Google Cloud, and Other Bets increases our ability to enter new categories and launch new and innovative products and services that better serve the needs of our users, advertisers, customers, content providers, and other partners. Our brands have been, and may in the future be, negatively affected by a number of factors, including, among others, reputatio"
+        },
+        "current": {
+          "order": 6,
+          "category": "Risks Specific to our Company",
+          "heading": "Our business depends on strong brands, and failing to maintain and enhance our brands would hurt our ability to expand our base of users, advertisers, customers, content providers, and other partners.",
+          "word_count": 229,
+          "sentence_count": 7,
+          "text_sha256": "0af2aa5e9ba6ebd17c7debd8103872f5c3339d130da0243859b16f2af7816e5b",
+          "body_excerpt": "Our strong brands have significantly contributed to the success of our business. Maintaining and enhancing the brands within Google Services, Google Cloud, and Other Bets increases our ability to enter new categories and launch\nnew and innovative products and services that better serve the needs of our users, advertisers, customers, content providers, and other partners. Our brands have been, and may in the future be, harmed by a number of factors, including, among others, reputational issues, t"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9752,
+          "match_score": 0.9876,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 6,
+          "relative_word_count_delta": 0.0269
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 7,
+          "category": "Risks Specific to our Company",
+          "heading": "We face a number of manufacturing and supply chain risks that could harm our business, financial condition, and operating results.",
+          "word_count": 681,
+          "sentence_count": 20,
+          "text_sha256": "381d26cebf43d81f6f839d1a9a8e6b24974c5c4c2a65ae718c7f60015ba1d9be",
+          "body_excerpt": "We face a number of risks related to manufacturing and supply chain management, which could affect our ability to supply both our products and our services.\nWe rely on contract manufacturers to manufacture or assemble our devices as well as servers and networking equipment used in our technical infrastructure, certain components of which we may supply. We rely on third parties to supply components and distribute our products and services. Our business could be negatively affected if we are not a"
+        },
+        "current": {
+          "order": 7,
+          "category": "Risks Specific to our Company",
+          "heading": "We face a number of manufacturing and supply chain risks that could affect our ability to supply our products and services and harm our business, financial condition, and operating results.",
+          "word_count": 740,
+          "sentence_count": 25,
+          "text_sha256": "035e9fb80a4e4d232239f09a73f09febefc94a2630d9ec13511474aec0dd94e8",
+          "body_excerpt": "We rely on contract manufacturers to manufacture or assemble our devices as well as servers and networking equipment used in our technical infrastructure, certain components of which we may supply. We also rely on third parties to supply components and distribute our products and services. Our business could be harmed if we are not able to engage these companies with the necessary capabilities or capacity on reasonable terms, or if those we engage fail to meet their obligations (whether due to f"
+        },
+        "similarity": {
+          "heading": 0.8115,
+          "body_token_cosine": 0.896,
+          "match_score": 0.8537,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 59,
+          "relative_word_count_delta": 0.0866
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 8,
+          "category": "Risks Specific to our Company",
+          "heading": "Interruption to, interference with, or failure of our complex information technology and communications systems could hurt our ability to effectively provide our products and services, which could harm our reputation, financial condition, and operating results.",
+          "word_count": 327,
+          "sentence_count": 9,
+          "text_sha256": "2b18fcafd52d535f361517e1702880326cf965933e56d4a6ebd2027644fd7543",
+          "body_excerpt": "The availability of our products and services and fulfillment of our customer contracts depend on the continuing operation of our information technology and communications systems. Our systems are vulnerable to damage, interference, or interruption from modifications or upgrades, terrorist attacks, state-sponsored attacks, natural disasters or pandemics, geopolitical tensions or armed conflicts, export controls and sanctions, the effects of climate change (such as sea level rise, drought, floodi"
+        },
+        "current": {
+          "order": 8,
+          "category": "Risks Specific to our Company",
+          "heading": "Interruption to, interference with, or failure of our complex information technology and communications systems could hurt our ability to effectively provide our products and services, which could harm our reputation, financial condition, and operating results.",
+          "word_count": 306,
+          "sentence_count": 9,
+          "text_sha256": "4127903fb8393d905d6970dfd7ab532ac675f665732cf82da95d693761061f13",
+          "body_excerpt": "The availability of our products and services and fulfillment of our customer contracts depend on the continuing operation of our information technology and communications systems. Our systems are vulnerable to damage, interference, or interruption from modifications or upgrades, terrorist attacks, state-sponsored attacks, natural disasters or pandemics, geopolitical tensions or armed conflicts, export controls and sanctions, tariffs and non-tariff trade barriers, the effects of climate change, "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9579,
+          "match_score": 0.979,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -21,
+          "relative_word_count_delta": -0.0642
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 9,
+          "category": "Risks Specific to our Company",
+          "heading": "Our international operations expose us to additional risks that could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 385,
+          "sentence_count": 7,
+          "text_sha256": "c32c90eb43217a01199fc7a6ea9e31397579044b2082c868c1e0b2b699fa25bb",
+          "body_excerpt": "Our international operations are significant to our revenues and net income, and we plan to continue to grow internationally. International revenues accounted for approximately 51% of our consolidated revenues in 2024. In addition to risks described elsewhere in this section, our international operations expose us to other risks, including the following:\n•restrictions on foreign ownership and investments, and stringent foreign exchange controls that might prevent us from repatriating cash earned"
+        },
+        "current": {
+          "order": 9,
+          "category": "Risks Specific to our Company",
+          "heading": "Our international operations expose us to additional risks that could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 379,
+          "sentence_count": 7,
+          "text_sha256": "afe219dc1e1c3eb98aedb67e0927bdcc920f9f49feecc0514f0697dcf03dfe2c",
+          "body_excerpt": "Our international operations are significant to our revenues and net income, and we plan to continue growing internationally. International revenues accounted for approximately 52% of consolidated revenues in 2025. In addition to risks described elsewhere in this section, our international operations expose us to other risks, including:\n•restrictions on foreign ownership and investments, and stringent foreign exchange controls that might prevent us from repatriating cash earned in countries outs"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9915,
+          "match_score": 0.9957,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -6,
+          "relative_word_count_delta": -0.0156
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 10,
+          "category": "Risks Specific to our Company",
+          "heading": "We are exposed to fluctuations in the fair values of our investments and, in some instances, our financial statements incorporate inherently subjective valuation methodologies.",
+          "word_count": 208,
+          "sentence_count": 6,
+          "text_sha256": "ed8208458b85f6dd9db6c06d1bbeb8338b9da93f38ee21cd3ea440e5e56d3d73",
+          "body_excerpt": "The fair value of our debt and equity investments may in the future be, and certain investments have been in the past, negatively affected by liquidity, credit deterioration or losses, performance and financial results of the underlying entities, foreign exchange rates, changes in interest rates, the effect of new or changing regulations, the stock market in general, or other factors.\nWe measure certain of our non-marketable equity and debt securities, certain other instruments including stock-b"
+        },
+        "current": {
+          "order": 11,
+          "category": "Risks Specific to our Company",
+          "heading": "We are exposed to fluctuations in the fair values of our investments and, in some instances, our financial statements incorporate inherently subjective valuation methodologies.",
+          "word_count": 213,
+          "sentence_count": 7,
+          "text_sha256": "b8969e0f0a79034ed76f8f8ccc17dbbdce2211d824662b3407ecc1657a5db1b4",
+          "body_excerpt": "The fair value of our debt and equity investments may in the future be, and certain investments have been in the past, negatively affected by liquidity, credit deterioration or losses, performance and financial results of the underlying entities, foreign exchange rates, changes in interest rates, the effect of new or changing regulations, the stock market in general, or other factors. As a result of these factors, the value of our investments could significantly decline, which could harm our fin"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9421,
+          "match_score": 0.971,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 5,
+          "relative_word_count_delta": 0.024
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 11,
+          "category": "Risks Related to our Industry",
+          "heading": "People access our products and services through a variety of platforms and devices that continue to evolve with the advancement of technology and user preferences. If manufacturers and users do not widely adopt versions of our products and services developed for these interfaces, our business could be harmed.",
+          "word_count": 240,
+          "sentence_count": 9,
+          "text_sha256": "78687982cf29a9f27073df63a4487a24c3c3377ecd1be47d24ced438326e5295",
+          "body_excerpt": "People access our products and services through a growing variety of devices such as desktop computers, phones, laptops and tablets, video game consoles, voice-activated speakers, wearables (including virtual reality and augmented reality devices), automobiles, and television-streaming devices. Our products and services may be less popular on some interfaces. Each manufacturer or distributor may establish unique technical standards for its devices, and our products and services may not be availa"
+        },
+        "current": {
+          "order": 13,
+          "category": "Risks Related to our Industry",
+          "heading": "People access our products and services through a variety of platforms and devices that continue to evolve with the advancement of technology and user preferences. If manufacturers and users do not widely adopt versions of our products and services developed for these interfaces, our business could be harmed.",
+          "word_count": 247,
+          "sentence_count": 9,
+          "text_sha256": "c0dff388b7c3fcf66d194b9dcab8d98f6221b465904f8a4104a96107d741cdd1",
+          "body_excerpt": "While the modalities used to access information is evolving, people access our products and services through a growing variety of devices such as phones, laptops and tablets, video game consoles, voice-activated speakers, wearables (including virtual reality and augmented reality devices), automobiles, and television-streaming devices. Our products and services may be less popular on some interfaces. Each manufacturer or distributor may establish unique technical standards for its devices, and o"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9854,
+          "match_score": 0.9927,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 7,
+          "relative_word_count_delta": 0.0292
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 12,
+          "category": "Risks Related to our Industry",
+          "heading": "Issues in the development and use of AI may result in reputational harm and increased liability exposure.",
+          "word_count": 214,
+          "sentence_count": 6,
+          "text_sha256": "b8e5db69a49df3dbab66b3f014f4740650595bb01b62db829637e9c5713e4376",
+          "body_excerpt": "Our evolving AI-related efforts may give rise to risks related to harmful content, inaccuracies, discrimination, intellectual property infringement or misappropriation, violation of rights of publicity, defamation, data privacy, cybersecurity, and other issues. As a result of these and other challenges associated with innovative technologies, our implementation of AI systems could subject us to competitive harm, regulatory action, legal liability (including under new and proposed legislation and"
+        },
+        "current": {
+          "order": 12,
+          "category": "Risks Related to our Industry",
+          "heading": "Issues in the development and use of AI may result in reputational harm and increased liability exposure.",
+          "word_count": 218,
+          "sentence_count": 6,
+          "text_sha256": "b1a69f973d512c7d3821e13ef74648495dba0247ead18e131d7501539765f687",
+          "body_excerpt": "Our evolving AI-enabled products and services may give rise to risks related to harmful content, inaccuracies, discrimination, intellectual property infringement or misappropriation, violation of rights of publicity, defamation, data privacy, cybersecurity, minor protection, and other issues. As a result of these and other challenges associated with innovative technologies, our implementation of AI systems could subject us to competitive harm, regulatory action, legal liability (including under "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9807,
+          "match_score": 0.9904,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 4,
+          "relative_word_count_delta": 0.0187
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 13,
+          "category": "Risks Related to our Industry",
+          "heading": "Data privacy and security concerns relating to our technology and our practices could harm our reputation, cause us to incur significant liability, and deter current and potential users or customers from using our products and services. Computer viruses, software bugs or defects, security breaches, and attacks on our systems could result in the improper disclosure and use of user data and interference with our users’ and customers’ ability to use our products and services, harming our business and reputation.",
+          "word_count": 1069,
+          "sentence_count": 31,
+          "text_sha256": "da313d9a51b9162d4130e7348e7175cbf74f3cf237c0dc1186c6e5d0f524fce2",
+          "body_excerpt": "Concerns about, including the adequacy of, our practices with regard to the collection, use, governance, disclosure, or security of personal data or other data-privacy-related matters, even if unfounded, could harm our business, reputation, financial condition, and operating results. Our policies and practices may change over time as expectations and regulations regarding privacy and data change.\nOur products and services involve the storage, handling, and transmission of proprietary and other s"
+        },
+        "current": {
+          "order": 15,
+          "category": "Risks Related to our Industry",
+          "heading": "Data privacy and security concerns relating to our technology and our practices could harm our reputation, cause us to incur significant liability, and deter current and potential users or customers from using our products and services. Computer viruses, software bugs or defects, security breaches, and attacks on our systems could result in the improper disclosure and use of user data and interference with our users' and customers' ability to use our products and services, harming our business and reputation.",
+          "word_count": 1083,
+          "sentence_count": 31,
+          "text_sha256": "19acb9974eb0fd4f83fa0c61adf9b8484506959c0b8a51cb6b210b8e04d7e463",
+          "body_excerpt": "Concerns about, including the adequacy of, our practices with regard to the collection, use, governance, disclosure, or security of personal data or other data-privacy-related matters, even if unfounded, could harm our business, reputation, financial condition, and operating results. Our policies and practices may change over time as expectations and regulations regarding privacy and data change.\nOur products and services involve the storage, handling, and transmission of proprietary and other s"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.995,
+          "match_score": 0.9975,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 14,
+          "relative_word_count_delta": 0.0131
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 14,
+          "category": "Risks Related to our Industry",
+          "heading": "Our ongoing investments in safety, security, and content review will likely continue to identify abuse of our platforms and misuse of user data.",
+          "word_count": 416,
+          "sentence_count": 10,
+          "text_sha256": "bdb491655bb2d77912f0a6228b3cc26045503df6d57918e1dbce68914167128b",
+          "body_excerpt": "In addition to our efforts to prevent and mitigate cyber attacks, we are making significant investments in safety, security, and review efforts to combat misuse of our services and unauthorized access to user data by third parties, including investigation and review of platform applications that could access the information of users of our services. As a result of these efforts, we have in the past discovered, and may in the future discover, incidents of unnecessary access to or misuse of user d"
+        },
+        "current": {
+          "order": 16,
+          "category": "Risks Related to our Industry",
+          "heading": "Our ongoing investments in safety, security, and content review will likely continue to identify abuse of our platforms and misuse of user data.",
+          "word_count": 416,
+          "sentence_count": 10,
+          "text_sha256": "8493561997de4a97ca8ceb2bc378669f17721c3feccd796cc872d8aee61c72b5",
+          "body_excerpt": "In addition to our efforts to prevent and mitigate cyber attacks, we are making significant investments in safety, security, and review efforts to combat misuse of our services and unauthorized access to user data by third parties, including investigation and review of platform applications that could access the information of users of our services. As a result of these efforts, we have in the past discovered, and may in the future discover, incidents of unnecessary access to or misuse of user d"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 15,
+          "category": "Risks Related to our Industry",
+          "heading": "Problematic content on our platforms, including low-quality user-generated content, web spam, content farms, and other violations of our guidelines could affect the quality of our services, which could harm our reputation and deter our current and potential users from using our products and services.",
+          "word_count": 465,
+          "sentence_count": 13,
+          "text_sha256": "6ed309e94de3d10e744eb68df52887e32c2d82663d74b20b30820d3e86c988cc",
+          "body_excerpt": "We, like others in the industry, face violations of our content guidelines across our platforms, including sophisticated attempts by bad actors to manipulate our hosting and advertising systems to fraudulently generate revenues, or to otherwise generate traffic that does not represent genuine user interest or intent. While we invest significantly in efforts to promote high-quality and relevant results and to detect and prevent low-quality content and invalid traffic, we have been unable and may "
+        },
+        "current": {
+          "order": 14,
+          "category": "Risks Related to our Industry",
+          "heading": "Problematic content on our platforms, including low-quality user-generated content, web spam, content farms, and other violations of our guidelines could affect the quality of our services, which could harm our reputation and deter our current and potential users from using our products and services.",
+          "word_count": 489,
+          "sentence_count": 14,
+          "text_sha256": "5ec79e7f3a87d1e741da01a95ef2b7509a4ab312c8983b02fbf5f6ea0a9958f8",
+          "body_excerpt": "We, like others in the industry, face violations of our content guidelines across our platforms, including sophisticated attempts by bad actors to manipulate our hosting and advertising systems to fraudulently generate revenues, or to otherwise generate traffic that does not represent genuine user interest or intent. While we invest\nsignificantly in efforts to promote high-quality and relevant results and to detect and prevent low-quality content and invalid traffic, we have been unable and may "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9401,
+          "match_score": 0.9701,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 24,
+          "relative_word_count_delta": 0.0516
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 16,
+          "category": "Risks Related to our Industry",
+          "heading": "Our business depends on continued and unimpeded access to the Internet by us and our users. Internet access providers may be able to restrict, block, degrade, or charge for access to certain of our products and services, which could lead to additional expenses and the loss of users and advertisers.",
+          "word_count": 251,
+          "sentence_count": 8,
+          "text_sha256": "0c0ac31a7047d6edf883710293751267d9247e9c42abec3c05fa0dc6a96574d2",
+          "body_excerpt": "Our products and services depend on the ability of our users to access the Internet, and certain of our products require significant network capacity to work effectively. Currently, this access is provided by companies that have significant market power in the broadband and internet access marketplace, including incumbent telephone companies, cable companies, mobile communications companies, and government-owned service providers. Some of these providers have taken, or have stated that they may "
+        },
+        "current": {
+          "order": 17,
+          "category": "Risks Related to our Industry",
+          "heading": "Our business depends on continued and unimpeded access to the Internet by us and our users. Internet access providers may be able to restrict, block, degrade, or charge for access to certain of our products and services, which could lead to additional expenses and the loss of users and advertisers.",
+          "word_count": 251,
+          "sentence_count": 8,
+          "text_sha256": "f132ca367ba091f09e36e9f22622dbe9146ff06e40af4f35d07d24fd7122bd9f",
+          "body_excerpt": "Our products and services depend on the ability of our users to access the Internet, and certain of our products require significant network capacity to work effectively. Currently, this access is provided by companies that have significant market power in the broadband and internet access marketplace, including incumbent telephone companies, cable companies, mobile communications companies, and government-owned service providers. Some of these providers have taken, or have stated that they may "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 17,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We are subject to a variety of new, existing, and changing laws and regulations worldwide that could harm our business, and will likely be subject to an even broader scope of laws and regulations as we continue to expand our business.",
+          "word_count": 1131,
+          "sentence_count": 26,
+          "text_sha256": "c301aa77e8630b419a3b92a8ad644de459f231c884e44cac9d48e87dae37c015",
+          "body_excerpt": "We are subject to numerous U.S. federal and state as well as foreign laws and regulations covering a wide variety of subjects, and our introduction of new businesses, products, services, and technologies will likely continue to subject us to additional laws and regulations. In recent years, governments around the world have proposed and adopted a large number of new laws and regulations relevant to the digital economy, particularly in the areas of data privacy and security, competition, AI, and "
+        },
+        "current": {
+          "order": 18,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We are subject to a variety of new, existing, and changing laws and regulations worldwide that could harm our business, and will likely be subject to an even broader scope of laws and regulations as we continue to expand our business.",
+          "word_count": 1166,
+          "sentence_count": 30,
+          "text_sha256": "56484b1bb0b239db4e5c30eafc6530855f1ea767e007db2d5976f4a1cafe5a87",
+          "body_excerpt": "We are subject to numerous US federal and state as well as foreign laws and regulations covering a wide variety of subjects, and our introduction of new businesses, products, services, and technologies will likely continue to subject us to additional laws and regulations. In recent years, governments around the world have proposed and adopted a large number of new laws and regulations relevant to the digital economy, particularly in the areas of data privacy and security, competition, AI, and on"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9548,
+          "match_score": 0.9774,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 35,
+          "relative_word_count_delta": 0.0309
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 18,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We are and may continue to be subject to claims, lawsuits, regulatory and government inquiries and investigations, enforcement actions, consent orders, and other forms of regulatory scrutiny and legal liability, including competition matters, that could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 921,
+          "sentence_count": 25,
+          "text_sha256": "6e2a638fd1b112269d22c7ad6de3491a0019e1c2f1ce8f1fb42fded0022a0111",
+          "body_excerpt": "We are subject to claims, lawsuits, regulatory and government inquiries and investigations, other proceedings, and orders involving competition, intellectual property, data privacy and security, tax and related compliance, labor and employment, commercial disputes, content generated by our users, goods and services offered by advertisers or publishers using our platforms, personal injury, and other matters.\nThe U.S. Department of Justice (DOJ), various U.S. states, and other plaintiffs have file"
+        },
+        "current": {
+          "order": 19,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We are and may continue to be subject to claims, lawsuits, regulatory and government inquiries and investigations, enforcement actions, consent orders, and other forms of regulatory scrutiny and legal liability, including competition matters, that could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 962,
+          "sentence_count": 27,
+          "text_sha256": "64a842f3460ec585b815b6edb54679358def1358aa8857a3888dd19d3887e4a5",
+          "body_excerpt": "We are subject to claims, lawsuits, regulatory and government inquiries and investigations, other proceedings, and orders involving competition, intellectual property, data privacy and security, tax and related compliance, labor and employment, commercial disputes, content generated by our users, goods and services offered by advertisers or publishers using our platforms, design of our products and services, personal injury and other tort and nuisance theories, consumer protection claims, includ"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.8762,
+          "match_score": 0.9381,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 41,
+          "relative_word_count_delta": 0.0445
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 19,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "Privacy, data protection, data usage, and portability regulations are complex and rapidly evolving areas. Any failure or alleged failure to comply with these laws could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 638,
+          "sentence_count": 12,
+          "text_sha256": "69ee0503e890a8596f7f94273e6edf736067e9ca8fd88363e1a9ae4ff0f30172",
+          "body_excerpt": "Authorities around the world have adopted and are considering a number of legislative and regulatory proposals concerning data protection, data usage and portability, and encryption of user data. Additionally, the increasing adoption of AI technologies, which rely on the collection of large amounts of data and use of such data for training purposes, has led data protection authorities around the world to consider and adopt new and evolving interpretations of data protection laws, imposing specif"
+        },
+        "current": {
+          "order": 20,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "Privacy, data protection, data usage, and portability regulations are complex and rapidly evolving areas. Any failure or alleged failure to comply with these laws could harm our business, reputation, financial condition, and operating results.",
+          "word_count": 624,
+          "sentence_count": 12,
+          "text_sha256": "c8a0df012570197dfd64c4051baed9b28d9f89755e2de911c67e47ca1c19e770",
+          "body_excerpt": "Authorities around the world have adopted and are considering a number of legislative and regulatory proposals concerning data protection, data usage and portability, and encryption of user data. Additionally, the increasing adoption of AI technologies, which rely on the collection of large amounts of data and use of such data for training purposes, has led data protection authorities around the world to consider and adopt new and evolving interpretations\nof data protection laws, imposing specif"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9868,
+          "match_score": 0.9934,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -14,
+          "relative_word_count_delta": -0.0219
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 20,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We face, and may continue to face, intellectual property infringement or misappropriation, violation of rights of publicity, and other claims that could be costly to defend, result in significant damage awards or other costs (including indemnification awards), and limit our ability to use certain technologies.",
+          "word_count": 435,
+          "sentence_count": 13,
+          "text_sha256": "2aab50d64b08bfe4320b57d748a5274c77ef89fae641e3b9a45bf42e90005c7a",
+          "body_excerpt": "We, like other internet, technology, and media companies, are frequently subject to litigation based on allegations of infringement or other violations of intellectual property rights, including patent, copyright, trade secrets, and trademarks. Parties have also sought broad injunctive relief against us by filing claims in U.S. and international courts and the U.S. International Trade Commission (ITC) for exclusion and cease-and-desist orders. In addition, patent-holding companies may frequently"
+        },
+        "current": {
+          "order": 21,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We face, and may continue to face, intellectual property infringement or misappropriation, violation of rights of publicity, and other claims that could be costly to defend, result in significant damage awards or other costs (including indemnification awards), and limit our ability to use certain technologies.",
+          "word_count": 432,
+          "sentence_count": 13,
+          "text_sha256": "5638415bcb8b9235ae585b8c0f246883bdeab26fb3a49aa720ccd2b311d64d88",
+          "body_excerpt": "We, like other internet, technology, and media companies, are frequently subject to litigation based on allegations of infringement or other violations of intellectual property rights, including patent, copyright, trade secrets, and trademarks. Parties have also sought broad injunctive relief against us by filing claims in US and international courts and the US International Trade Commission (ITC) for exclusion and cease-and-desist orders. In addition, patent-holding companies may frequently see"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9992,
+          "match_score": 0.9996,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -3,
+          "relative_word_count_delta": -0.0069
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 21,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We could be subject to changes in tax rates, the adoption of new U.S. or international tax legislation, or exposure to additional tax liabilities.",
+          "word_count": 463,
+          "sentence_count": 14,
+          "text_sha256": "31af5ed54c10ef0da784e79d7b2fe594873266c8dfb9cecc133cc2b9119200c8",
+          "body_excerpt": "We are subject to a variety of taxes and tax collection obligations in the U.S. and numerous foreign jurisdictions. Our effective tax rates are affected by a variety of factors, including changes in the mix of earnings in jurisdictions with different statutory tax rates, net gains and losses on hedges and related transactions under our foreign exchange risk management program, changes in our stock price for shares issued as employee compensation, changes in the valuation of our deferred tax asse"
+        },
+        "current": {
+          "order": 22,
+          "category": "Risks Related to Laws, Regulations, and Policies",
+          "heading": "We could be subject to changes in tax rates, the adoption of new US or international tax legislation, or exposure to additional tax liabilities.",
+          "word_count": 456,
+          "sentence_count": 15,
+          "text_sha256": "fd505ca86719a718b76b16a1b7b74b5ec36038f5e0cd596c137b051961858912",
+          "body_excerpt": "We are subject to a variety of taxes and tax collection obligations in the US and numerous foreign jurisdictions. Our effective tax rates are affected by a variety of factors, including changes in the mix of earnings in jurisdictions with different statutory tax rates, net gains and losses on hedges and related transactions under our foreign exchange risk management program, changes in our stock price for shares issued as employee compensation, changes in the valuation of our deferred tax assets"
+        },
+        "similarity": {
+          "heading": 0.9965,
+          "body_token_cosine": 0.9604,
+          "match_score": 0.9784,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -7,
+          "relative_word_count_delta": -0.0151
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 22,
+          "category": "Risks Related to Ownership of our Stock",
+          "heading": "We cannot guarantee that any share repurchase program or dividend program will be continuously active or fully consummated or will enhance long-term stockholder value, and share repurchases or dividends could increase the volatility of our stock prices and could diminish our cash reserves.",
+          "word_count": 287,
+          "sentence_count": 8,
+          "text_sha256": "c049964d6a047814f8ad4ae9c1b39b647a82ac31ef15abfeb4e86eb86530bcea",
+          "body_excerpt": "We engage in share repurchases of our Class A and Class C stock from time to time in accordance with authorizations from the Board of Directors of Alphabet. Our repurchase program does not have an expiration date and does not obligate Alphabet to repurchase any specific dollar amount or to acquire any specific number of shares. In April 2024, we announced the approval of our cash dividend program and began paying regular cash dividends to our Class A, Class B, and Class C stockholders. Any and a"
+        },
+        "current": {
+          "order": 23,
+          "category": "Risks Related to Ownership of Our Stock",
+          "heading": "We cannot guarantee that any share repurchase program or dividend program will be continuously active or fully consummated or will enhance long-term stockholder value, and share repurchases or dividends could increase the volatility of our stock prices and could diminish our cash reserves.",
+          "word_count": 277,
+          "sentence_count": 8,
+          "text_sha256": "9805844a8626b610182b9e3e785e70c4b9ec103f9d580b2661e8557bfe98f6a0",
+          "body_excerpt": "We engage in share repurchases of our Class A and Class C stock from time to time in accordance with authorizations from the Board of Directors of Alphabet. Our repurchase program does not have an expiration date and does not obligate Alphabet to repurchase any specific dollar amount or to acquire any specific number of shares. Our cash dividend program pays regular cash dividends to our Class A, Class B, and Class C stockholders. Any and all future cash dividends are subject to declaration by o"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9901,
+          "match_score": 0.9951,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -10,
+          "relative_word_count_delta": -0.0348
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 23,
+          "category": "Risks Related to Ownership of our Stock",
+          "heading": "The concentration of our stock ownership limits our stockholders’ ability to influence corporate matters.",
+          "word_count": 249,
+          "sentence_count": 7,
+          "text_sha256": "bea0b03c2727c7230e454ed832b519ad44b9506682743ff055cd3cba685114f8",
+          "body_excerpt": "Our Class B stock has 10 votes per share, our Class A stock has one vote per share, and our Class C stock has no voting rights. As of December 31, 2024, Larry Page and Sergey Brin beneficially owned approximately 87.4% of our outstanding Class B stock, which represented approximately 52.1% of the voting power of our outstanding common stock. Through their stock ownership, Larry and Sergey have significant influence over all matters requiring stockholder approval, including the election of direct"
+        },
+        "current": {
+          "order": 24,
+          "category": "Risks Related to Ownership of Our Stock",
+          "heading": "The concentration of our stock ownership limits our stockholders' ability to influence corporate matters.",
+          "word_count": 249,
+          "sentence_count": 7,
+          "text_sha256": "c22631c4ece58d3a20bf049befb617b33326faa943a42620c4a82286d38e6f7e",
+          "body_excerpt": "Our Class B stock has 10 votes per share, our Class A stock has one vote per share, and our Class C stock has no voting rights. As of December 31, 2025, Larry Page and Sergey Brin beneficially owned approximately 89.3% of our\noutstanding Class B stock, which represented approximately 52.7% of the voting power of our outstanding common stock. Through their stock ownership, Larry and Sergey have significant influence over all matters requiring stockholder approval, including the election of direct"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9976,
+          "match_score": 0.9988,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 24,
+          "category": "Risks Related to Ownership of our Stock",
+          "heading": "Provisions in our charter documents and under Delaware law could discourage a takeover that stockholders may consider favorable.",
+          "word_count": 305,
+          "sentence_count": 12,
+          "text_sha256": "10f88b74f844b1884c77e04efb771fab710d174454e1995945d67ee475d8be74",
+          "body_excerpt": "Provisions in Alphabet’s certificate of incorporation and bylaws may have the effect of delaying or preventing a change of control or changes in our management. These provisions include the following:\n•Our Board of Directors has the right to elect directors to fill a vacancy created by the expansion of the Board of Directors or the resignation, death, or removal of a director.\n•Our stockholders may not act by written consent, which makes it difficult to take certain actions without holding a sto"
+        },
+        "current": {
+          "order": 25,
+          "category": "Risks Related to Ownership of Our Stock",
+          "heading": "Provisions in our charter documents and under Delaware law could discourage a takeover that stockholders may consider favorable.",
+          "word_count": 305,
+          "sentence_count": 12,
+          "text_sha256": "c5bebdff39acf85589fa7226b4842840261efbbfc83903bc08b8dd24cf9d08a9",
+          "body_excerpt": "Provisions in Alphabet's certificate of incorporation and bylaws may have the effect of delaying or preventing a change of control or changes in our management. These provisions include the following:\n•Our Board of Directors has the right to elect directors to fill a vacancy created by the expansion of the Board of Directors or the resignation, death, or removal of a director.\n•Our stockholders may not act by written consent, which makes it difficult to take certain actions without holding a sto"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 26,
+          "category": "General Risks",
+          "heading": "Our operating results may fluctuate, which makes our results difficult to predict and could cause our results to fall short of expectations.",
+          "word_count": 109,
+          "sentence_count": 4,
+          "text_sha256": "331406faf5d6fe18c4495c23f5bbcfeb80ce2f79433286c5c6f6d32ca0d01b9a",
+          "body_excerpt": "Our operating results have fluctuated, and may in the future fluctuate, as a result of a number of factors, many outside of our control, including the cyclical nature and seasonality in our business and geopolitical events. As a result, comparing our operating results (including our expenses as a percentage of our revenues) on a period-to-period basis may not be meaningful, and our past results should not be relied on as an indication of our future performance. Consequently, our operating result"
+        },
+        "current": {
+          "order": 26,
+          "category": "General Risks",
+          "heading": "Our operating results may fluctuate, which makes our results difficult to predict and could cause our results to fall short of expectations.",
+          "word_count": 109,
+          "sentence_count": 4,
+          "text_sha256": "331406faf5d6fe18c4495c23f5bbcfeb80ce2f79433286c5c6f6d32ca0d01b9a",
+          "body_excerpt": "Our operating results have fluctuated, and may in the future fluctuate, as a result of a number of factors, many outside of our control, including the cyclical nature and seasonality in our business and geopolitical events. As a result, comparing our operating results (including our expenses as a percentage of our revenues) on a period-to-period basis may not be meaningful, and our past results should not be relied on as an indication of our future performance. Consequently, our operating result"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 27,
+          "category": "General Risks",
+          "heading": "Acquisitions, joint ventures, investments, and divestitures could result in operating difficulties, dilution, and other consequences that could harm our business, financial condition, and operating results.",
+          "word_count": 510,
+          "sentence_count": 8,
+          "text_sha256": "f89eeff2e00970c024b5582e1c0c4346a97999eae1a68d742a7bdd341f7e2d18",
+          "body_excerpt": "Acquisitions, joint ventures, investments, and divestitures are important elements of our overall corporate strategy and use of capital, and these transactions could be material to our financial condition and operating results. We expect to continue to evaluate and enter into discussions regarding a wide array of such potential strategic arrangements, which could create unforeseen operating difficulties and expenditures. Some of the areas where we face risks include:\n•diversion of management tim"
+        },
+        "current": {
+          "order": 27,
+          "category": "General Risks",
+          "heading": "Acquisitions, joint ventures, investments, and divestitures could result in operating difficulties, dilution, and other consequences that could harm our business, financial condition, and operating results.",
+          "word_count": 536,
+          "sentence_count": 8,
+          "text_sha256": "6623c82f38f2e2f35a909d64b12106a2fd25b902349fae99ea6e5931bf6caae3",
+          "body_excerpt": "Acquisitions, joint ventures, investments, and divestitures are important elements of our overall corporate strategy and use of capital, and these transactions could be material to our financial condition and operating results. We expect to continue to evaluate and enter into discussions regarding a wide array of such potential strategic arrangements, which could create unforeseen operating difficulties and expenditures. Some of the areas where we face risks include:\n•diversion of management tim"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9852,
+          "match_score": 0.9926,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 26,
+          "relative_word_count_delta": 0.051
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 28,
+          "category": "General Risks",
+          "heading": "We rely on highly skilled personnel and, if we are unable to retain or motivate key personnel, hire qualified personnel, or maintain and continue to adapt our corporate culture, we may not be able to grow or operate effectively.",
+          "word_count": 310,
+          "sentence_count": 11,
+          "text_sha256": "cdf06a62fb1393eada4649b47f1896e693a87a1bbc2d9d92b730a26939123409",
+          "body_excerpt": "Our performance and future success depends in large part upon the continued service of key technical leads as well as members of our senior management team. For instance, Sundar Pichai is critical to the overall management of Alphabet and its subsidiaries and plays an important role in the development of our technology, maintaining our culture, and setting our strategic direction.\nOur ability to compete effectively and our future success depend on our continuing to identify, hire, develop, motiv"
+        },
+        "current": {
+          "order": 28,
+          "category": "General Risks",
+          "heading": "We rely on highly skilled personnel and, if we are unable to retain or motivate key personnel, hire qualified personnel, or maintain and continue to adapt our corporate culture, we may not be able to grow or operate effectively.",
+          "word_count": 280,
+          "sentence_count": 10,
+          "text_sha256": "97c0dee6b02d0656f03d5bf9f76cdb6e8512f6f95b76cb86c1553c869f9f845a",
+          "body_excerpt": "Our performance and future success depends in large part upon the continued service of key technical leads as well as members of our senior management team. For instance, Sundar Pichai is critical to the overall management of Alphabet and its subsidiaries and plays an important role in the development of our technology, maintaining our culture, and setting our strategic direction.\nOur ability to compete effectively and our future success depend on our continuing to identify, hire, develop, motiv"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.941,
+          "match_score": 0.9705,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -30,
+          "relative_word_count_delta": -0.0968
+        }
+      }
+    ],
+    "added": [
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 10,
+          "category": "Risks Specific to our Company",
+          "heading": "Disruptions in our ability to access future financing or manage our indebtedness could adversely affect our ability to execute our strategy and harm our financial condition.",
+          "word_count": 120,
+          "sentence_count": 4,
+          "text_sha256": "56d83a3061f200c7a8960281724c18bc7d7b3be4f371f3d191156cf8a6f4e149",
+          "body_excerpt": "We may from time to time access capital markets for debt or seek to enter into other forms of financing, such as leases. Any difficulty in accessing capital markets, entering into other forms of financing on favorable terms, or managing our existing indebtedness could increase our costs of financing and restrict our ability to invest in our business. Furthermore, the combination of our current and any future indebtedness, including obligations arising under\nleases, backstops, guarantees, and pot"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "change_type": "removed",
+        "classification": {
+          "change_type": "removed",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_current_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_removed"
+          ]
+        },
+        "factor": {
+          "order": 25,
+          "category": "Risks Related to Ownership of our Stock",
+          "heading": "The trading price for our Class A stock and non-voting Class C stock may continue to be volatile.",
+          "word_count": 128,
+          "sentence_count": 4,
+          "text_sha256": "3066a96e1ed52aa164a93bf2cf17aea4d954fdf440379f8bc30cd797ba11c87a",
+          "body_excerpt": "The trading price of our stock has at times experienced significant volatility and may continue to be volatile. In addition to the factors discussed in this report, the trading prices of our Class A stock and Class C stock have fluctuated, and may continue to fluctuate widely, in response to various factors, including, among others, the size or continuity of either our share repurchase or dividend programs, the activities of our peers and changes in broader economic and political conditions arou"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Automatic change labels are hidden candidates, not ground truth.",
+    "One-to-one matching does not represent split or merged factors."
+  ]
+}

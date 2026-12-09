@@ -133,6 +133,63 @@ inventarios JSON/CSV con estados y rutas relativas en `data/mag7_10k/`.
 Las descargas se pueden reanudar. No incluye enmiendas, llamadas a LLMs,
 noticias ni selección del último año; esa exploración se hará en otro notebook.
 
+### Validar localmente una transición anual de riesgos
+
+El comando siguiente reutiliza dos HTML ya descargados, extrae y segmenta sus
+secciones `Item 1A`, construye el emparejamiento anual y escribe un JSON auditable.
+No accede a la red. La fecha de presentación se proporciona explícitamente porque
+no está garantizada dentro del documento inline XBRL:
+
+```bash
+python3 scripts/validate_annual_risk_transition.py \
+  --company-key JPM --ticker JPM \
+  --prior-html data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2023_000001961724000225.htm \
+  --prior-filing-date 2024-02-16 \
+  --current-html data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2024_000001961725000270.htm \
+  --current-filing-date 2025-02-14 \
+  --output output/annual_risk_transitions/jpm_2023_2024.json
+```
+
+El accession, CIK, compañía y fecha de cierre se infieren de los HTML y sus nombres
+de caché. Se pueden sobrescribir las fechas de cierre y los accession mediante
+`--prior-report-date`, `--current-report-date`, `--prior-accession-number` y
+`--current-accession-number`.
+
+Las siete categorías de cambio (`unchanged`, `editorial`, `incremental`,
+`substantive`, `added`, `removed` y `unclear`), sus reglas y limitaciones están
+documentadas en
+[`reports/annual_risk_transition_change_taxonomy.md`](reports/annual_risk_transition_change_taxonomy.md).
+
+### Generar el piloto de anotación de transiciones
+
+El piloto común utiliza únicamente las empresas del split `train` definido en
+`config/eodhd_dataset_split.json`: AAPL, MSFT, GOOGL y NVDA. Descarga o reutiliza
+los dos `10-K` más recientes de cada empresa, construye las transiciones y selecciona
+24 filas diversas sin mostrar la categoría automática a los anotadores:
+
+```bash
+python3 scripts/build_annual_risk_transition_pilot.py \
+  --annotators Javi Hugo Higinio \
+  --sample-size 24
+```
+
+Requiere un `SEC_USER_AGENT` real en `.env` la primera vez. Las ejecuciones
+posteriores reutilizan los documentos de `data/mag7_10k_pilot/`. Los CSV y su
+manifiesto se escriben en `risk-transition-calibration/`; las transiciones fuente,
+en `output/annual_risk_transitions/mag7_pilot/`. El comando se niega a sobrescribir
+una copia que ya contenga anotaciones.
+
+La guía operativa está en
+[`reports/annual_risk_transition_annotation_guide.md`](reports/annual_risk_transition_annotation_guide.md)
+y su versión PDF se genera con:
+
+```bash
+python3 scripts/generate_annual_risk_transition_annotation_guide_pdf.py
+```
+
+Durante el piloto, AMZN (`validation`) y META/TSLA (`test`) permanecen cerrados para
+que los cambios en la guía o en los umbrales no contaminen la evaluación posterior.
+
 ## Descargar Noticias FNSPID y Medir Cobertura de las Mag7
 
 Usa `notebooks/mag7_fnspid_news.ipynb` después del notebook de 10-K. Requiere
@@ -169,7 +226,9 @@ python3 news-calibration/server.py
 ```
 
 Abre `http://127.0.0.1:8765/`, selecciona tu nombre y anota. Cada guardado actualiza
-`news-calibration/annotations/calibration_sample_40_<nombre>.csv`.
+`news-calibration/annotations/calibration_sample_40_<nombre>.csv`. La misma aplicación
+ofrece la vista de transiciones en `http://127.0.0.1:8765/transitions`; esta utiliza
+directamente los CSV de `risk-transition-calibration/`.
 
 ## Ejecutar el Baseline con DeepSeek
 

@@ -1,6 +1,6 @@
 # Guía breve de anotación de noticias de riesgo
 
-**Versión:** 1.0 · **Unidad de anotación:** relación noticia–empresa ·
+**Versión:** 1.6 · **Unidad de anotación:** relación noticia–empresa ·
 **Archivo:** `risk_news_candidates_review.csv`
 
 ## Objetivo
@@ -114,7 +114,10 @@ de los 10-K.
   exposición concreta.
 - El asunto es regulatorio, legal, de privacidad o competencia, sin componente de
   ciberseguridad.
-- Es análisis bursátil, recomendación de inversión, predicción o módulo editorial.
+- Es análisis bursátil, recomendación de inversión, predicción o módulo editorial
+  sin hechos concretos que acrediten una exposición de la empresa a una familia objetivo.
+- El riesgo descrito es la concentración de ingresos o ventas en pocos clientes:
+  queda fuera del estudio y no constituye un riesgo de proveedores críticos.
 - Existe una escasez sectorial, pero no se demuestra un efecto o dependencia material
   para la empresa.
 
@@ -143,3 +146,59 @@ resuelven los casos por consenso. Una muestra del 10–20 % debería recibir dob
 anotación. La decisión final de una fila considerada *gold* debe quedar confirmada
 por una persona; las etiquetas generadas únicamente por IA deben identificarse como
 *silver labels*.
+
+## Resolución de discrepancias: criterios acordados
+
+1. **Noticia 3 de la muestra de 40 — actualización de seguridad de iMessage.** Si
+   una noticia informa de una medida concreta adoptada por la empresa, como una
+   actualización de software, frente a una amenaza hipotética que todavía no se ha
+   materializado, debe contarse como noticia con riesgo relevante. La medida
+   efectivamente adoptada aporta evidencia concreta, aunque no haya ocurrido un
+   ataque o daño. En este caso, la actualización de iMessage de Apple frente a
+   posibles ataques de computación cuántica se anota como
+   `relevant_risk_news=true`, `confirmed_risk_families=cybersecurity` y
+   `event_status=emerging`. La noticia que solo especula sobre una amenaza, sin
+   describir una medida concreta, sigue el criterio general de `hypothetical`.
+
+2. **Noticia 9 de la muestra de 40 — función Recall de Microsoft.** Si la noticia
+   describe un riesgo identificado que ya fue solucionado antes de que se
+   materializara en un incidente o impacto, debe excluirse como noticia de riesgo
+   relevante (`relevant_risk_news=false`). En este caso, las preocupaciones sobre
+   el posible uso indebido de Recall fueron mitigadas por Microsoft antes de que
+   se produjera una brecha. A diferencia de la noticia 3, el riesgo concreto
+   identificado ya había quedado resuelto.
+
+3. **Noticia 14 de la muestra de 40 — contrato de Google con NextEra.** Cuando una
+   compañía contrata a un nuevo proveedor de un recurso crítico, los riesgos
+   potenciales de que ese proveedor no pueda cumplir el suministro también son
+   riesgos para la compañía, si la noticia describe una dependencia o incertidumbre
+   concreta. No hace falta que ya se haya producido un fallo. En este caso, Google
+   acuerda comprar electricidad de una planta operada por NextEra cuya reactivación
+   depende de aprobaciones. La incertidumbre sobre ese suministro afecta a Google:
+   `relevant_risk_news=true` y `confirmed_risk_families=critical_suppliers`.
+
+4. **Noticia 24 de la muestra de 40 — suministro de memoria HBM para Nvidia.** Una
+   noticia puede ser relevante aunque su formato principal sea un análisis bursátil
+   si aporta hechos concretos sobre un componente crítico del que depende la
+   empresa. En este caso, la escasez de memoria HBM y el aumento de su precio
+   identifican una exposición de Nvidia al suministro y coste de ese componente:
+   `relevant_risk_news=true` y `confirmed_risk_families=critical_suppliers`. La
+   posible presión futura sobre los márgenes es una predicción; no hace falta
+   tratarla como un impacto ya materializado para reconocer la exposición.
+
+5. **Noticia 26 de la muestra de 40 — concentración de clientes de Nvidia.** Las
+   noticias cuyo riesgo descrito es la concentración de ingresos o ventas en pocos
+   clientes quedan fuera del estudio, aunque ese riesgo pueda afectar realmente a
+   la empresa. No deben clasificarse como `critical_suppliers` por el mero hecho
+   de que exista una dependencia comercial: los clientes no son proveedores. En
+   esta noticia, la exposición señalada es la dependencia de Nvidia de sus mayores
+   clientes; se anota `relevant_risk_news=false`.
+
+6. **Noticia 39 de la muestra de 40 — fallo de CrowdStrike en equipos Windows.**
+   El fallo de un software de terceros utilizado por clientes de la empresa no
+   constituye por sí solo un riesgo de `critical_suppliers` para esta: debe existir
+   una relación de suministro o dependencia operativa directa. En esta noticia,
+   la actualización defectuosa de CrowdStrike afectó a equipos Windows de clientes,
+   pero CrowdStrike no es proveedor de Microsoft en el incidente descrito. Se
+   excluye la noticia como riesgo relevante para Microsoft
+   (`relevant_risk_news=false`).

@@ -1,0 +1,1166 @@
+{
+  "generated_at_utc": "2026-12-06T13:13:03.474009+00:00",
+  "purpose": "mag7_annual_risk_transition_pilot_source",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/mag7_10k_pilot/MSFT/0000950170-25-100235/original.htm",
+      "source_sha256": "bd12d1d000a291b2169e28cfc9e56dc38a7f3a8ef0ff78706c3df7fe042e5698",
+      "item_1a_word_count": 10077,
+      "segmented_factor_count": 23,
+      "filing": {
+        "company": "MICROSOFT CORPORATION",
+        "ticker": "MSFT",
+        "cik": "0000789019",
+        "form": "10-K",
+        "filing_date": "2025-07-30",
+        "report_date": "2025-06-30",
+        "accession_number": "0000950170-25-100235"
+      }
+    },
+    "current": {
+      "source_path": "data/mag7_10k_pilot/MSFT/0001193125-26-323660/original.htm",
+      "source_sha256": "e4289989cfa36551f347a28312cb21ac4ca272816e03c90c11b0673862dc0a0d",
+      "item_1a_word_count": 11715,
+      "segmented_factor_count": 25,
+      "filing": {
+        "company": "MICROSOFT CORPORATION",
+        "ticker": "MSFT",
+        "cik": "0000789019",
+        "form": "10-K",
+        "filing_date": "2026-07-29",
+        "report_date": "2026-06-30",
+        "accession_number": "0001193125-26-323660"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "MSFT",
+    "prior_filing": {
+      "company": "MICROSOFT CORPORATION",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "form": "10-K",
+      "filing_date": "2025-07-30",
+      "report_date": "2025-06-30",
+      "accession_number": "0000950170-25-100235",
+      "document_url": "local:data/mag7_10k_pilot/MSFT/0000950170-25-100235/original.htm"
+    },
+    "current_filing": {
+      "company": "MICROSOFT CORPORATION",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "form": "10-K",
+      "filing_date": "2026-07-29",
+      "report_date": "2026-06-30",
+      "accession_number": "0001193125-26-323660",
+      "document_url": "local:data/mag7_10k_pilot/MSFT/0001193125-26-323660/original.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 23,
+      "current_factor_count": 25,
+      "matched_factor_count": 22,
+      "unchanged_factor_count": 2,
+      "editorial_factor_count": 7,
+      "incremental_factor_count": 6,
+      "substantive_factor_count": 5,
+      "unclear_factor_count": 2,
+      "added_factor_count": 3,
+      "removed_factor_count": 1,
+      "prior_word_count": 10035,
+      "current_word_count": 11618,
+      "word_count_delta": 1583,
+      "mean_match_score": 0.9577
+    },
+    "matched": [
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened"
+          ]
+        },
+        "prior": {
+          "order": 1,
+          "category": null,
+          "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations.",
+          "word_count": 995,
+          "sentence_count": 44,
+          "text_sha256": "b96182bbb100f80b96da0f5ca3124959b3277b950971dd2f5db55bce0ee231c1",
+          "body_excerpt": "Competition in the technology sector\nOur competitors range in size from diversified global companies with significant research and development resources to small, specialized firms whose narrower product lines may let them be more effective in deploying technical, marketing, and financial resources. Barriers to entry in many of our businesses are low and many of the areas in which we compete evolve rapidly with changing and disruptive technologies, shifting user needs, and frequent introductions"
+        },
+        "current": {
+          "order": 1,
+          "category": null,
+          "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations.",
+          "word_count": 980,
+          "sentence_count": 44,
+          "text_sha256": "3adb792066a504e128309e898ab0da71b53d0fb8347d5c3b884c60d12f7d6115",
+          "body_excerpt": "Competition in the technology sector\nOur competitors range in size from diversified global companies with significant research and development resources to small, specialized firms who may be more effective in deploying technical, marketing, and financial resources. Barriers to entry in many of our businesses are low and many of the areas in which we compete evolve rapidly with changing and disruptive technologies, shifting user needs, and frequent introductions of new products and services. If "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9849,
+          "match_score": 0.9924,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -15,
+          "relative_word_count_delta": -0.0151
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 3,
+          "category": null,
+          "heading": "We make significant investments in products and services that may not achieve expected returns.",
+          "word_count": 249,
+          "sentence_count": 15,
+          "text_sha256": "8d291b8174df10fed144a8954062675e4977e58b3ce549a32dcf45f0a5042c25",
+          "body_excerpt": "We will continue to make significant investments in research, development, and marketing for existing products, services, and technologies, including AI-based products and services. We also invest in the development and acquisition of a variety of hardware for productivity, communication, and entertainment, including PCs, tablets, and gaming devices. Investments in new technology are speculative. Commercial success depends on many factors, including innovation, developer support, and effective d"
+        },
+        "current": {
+          "order": 4,
+          "category": null,
+          "heading": "We make significant investments in products and services that may not achieve expected returns.",
+          "word_count": 249,
+          "sentence_count": 15,
+          "text_sha256": "8d291b8174df10fed144a8954062675e4977e58b3ce549a32dcf45f0a5042c25",
+          "body_excerpt": "We will continue to make significant investments in research, development, and marketing for existing products, services, and technologies, including AI-based products and services. We also invest in the development and acquisition of a variety of hardware for productivity, communication, and entertainment, including PCs, tablets, and gaming devices. Investments in new technology are speculative. Commercial success depends on many factors, including innovation, developer support, and effective d"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 4,
+          "category": null,
+          "heading": "Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business.",
+          "word_count": 359,
+          "sentence_count": 13,
+          "text_sha256": "3f4857bc200ce5de7e7641dfea8edd835bc8645b9d98771fd2afef269aaef639",
+          "body_excerpt": "We expect to continue making acquisitions and entering into joint ventures and strategic alliances as part of our long-term business strategy. For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. (“Activision Blizzard”). In January 2023 we announced the third phase of our OpenAI strategic partnership. Acquisitions and other transactions and arrangements involve significant challenges and risks, including that they do not advance our business strategy, that we ge"
+        },
+        "current": {
+          "order": 5,
+          "category": null,
+          "heading": "Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business.",
+          "word_count": 351,
+          "sentence_count": 12,
+          "text_sha256": "32080905fa31e82acd224816cb058553be02ee971fa1d78fad439acf3bbe2c44",
+          "body_excerpt": "We expect to continue making acquisitions and entering into joint ventures and strategic alliances as part of our long-term business strategy. For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. Additionally, we have a long-term strategic partnership with OpenAI. Acquisitions and other transactions and arrangements involve significant challenges and risks, including that they do not advance our business strategy, that we get an unsatisfactory return on our inve"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9664,
+          "match_score": 0.9832,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -8,
+          "relative_word_count_delta": -0.0223
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 5,
+          "category": null,
+          "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position.",
+          "word_count": 2016,
+          "sentence_count": 71,
+          "text_sha256": "1a4a2fbc990c532e69f8c6cd022ddb3800bbb6d9f6c2832890b29388de022abd",
+          "body_excerpt": "Security of our information technology\nThreats to security can take a variety of forms. Threat actors, including individual and groups of hackers and sophisticated organizations, including nation-states, state-sponsored organizations, or cybercriminal groups, continuously undertake attacks that pose threats to our customers and our internal infrastructure, and we have experienced cybersecurity incidents in which such actors have gained unauthorized access to our systems and data, including custo"
+        },
+        "current": {
+          "order": 6,
+          "category": null,
+          "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position.",
+          "word_count": 2255,
+          "sentence_count": 76,
+          "text_sha256": "9c81ac09212c7a5ba25e48d4ccff6d3bb6a47900571775ec62826e336802846a",
+          "body_excerpt": "Security of our information technology\nThreats to security can take a variety of forms. Threat actors, including individual and groups of hackers and sophisticated organizations, including nation-states, state-sponsored organizations, or cybercriminal groups, continuously undertake attacks that pose threats to our customers and our internal infrastructure, and we have experienced cybersecurity incidents in which such actors have gained unauthorized access to our systems and data, as well as cust"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9844,
+          "match_score": 0.9922,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 239,
+          "relative_word_count_delta": 0.1186
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 6,
+          "category": null,
+          "heading": "Disclosure and misuse of personal data could result in liability and harm our reputation.",
+          "word_count": 368,
+          "sentence_count": 12,
+          "text_sha256": "ce46f6da8104955f9f03edecf5e04342b1a200203c20e3c955258def2f6a0411",
+          "body_excerpt": "As we continue to grow the number, breadth, and scale of our cloud-based offerings, we store and process increasingly large amounts of personal data of our customers and users. The continued occurrence of high-profile data breaches provides evidence of an external environment increasingly hostile to information security. Despite our efforts to improve the security controls across our business groups and geographies, it is possible our security controls over personal data, our training of employe"
+        },
+        "current": {
+          "order": 7,
+          "category": null,
+          "heading": "Disclosure and misuse of personal data could result in liability and harm our reputation.",
+          "word_count": 330,
+          "sentence_count": 12,
+          "text_sha256": "fe50ebb6134372e72d4f758bb98fc6080edb5f2f17131944143392166ad7b217",
+          "body_excerpt": "As we continue to grow the number, breadth, and scale of our cloud-based offerings, we store and process increasingly large amounts of personal data of our customers and users. The continued occurrence of high-profile data breaches provides evidence of an external environment increasingly hostile to information security. Our security controls over personal data, our training of employees and third parties on data security, and other practices we follow may not prevent the improper disclosure or "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9658,
+          "match_score": 0.9829,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -38,
+          "relative_word_count_delta": -0.1033
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 7,
+          "category": null,
+          "heading": "We may not be able to protect information in our products and services from use by others",
+          "word_count": 112,
+          "sentence_count": 5,
+          "text_sha256": "6e354afdfaa8a8e9e417faa737979b35575ae0f34ef76e0717e5197ada3eea87",
+          "body_excerpt": ". LinkedIn and other Microsoft products and services contain valuable information and content protected by contractual restrictions or technical measures. In certain cases, we have made commitments to our members and users to limit access to or use of this information. Changes in the law or interpretations of the law may weaken our ability to prevent third parties from scraping or gathering information or content through use of bots or other measures and using it for their own benefit which coul"
+        },
+        "current": {
+          "order": 8,
+          "category": null,
+          "heading": "We may not be able to protect information in our products and services from use by others",
+          "word_count": 120,
+          "sentence_count": 5,
+          "text_sha256": "41f5d65b926c861a68dda57344b6ac0a77e1e4ec0b399db22e64a7222476d491",
+          "body_excerpt": ". LinkedIn and other Microsoft products and services contain valuable information and content protected by contractual restrictions or technical measures. In certain cases, we have made commitments to our members and users to limit access to or use of this information. Limitations on our ability to prevent third parties from scraping or gathering information or content through use of bots or other measures and using it for their own benefit due to, among other things, changes in the law, interpr"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9341,
+          "match_score": 0.9671,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 8,
+          "relative_word_count_delta": 0.0714
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 8,
+          "category": null,
+          "heading": "Abuse of our platforms may harm our reputation or user engagement.",
+          "word_count": 329,
+          "sentence_count": 12,
+          "text_sha256": "0dbba583fef4d210a533f8f3b31a8a85c40f517a687ba54e61e35570668cd3b4",
+          "body_excerpt": "Advertising, professional, marketplace, and gaming platform abuses\nFor platform products and services that provide content or host ads that come from or can be influenced by third parties, our reputation or user engagement may be negatively affected by activity that is hostile or inappropriate. This activity may come from users impersonating other people or organizations, including through the use of AI technologies, dissemination of information that may be viewed as misleading or intended to ma"
+        },
+        "current": {
+          "order": 9,
+          "category": null,
+          "heading": "Abuse of our platforms may harm our reputation or user engagement.",
+          "word_count": 315,
+          "sentence_count": 11,
+          "text_sha256": "3c84f57bebd37f9423f6113f8515a576b858175d574a9ecce14fc95a4f5f6711",
+          "body_excerpt": "Advertising, professional, marketplace, and gaming platform abuses\nFor platform products and services that provide content or host ads that come from or can be influenced by third parties, our reputation or user engagement may be negatively affected by activity that is hostile or inappropriate. This activity may come from users impersonating other people or organizations, including through the use of AI technologies, dissemination of information that may be viewed as misleading or intended to ma"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.7621,
+          "match_score": 0.881,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -14,
+          "relative_word_count_delta": -0.0426
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 9,
+          "category": null,
+          "heading": "Our products and services, how they are used by customers, and how third-party products and services interact with them, may present security, privacy, and execution risks.",
+          "word_count": 185,
+          "sentence_count": 8,
+          "text_sha256": "b0d0de0ff47d9f167589a8022fa719d992100e5c445d2f249c2ea79c328e3923",
+          "body_excerpt": "Our products and services may contain defects in design, manufacture, or operation that make them insecure or ineffective for their intended purposes. For example, customers control our products and services, including our AI products, within their environments, and may deploy them in high-risk scenarios or utilize them inappropriately. Our products may also collect large amounts of data in manners which may not satisfy customers or regulatory requirements. Our customers also operate complex sys"
+        },
+        "current": {
+          "order": 10,
+          "category": null,
+          "heading": "Our products and services, how they are used by customers, and how third-party products and services interact with them, may present security, privacy, and execution risks.",
+          "word_count": 181,
+          "sentence_count": 7,
+          "text_sha256": "3b4e96bc38ed47909e29c57c1129e051451c154aba341290d8636daa8a46b7f2",
+          "body_excerpt": "Our products and services may contain defects in design, manufacture, or operation that make them insecure or ineffective for their intended purposes. For example, customers control our products and services, including our AI products, within their environments, and may deploy them in high-risk scenarios or utilize them inappropriately. Our products may also collect large amounts of data in manners which may not satisfy customers or regulatory requirements. Our customers also operate complex sys"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.994,
+          "match_score": 0.997,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -4,
+          "relative_word_count_delta": -0.0216
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "experiential_language_added"
+          ]
+        },
+        "prior": {
+          "order": 10,
+          "category": null,
+          "heading": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability",
+          "word_count": 380,
+          "sentence_count": 18,
+          "text_sha256": "94af5f3b4f7dab4d220ec6841d7503106a002823b2a2beacbc0c822734393826",
+          "body_excerpt": ". We are building AI into many of our offerings, including our productivity services, and we are also making AI available for our customers to use in solutions that they build. This AI may be developed by Microsoft or others, including our strategic partner, OpenAI. We expect these elements of our business to grow. We envision a future in which AI operating in devices, applications, and the cloud helps our customers be more productive in their work and personal lives. As with many innovations, A"
+        },
+        "current": {
+          "order": 11,
+          "category": null,
+          "heading": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability",
+          "word_count": 425,
+          "sentence_count": 18,
+          "text_sha256": "46719a9b331267f6f4fd34725f7bc3980eccceefbe9d6ea23c60c2990d4404f2",
+          "body_excerpt": ". We are providing access to AI across our offerings and enabling customers and partners to build AI-based solutions using our platforms. These capabilities may be developed by Microsoft or third parties and are becoming an increasing part of our business. The increasing scale and adoption of AI amplifies challenges that may affect its development, deployment, and use, which could give rise to reputational, competitive, or legal harm. Our AI models and the methodologies used to train them may be"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.7684,
+          "match_score": 0.8842,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 45,
+          "relative_word_count_delta": 0.1184
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 11,
+          "category": null,
+          "heading": "We may have excessive outages, data losses, and disruptions of our online services if we fail to maintain an adequate operations infrastructure.",
+          "word_count": 318,
+          "sentence_count": 10,
+          "text_sha256": "69543be93d0fa4155d01f984aed08f22aad3ad4e4afb250d93ec3a8076534686",
+          "body_excerpt": "Our increasing user traffic, growth in services, and the complexity of our products and services demand more computing power. We spend substantial amounts to build, purchase, or lease datacenters and equipment and to upgrade our technology and network infrastructure to handle more traffic on our websites and in our datacenters. Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and "
+        },
+        "current": {
+          "order": 13,
+          "category": null,
+          "heading": "We may experience outages, disruptions, or capacity constraints if we fail to maintain and operate adequate infrastructure or secure the resources necessary to support it.",
+          "word_count": 275,
+          "sentence_count": 6,
+          "text_sha256": "697e28c42cc52c7fb2a837b33ea256c8df01866005d58f9264e85730d62f39b5",
+          "body_excerpt": "Maintaining, securing, and operating our infrastructure requires that we maintain an Internet connectivity infrastructure and storage and compute capacity that is robust, resilient, and reliable within competitive, economic, and regulatory constraints that continue to evolve. The cost or availability of critical resources necessary to support our infrastructure, including power, networking supplies, servers, graphics processing units, and other components, could be adversely affected by a variet"
+        },
+        "similarity": {
+          "heading": 0.5825,
+          "body_token_cosine": 0.6989,
+          "match_score": 0.6407,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -43,
+          "relative_word_count_delta": -0.1352
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened",
+            "large_word_count_change"
+          ]
+        },
+        "prior": {
+          "order": 12,
+          "category": null,
+          "heading": "We may experience supply or quality problems.",
+          "word_count": 441,
+          "sentence_count": 20,
+          "text_sha256": "0a71b129c29b3c7e44c5470b6b0738c5100bf537d874cbd09e3f016cdf7334f9",
+          "body_excerpt": "There are limited suppliers for certain device and datacenter components. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Capacity available to us may be affected as competitors use some of the same suppliers and materials for hardware components. If components are delayed or become unavailable, whether because of supplier capa"
+        },
+        "current": {
+          "order": 14,
+          "category": null,
+          "heading": "We may experience other quality problems.",
+          "word_count": 252,
+          "sentence_count": 14,
+          "text_sha256": "f54ab4633df2610f6ce5de234b7e748cd94e11ba4f366c60c286fdbc8c48f87b",
+          "body_excerpt": "Our AI and other software products and services also have and may in the future experience quality or reliability problems. The processes we use to develop our software are imperfect. Like all software, our software contains bugs and other defects that interfere with their intended operation. Our customers rely on us for critical business functions and multiple workloads. Many of our products and services are interdependent on one another. Our products and services may be impacted by interaction"
+        },
+        "similarity": {
+          "heading": 0.881,
+          "body_token_cosine": 0.8356,
+          "match_score": 0.8583,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -189,
+          "relative_word_count_delta": -0.4286
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened"
+          ]
+        },
+        "prior": {
+          "order": 13,
+          "category": null,
+          "heading": "We are subject to a variety of new, existing, and evolving legal and regulatory requirements that could adversely affect our results of operations.",
+          "word_count": 1304,
+          "sentence_count": 49,
+          "text_sha256": "f57fb08b3244483ff08d9d37e5be68f35bd3ea5ffa4301df097044bfae4bbc41",
+          "body_excerpt": "We are subject to a wide range of laws, regulations, and legal requirements in the U.S. and globally, including those that may apply to our products and online services offerings, and those that impose requirements related to user privacy, telecommunications, data storage and protection, digital accessibility, advertising, and online safety. Laws in several jurisdictions, including EU Member State laws under the European Electronic Communications Code, increasingly define certain of our services"
+        },
+        "current": {
+          "order": 15,
+          "category": null,
+          "heading": "We are subject to a variety of new, existing, and evolving legal and regulatory requirements that could adversely affect our results of operations.",
+          "word_count": 1411,
+          "sentence_count": 51,
+          "text_sha256": "9233b8c9037e5599a61b9f05ea479475635d9dc1a1fbfed105958f861b2d5381",
+          "body_excerpt": "We are subject to a wide range of laws, regulations, and legal requirements in the U.S. and globally, including those that may apply to our products and online services offerings, and those that impose requirements related to user privacy, cybersecurity, telecommunications, data storage and protection, digital accessibility, advertising, and online safety. Laws in several jurisdictions, including EU Member State laws under the European Electronic Communications Code, increasingly define certain "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9846,
+          "match_score": 0.9923,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 107,
+          "relative_word_count_delta": 0.0821
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 14,
+          "category": null,
+          "heading": "We have claims and lawsuits against us that may result in adverse outcomes.",
+          "word_count": 148,
+          "sentence_count": 7,
+          "text_sha256": "aeeb61bc1602f061aa4f18801f150b6a2d47642afd9c96fd497b29867a04d231",
+          "body_excerpt": "We are subject to a variety of claims and lawsuits. These claims may arise from a wide variety of business practices and initiatives, including major new product releases, AI services, significant business transactions, warranty or product claims, employment practices, and regulation. As we continue to expand our business and offerings, we may experience new and novel legal claims. Adverse outcomes in some or all of these claims may result in significant monetary damages or injunctive relief tha"
+        },
+        "current": {
+          "order": 16,
+          "category": null,
+          "heading": "We have claims and lawsuits against us that may result in adverse outcomes.",
+          "word_count": 150,
+          "sentence_count": 7,
+          "text_sha256": "4ab4eccdf1155c07c347c794a78aae1118649c27baefd9fe1f5d27934c91d30a",
+          "body_excerpt": "We are subject to a variety of claims and lawsuits. These claims may arise from a wide variety of business practices and initiatives, including major new product releases, AI products and services, significant business transactions, warranty or product claims, employment practices, and regulation. As we continue to expand our business and offerings, we may experience new and novel legal claims. Adverse outcomes in some or all of these claims may result in significant monetary damages or injuncti"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9954,
+          "match_score": 0.9977,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 2,
+          "relative_word_count_delta": 0.0135
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 15,
+          "category": null,
+          "heading": "Our business with government customers may present additional uncertainties.",
+          "word_count": 152,
+          "sentence_count": 8,
+          "text_sha256": "97b9867e3e8d3e5657e774cd353778c424521e32247bbd3a3fcf0764b09549f0",
+          "body_excerpt": "We derive substantial revenue from government contracts. Government contracts and regulatory requirements can present risks and challenges not present in private commercial agreements. For instance, we are subject to government audits and investigations relating to these contracts, and we are required to provide assurance and attestations about our products and processes. If we do not satisfy contractual or regulatory requirements, we could be suspended or debarred as a governmental contractor, "
+        },
+        "current": {
+          "order": 17,
+          "category": null,
+          "heading": "Our business with government customers may present additional uncertainties.",
+          "word_count": 156,
+          "sentence_count": 9,
+          "text_sha256": "73191036cbe48822c7997178fcdc13bed47351fd2ebad210acfbe7665fc95647",
+          "body_excerpt": "We derive substantial revenue from government contracts. Government contracts and regulatory requirements can present risks and challenges not present in private commercial agreements. For instance, we are subject to government audits and investigations relating to these contracts, and we are required to provide assurance and attestations about our products and processes. If we do not satisfy contractual or regulatory requirements, we could be suspended or debarred as a governmental contractor, "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9925,
+          "match_score": 0.9963,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 4,
+          "relative_word_count_delta": 0.0263
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 16,
+          "category": null,
+          "heading": "We may have additional tax liabilities.",
+          "word_count": 399,
+          "sentence_count": 17,
+          "text_sha256": "016ec3b6db3613f4aec504b0ec5ca87a243a047128f6dcf59aea85d60a08ed58",
+          "body_excerpt": "We are subject to income taxes in the U.S. and many foreign jurisdictions. Significant judgment is required in determining our worldwide provision for income taxes. In the course of our business, there are many transactions and calculations where the ultimate tax determination is uncertain. We may recognize additional tax expense and be subject to additional tax liabilities due to changes in tax laws, regulations, and administrative practices and principles, including changes to the global tax f"
+        },
+        "current": {
+          "order": 18,
+          "category": null,
+          "heading": "We may have additional tax liabilities.",
+          "word_count": 393,
+          "sentence_count": 17,
+          "text_sha256": "69ff1abfc3ca0644db5e422119a1dd046d558399a95f5e6351b25dd5f146c08a",
+          "body_excerpt": "We are subject to income taxes in the U.S. and many foreign jurisdictions. Significant judgment is required in determining our worldwide provision for income taxes. In the course of our business, there are many transactions and calculations where the ultimate tax determination is uncertain. We may recognize additional tax expense and be subject to additional tax liabilities due to changes in tax laws, regulations, and administrative practices and principles, including changes to the global tax f"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9987,
+          "match_score": 0.9993,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -6,
+          "relative_word_count_delta": -0.015
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened"
+          ]
+        },
+        "prior": {
+          "order": 17,
+          "category": null,
+          "heading": "We face risks related to the protection and utilization of our intellectual property that may result in our business and operating results being harmed.",
+          "word_count": 208,
+          "sentence_count": 10,
+          "text_sha256": "53ba74e55733f8a7826099b77bf2bb4cbfa3537831d2e436d12e77563836960b",
+          "body_excerpt": "Protecting our intellectual property rights and combating unlicensed copying and use of our software, source code, and other intellectual property on a global basis is difficult. Similarly, the absence of harmonized patent laws makes it more difficult to ensure consistent respect for patent rights.\nChanges in the law may continue to weaken our ability to prevent the use of patented technology. Our increasing engagement with open source software will also cause us to license our intellectual prop"
+        },
+        "current": {
+          "order": 19,
+          "category": null,
+          "heading": "We face risks related to the protection and utilization of our intellectual property that may result in our business and operating results being harmed.",
+          "word_count": 155,
+          "sentence_count": 7,
+          "text_sha256": "2aab621eddab8a12edbbb6db1a89f537fb5139d9f4228228df6ed9f071d25427",
+          "body_excerpt": "Protecting our intellectual property rights and combating unlicensed copying and use of our software, source code, trade secrets, and other intellectual property on a global basis is difficult. Similarly, the absence of harmonized patent laws makes it more difficult to ensure consistent respect for patent rights.\nSource code, the detailed program commands for our software programs, is critical to our business. Unauthorized access to or disclosure of source code or other intellectual property may"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9061,
+          "match_score": 0.953,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -53,
+          "relative_word_count_delta": -0.2548
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 18,
+          "category": null,
+          "heading": "Third parties may claim that we infringe their intellectual property.",
+          "word_count": 152,
+          "sentence_count": 6,
+          "text_sha256": "165e924d1db67acc2646b9159aaed3e6280f5846f1b38021aca5bd229545a4b2",
+          "body_excerpt": "From time to time, others claim we infringe their intellectual property rights, including current copyright infringement and other claims arising from AI training and output. To resolve these claims, we may enter into royalty-bearing data access or licensing agreements on terms that are less favorable than currently available, stop selling or redesign affected products or services, or pay damages to satisfy indemnification commitments with our customers. Adverse outcomes could also include monet"
+        },
+        "current": {
+          "order": 20,
+          "category": null,
+          "heading": "Third parties may claim that we infringe their intellectual property.",
+          "word_count": 153,
+          "sentence_count": 6,
+          "text_sha256": "59c51bd6eade2b00693cf21cc37197afbd10f008756bf470b4cd8bfec9b86423",
+          "body_excerpt": "From time to time, others claim we infringe their intellectual property rights, including current copyright infringement and other claims arising from AI training, inference, and output. To resolve these claims, we may enter into royalty-bearing data access or licensing agreements on terms that are less favorable than currently available, stop selling or redesign affected products or services, or pay damages to satisfy indemnification commitments with our customers. Adverse outcomes could also i"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9957,
+          "match_score": 0.9978,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 1,
+          "relative_word_count_delta": 0.0066
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 19,
+          "category": null,
+          "heading": "If our reputation or our brands are damaged, our business and results of operations may be harmed",
+          "word_count": 209,
+          "sentence_count": 11,
+          "text_sha256": "541a43c4040bc777a11e072946bc537f067f6f9b560f07580474304a995cd87c",
+          "body_excerpt": ". Our reputation and brands are globally recognized and are important to our business. Our reputation and brands affect our ability to attract and retain consumer, business, and public-sector customers. There are numerous ways our reputation or brands could be damaged. These include product safety or quality issues, our environmental impact and sustainability, supply chain practices, or human rights record. We may experience backlash from customers, government entities, advocacy groups, employee"
+        },
+        "current": {
+          "order": 21,
+          "category": null,
+          "heading": "If our reputation or our brands are damaged, our business and results of operations may be harmed",
+          "word_count": 214,
+          "sentence_count": 11,
+          "text_sha256": "31cfcd2aca973501f406162571a9c7dcf3c96172d83849e5719eea082a7a5d3b",
+          "body_excerpt": ". Our reputation and brands are globally recognized and are important to our business. Our reputation and brands affect our ability to attract and retain consumer, business, and public-sector customers. There are numerous ways our reputation or brands could be damaged. These include product safety, quality, or accessibility issues, our environmental impact and sustainability, supply chain practices, or human rights record. We may experience backlash from customers, government entities, advocacy "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9923,
+          "match_score": 0.9961,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 5,
+          "relative_word_count_delta": 0.0239
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 20,
+          "category": null,
+          "heading": "Adverse economic or market conditions could harm our business.",
+          "word_count": 268,
+          "sentence_count": 13,
+          "text_sha256": "96bc6f8087e75bc1f06b11e4b7545bca0e659989d6f49d7b1a79ec5ef73ae0d0",
+          "body_excerpt": "Worsening economic conditions, including inflation, recession, pandemic, or other changes in economic conditions, may cause lower IT spending and adversely affect our results of operations. If demand for computing power, PCs, servers, and other computing devices declines, or consumer or business spending for those products declines, our results of operations could be adversely affected.\nOur product distribution system relies on an extensive partner and retail network. OEMs building devices that "
+        },
+        "current": {
+          "order": 22,
+          "category": null,
+          "heading": "Adverse economic or market conditions could harm our business.",
+          "word_count": 291,
+          "sentence_count": 12,
+          "text_sha256": "e25cbb959856f34c120bf378441ba76b42479e8ebc701ae6cf83540e1593cb88",
+          "body_excerpt": "Worsening economic conditions, including inflation, recession, pandemic, or other changes in economic conditions, periods of economic uncertainty, evolution of customer demand, technology investment cycles, interest rates, foreign exchange rates, or the timing and mix of customer spending, may cause lower or delayed IT spending and adversely affect our results of operations. If demand for computing power, PCs, servers, and other computing devices declines, or consumer or business spending for th"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9477,
+          "match_score": 0.9738,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 23,
+          "relative_word_count_delta": 0.0858
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 21,
+          "category": null,
+          "heading": "Catastrophic events or geopolitical conditions could disrupt our business.",
+          "word_count": 496,
+          "sentence_count": 17,
+          "text_sha256": "9fbac5a9b50d428a4e4359106d2b0ab26d3e4670c397993d31692f59bb5e7da9",
+          "body_excerpt": "A disruption or failure of our systems, operations, or supply chain because of a major earthquake, weather event, cyberattack, terrorist attack, pandemic, or other catastrophic event could cause delays in completing sales, providing services, or performing other critical functions. Our corporate headquarters, a significant portion of our research and development activities, and certain other essential business operations are in the Seattle, Washington area, and we have other business operations "
+        },
+        "current": {
+          "order": 23,
+          "category": null,
+          "heading": "Catastrophic events or geopolitical conditions could disrupt our business.",
+          "word_count": 498,
+          "sentence_count": 17,
+          "text_sha256": "885327fdd059ee7cb6940a4e629133ef0acade24943e080cd95dcf2faf4f7506",
+          "body_excerpt": "A disruption or failure of our systems, operations, or supply chain because of a major earthquake, weather event, cyberattack, terrorist attack, pandemic, or other catastrophic event could cause delays in completing sales, providing services, or performing other critical functions. As an example, our corporate headquarters, a significant portion of our research and development activities, and certain other essential business operations are in the Seattle, Washington area, and we have other busin"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9886,
+          "match_score": 0.9943,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 2,
+          "relative_word_count_delta": 0.004
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 22,
+          "category": null,
+          "heading": "Our global business exposes us to operational and economic risks.",
+          "word_count": 309,
+          "sentence_count": 11,
+          "text_sha256": "75ff4383a701f22bb4a86cf16f29d1fae642e7a556474f88deaf9bb598a6dfbc",
+          "body_excerpt": "Our customers, employees, and infrastructure are located throughout the world and a significant part of our revenue comes from international sales. The global nature of our business creates operational, economic, and geopolitical risks. Global, regional, and local economic developments, monetary policy, geopolitical tension, particularly between the U.S. and Europe, restrictions on international trade, such as tariffs and other controls on imports or exports, inflation, and recession, as well as"
+        },
+        "current": {
+          "order": 24,
+          "category": null,
+          "heading": "Our global business exposes us to operational and economic risks.",
+          "word_count": 308,
+          "sentence_count": 10,
+          "text_sha256": "304f14110a0754203a20920eb6acf2fbd8067e48e3efe17a72fc25ba1016a9a0",
+          "body_excerpt": "Our customers, employees, and infrastructure are located throughout the world and a significant part of our revenue comes from international sales. The global nature of our business creates operational, economic, and geopolitical risks. Global, regional, and local economic developments, monetary policy, geopolitical tension, restrictions on international trade, such as tariffs and other controls on imports or exports, inflation, and recession, as well as political and military disputes, could ad"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9804,
+          "match_score": 0.9902,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.0032
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 23,
+          "category": null,
+          "heading": "Our business depends on our ability to attract and retain talented employees.",
+          "word_count": 291,
+          "sentence_count": 14,
+          "text_sha256": "974818a7fb79af5581a725e117cee644671e542828143a230cd41ca571d929d5",
+          "body_excerpt": "Our business is based on successfully attracting, training, and retaining talented employees representing diverse backgrounds, experiences, and skill sets. The market for highly skilled workers and leaders in our industry is extremely competitive. Maintaining our brand and reputation, as well as an inclusive work environment that enables all our employees to thrive, are important to our ability to recruit and retain employees. We are also limited in our ability to recruit internationally by rest"
+        },
+        "current": {
+          "order": 25,
+          "category": null,
+          "heading": "Our business depends on our ability to attract and retain talented employees.",
+          "word_count": 291,
+          "sentence_count": 14,
+          "text_sha256": "974818a7fb79af5581a725e117cee644671e542828143a230cd41ca571d929d5",
+          "body_excerpt": "Our business is based on successfully attracting, training, and retaining talented employees representing diverse backgrounds, experiences, and skill sets. The market for highly skilled workers and leaders in our industry is extremely competitive. Maintaining our brand and reputation, as well as an inclusive work environment that enables all our employees to thrive, are important to our ability to recruit and retain employees. We are also limited in our ability to recruit internationally by rest"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      }
+    ],
+    "added": [
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 2,
+          "category": null,
+          "heading": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations.",
+          "word_count": 639,
+          "sentence_count": 24,
+          "text_sha256": "17e84514c386b080f841ed811994d11c7e88330e5bfa12c79e335f66b937adef",
+          "body_excerpt": "We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters, acquiring necessary components, and securing energy resources. These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue"
+        }
+      },
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 3,
+          "category": null,
+          "heading": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+          "word_count": 413,
+          "sentence_count": 16,
+          "text_sha256": "1dc4525e2990900756b062330b823b84d325bc514fa9d89049c023f3dfc2df0c",
+          "body_excerpt": "Our ability to succeed depends on our ability to develop and deliver differentiated products and services that meet evolving customer needs, achieve broad adoption, maintain customer trust, and generate sustainable revenue and growth. The markets for cloud-based and AI products and services are highly dynamic, characterized by shifting customer expectations, increasing regulatory and governmental scrutiny, intense competition, and rapid technological change, such as the accelerating importance o"
+        }
+      },
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 12,
+          "category": null,
+          "heading": "We may be unable to develop and expand adequate infrastructure.",
+          "word_count": 813,
+          "sentence_count": 30,
+          "text_sha256": "818ba9ab1b980250ea47a5e054d7359cec7ef4d99d5e92838c4d3ea4b1bad757",
+          "body_excerpt": "Our increasing user traffic, our growth in services, and the complexity of our products and services demand more infrastructure capacity and computing power. We have spent and will continue to spend substantial amounts to build, purchase, or lease datacenters and equipment and to upgrade our technology and network infrastructure. Our infrastructure capacity depends on the availability of permitted and buildable land, predictable and affordable energy, networking supplies, and servers, including "
+        }
+      }
+    ],
+    "removed": [
+      {
+        "change_type": "removed",
+        "classification": {
+          "change_type": "removed",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_current_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_removed"
+          ]
+        },
+        "factor": {
+          "order": 2,
+          "category": null,
+          "heading": "Our focus on cloud-based and AI services presents execution and competitive risks.",
+          "word_count": 347,
+          "sentence_count": 15,
+          "text_sha256": "4679289199ebab9cf2b589da7dc313bb326dd4e8adbadd3b44bf9f77f1d06494",
+          "body_excerpt": "We are incurring significant costs to build and maintain infrastructure to support cloud-based and AI services, reducing operating margins. Whether we succeed in cloud-based and AI services depends on our execution in several areas, including:\n•Continuing to bring to market compelling cloud-based and AI services and products that generate increasing traffic and market share.\n•Maintaining the utility, compatibility, and performance of our cloud-based and AI services on the growing array of comput"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Automatic change labels are hidden candidates, not ground truth.",
+    "One-to-one matching does not represent split or merged factors."
+  ]
+}

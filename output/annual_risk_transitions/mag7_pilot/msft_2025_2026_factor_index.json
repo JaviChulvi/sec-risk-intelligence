@@ -1,0 +1,84 @@
+{
+  "company": "MSFT",
+  "purpose": "blind_annotation_factor_heading_index",
+  "prior": {
+    "report_date": "2025-06-30",
+    "factors": [
+      {
+        "order": 1,
+        "category": null,
+        "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations."
+      },
+      {
+        "order": 2,
+        "category": "Competition in the technology sector",
+        "heading": "Competition among platform-based ecosystems"
+      },
+      {
+        "order": 3,
+        "category": "Business model competition",
+        "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+      },
+      {
+        "order": 4,
+        "category": "Security of our information technology",
+        "heading": "Security of our products, services, devices, and customers’ data"
+      },
+      {
+        "order": 5,
+        "category": "Security of our information technology",
+        "heading": "Development and deployment of defensive measures"
+      },
+      {
+        "order": 6,
+        "category": "Security of our information technology",
+        "heading": "Abuse of our platforms may harm our reputation or user engagement."
+      },
+      {
+        "order": 7,
+        "category": "Security of our information technology",
+        "heading": "Advertising, professional, marketplace, and gaming platform abuses"
+      }
+    ]
+  },
+  "current": {
+    "report_date": "2026-06-30",
+    "factors": [
+      {
+        "order": 1,
+        "category": null,
+        "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations."
+      },
+      {
+        "order": 2,
+        "category": "Competition in the technology sector",
+        "heading": "Competition among platform-based ecosystems"
+      },
+      {
+        "order": 3,
+        "category": "Business model competition",
+        "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+      },
+      {
+        "order": 4,
+        "category": "Security of our information technology",
+        "heading": "Security of our products, services, devices, and customers’ data"
+      },
+      {
+        "order": 5,
+        "category": "Security of our information technology",
+        "heading": "Development and deployment of defensive measures"
+      },
+      {
+        "order": 6,
+        "category": "Security of our information technology",
+        "heading": "Abuse of our platforms may harm our reputation or user engagement."
+      },
+      {
+        "order": 7,
+        "category": "Security of our information technology",
+        "heading": "Advertising, professional, marketplace, and gaming platform abuses"
+      }
+    ]
+  }
+}

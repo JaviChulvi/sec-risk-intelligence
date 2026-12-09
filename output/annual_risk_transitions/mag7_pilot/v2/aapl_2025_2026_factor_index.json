@@ -1,0 +1,289 @@
+{
+  "company": "AAPL",
+  "purpose": "blind_annotation_factor_heading_index",
+  "prior": {
+    "report_date": "2025-09-27",
+    "factors": [
+      {
+        "order": 1,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "The Company’s operations and performance depend significantly on global and regional economic conditions and adverse economic conditions can materially adversely affect the Company’s business, results of operations, financial condition and stock price."
+      },
+      {
+        "order": 2,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "The Company’s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+      },
+      {
+        "order": 3,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "Global markets for the Company’s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets."
+      },
+      {
+        "order": 4,
+        "category": "Business Risks",
+        "heading": "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products and services."
+      },
+      {
+        "order": 5,
+        "category": "Business Risks",
+        "heading": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S."
+      },
+      {
+        "order": 6,
+        "category": "Business Risks",
+        "heading": "Future operating results depend upon the Company’s ability to obtain components in sufficient quantities on commercially reasonable terms."
+      },
+      {
+        "order": 7,
+        "category": "Business Risks",
+        "heading": "The Company’s products and services may be affected from time to time by design and manufacturing defects that could materially adversely affect the Company’s business and result in harm to the Company’s reputation."
+      },
+      {
+        "order": 8,
+        "category": "Business Risks",
+        "heading": "The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk."
+      },
+      {
+        "order": 9,
+        "category": "Business Risks",
+        "heading": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms, or at all."
+      },
+      {
+        "order": 10,
+        "category": "Business Risks",
+        "heading": "The Company’s future performance depends in part on support from third-party software developers."
+      },
+      {
+        "order": 11,
+        "category": "Business Risks",
+        "heading": "Failure to obtain or create digital content that appeals to the Company’s customers, or to make such content available on commercially reasonable terms, could have a material adverse impact on the Company’s business, results of operations and financial condition."
+      },
+      {
+        "order": 12,
+        "category": "Business Risks",
+        "heading": "The Company’s success depends largely on the talents and efforts of its team members, the continued service and availability of highly skilled employees, including key personnel, and the Company’s ability to nurture its distinctive and inclusive culture."
+      },
+      {
+        "order": 13,
+        "category": "Business Risks",
+        "heading": "The Company depends on the performance of carriers and other resellers."
+      },
+      {
+        "order": 14,
+        "category": "Business Risks",
+        "heading": "The Company’s business and reputation are impacted by information technology system failures and network disruptions."
+      },
+      {
+        "order": 15,
+        "category": "Business Risks",
+        "heading": "Losses or unauthorized access to or releases of confidential information, including personal information, could subject the Company to significant reputational, financial, legal and operational consequences."
+      },
+      {
+        "order": 16,
+        "category": "Business Risks",
+        "heading": "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company’s ongoing business, present risks not originally contemplated, and materially adversely affect the Company’s business, reputation, results of operations and financial condition."
+      },
+      {
+        "order": 17,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company’s business, results of operations and financial condition could be adversely impacted by unfavorable results of legal proceedings or government investigations."
+      },
+      {
+        "order": 18,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company is subject to complex and changing laws and regulations worldwide, which exposes the Company to potential liabilities, increased costs and other adverse effects on the Company’s business."
+      },
+      {
+        "order": 19,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "Varied stakeholder expectations about social and other issues expose the Company to potential liabilities, increased costs, reputational harm, and other adverse effects on the Company’s business."
+      },
+      {
+        "order": 20,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The technology industry, including, in some instances, the Company, is subject to intense media, political and regulatory scrutiny, which exposes the Company to increasing regulation, government investigations, legal actions and penalties."
+      },
+      {
+        "order": 21,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company’s business is subject to a variety of U.S. and international laws, rules, policies and other obligations regarding the collection, use, protection and transfer of personal data."
+      },
+      {
+        "order": 22,
+        "category": "Financial Risks",
+        "heading": "The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors."
+      },
+      {
+        "order": 23,
+        "category": "Financial Risks",
+        "heading": "The Company’s financial performance is subject to risks associated with changes in the value of the U.S. dollar relative to local currencies."
+      },
+      {
+        "order": 24,
+        "category": "Financial Risks",
+        "heading": "The Company is exposed to credit risk and fluctuations in the values of its investment portfolio."
+      },
+      {
+        "order": 25,
+        "category": "Financial Risks",
+        "heading": "The Company is exposed to credit risk on its trade accounts receivable, vendor non-trade receivables and prepayments related to long-term supply agreements, and this risk is heightened during periods when economic conditions worsen."
+      },
+      {
+        "order": 26,
+        "category": "Financial Risks",
+        "heading": "The Company is subject to changes in tax rates, the adoption of new U.S. or international tax legislation and exposure to additional tax liabilities."
+      },
+      {
+        "order": 27,
+        "category": "General Risks",
+        "heading": "The price of the Company’s stock is subject to volatility."
+      }
+    ]
+  },
+  "current": {
+    "report_date": "2026-09-26",
+    "factors": [
+      {
+        "order": 1,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "The Company’s operations and performance depend significantly on global and regional economic conditions."
+      },
+      {
+        "order": 2,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "The Company’s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+      },
+      {
+        "order": 3,
+        "category": "Macroeconomic and Industry Risks",
+        "heading": "Global markets for the Company’s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets."
+      },
+      {
+        "order": 4,
+        "category": "Business Risks",
+        "heading": "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products, services and technologies."
+      },
+      {
+        "order": 5,
+        "category": "Business Risks",
+        "heading": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S."
+      },
+      {
+        "order": 6,
+        "category": "Business Risks",
+        "heading": "Future operating results depend upon the Company’s ability to obtain components, compute capacity and storage resources in sufficient quantities and on commercially reasonable terms."
+      },
+      {
+        "order": 7,
+        "category": "Business Risks",
+        "heading": "The Company’s products, services and technologies, including artificial intelligence technologies and features, may be affected from time to time by design and manufacturing defects."
+      },
+      {
+        "order": 8,
+        "category": "Business Risks",
+        "heading": "The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk."
+      },
+      {
+        "order": 9,
+        "category": "Business Risks",
+        "heading": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms, or at all."
+      },
+      {
+        "order": 10,
+        "category": "Business Risks",
+        "heading": "The Company’s future performance depends in part on support from third-party software developers."
+      },
+      {
+        "order": 11,
+        "category": "Business Risks",
+        "heading": "The Company may be unable to obtain or create digital content that appeals to the Company’s customers or to make such content available on commercially reasonable terms."
+      },
+      {
+        "order": 12,
+        "category": "Business Risks",
+        "heading": "The Company’s success depends largely on the talents and efforts of its team members, the continued service and availability of highly skilled employees, including key personnel, and the Company’s ability to nurture its distinctive and inclusive culture."
+      },
+      {
+        "order": 13,
+        "category": "Business Risks",
+        "heading": "The Company depends on the performance of carriers and other resellers."
+      },
+      {
+        "order": 14,
+        "category": "Business Risks",
+        "heading": "The Company’s business and reputation are impacted by information technology system failures and network disruptions."
+      },
+      {
+        "order": 15,
+        "category": "Business Risks",
+        "heading": "The Company experiences cybersecurity incidents and inadvertent losses and unauthorized access to or releases of confidential information, including personal information."
+      },
+      {
+        "order": 16,
+        "category": "Business Risks",
+        "heading": "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company’s ongoing business and present risks not originally contemplated."
+      },
+      {
+        "order": 17,
+        "category": "Business Risks",
+        "heading": "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business."
+      },
+      {
+        "order": 18,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company is subject to the risks of adverse impacts from legal proceedings and government investigations."
+      },
+      {
+        "order": 19,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company is subject to the risks and costs of complex and changing laws and regulations worldwide."
+      },
+      {
+        "order": 20,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "Varied stakeholder expectations about social and other issues expose the Company to potential liabilities, increased costs, reputational harm, and other adverse effects on the Company’s business."
+      },
+      {
+        "order": 21,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The technology industry, including, in some instances, the Company, is subject to intense media, political and regulatory scrutiny, which exposes the Company to increasing regulation, government investigations, legal actions and penalties."
+      },
+      {
+        "order": 22,
+        "category": "Legal and Regulatory Compliance Risks",
+        "heading": "The Company’s business is subject to a variety of U.S. and international laws, rules, policies and other obligations regarding the collection, use, protection and transfer of personal data."
+      },
+      {
+        "order": 23,
+        "category": "Financial Risks",
+        "heading": "The Company’s net sales, gross margins and results of operations are subject to volatility and downward pressure due to a variety of factors."
+      },
+      {
+        "order": 24,
+        "category": "Financial Risks",
+        "heading": "The Company’s financial performance is subject to risks associated with changes in the value of the U.S. dollar relative to local currencies."
+      },
+      {
+        "order": 25,
+        "category": "Financial Risks",
+        "heading": "The Company is exposed to credit risk and fluctuations in the values of its investment portfolio."
+      },
+      {
+        "order": 26,
+        "category": "Financial Risks",
+        "heading": "The Company is exposed to credit risk on its trade accounts receivable, vendor non-trade receivables and prepayments related to long-term supply agreements, and this risk is heightened during periods when economic conditions worsen."
+      },
+      {
+        "order": 27,
+        "category": "Financial Risks",
+        "heading": "The Company is subject to changes in tax rates, the adoption of new U.S. or international tax legislation and exposure to additional tax liabilities."
+      },
+      {
+        "order": 28,
+        "category": "General Risks",
+        "heading": "The price of the Company’s stock is subject to volatility."
+      }
+    ]
+  }
+}

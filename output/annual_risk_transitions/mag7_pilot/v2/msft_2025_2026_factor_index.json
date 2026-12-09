@@ -1,0 +1,254 @@
+{
+  "company": "MSFT",
+  "purpose": "blind_annotation_factor_heading_index",
+  "prior": {
+    "report_date": "2025-06-30",
+    "factors": [
+      {
+        "order": 1,
+        "category": null,
+        "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations."
+      },
+      {
+        "order": 2,
+        "category": null,
+        "heading": "Our focus on cloud-based and AI services presents execution and competitive risks."
+      },
+      {
+        "order": 3,
+        "category": null,
+        "heading": "We make significant investments in products and services that may not achieve expected returns."
+      },
+      {
+        "order": 4,
+        "category": null,
+        "heading": "Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business."
+      },
+      {
+        "order": 5,
+        "category": null,
+        "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+      },
+      {
+        "order": 6,
+        "category": null,
+        "heading": "Disclosure and misuse of personal data could result in liability and harm our reputation."
+      },
+      {
+        "order": 7,
+        "category": null,
+        "heading": "We may not be able to protect information in our products and services from use by others"
+      },
+      {
+        "order": 8,
+        "category": null,
+        "heading": "Abuse of our platforms may harm our reputation or user engagement."
+      },
+      {
+        "order": 9,
+        "category": null,
+        "heading": "Our products and services, how they are used by customers, and how third-party products and services interact with them, may present security, privacy, and execution risks."
+      },
+      {
+        "order": 10,
+        "category": null,
+        "heading": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability"
+      },
+      {
+        "order": 11,
+        "category": null,
+        "heading": "We may have excessive outages, data losses, and disruptions of our online services if we fail to maintain an adequate operations infrastructure."
+      },
+      {
+        "order": 12,
+        "category": null,
+        "heading": "We may experience supply or quality problems."
+      },
+      {
+        "order": 13,
+        "category": null,
+        "heading": "We are subject to a variety of new, existing, and evolving legal and regulatory requirements that could adversely affect our results of operations."
+      },
+      {
+        "order": 14,
+        "category": null,
+        "heading": "We have claims and lawsuits against us that may result in adverse outcomes."
+      },
+      {
+        "order": 15,
+        "category": null,
+        "heading": "Our business with government customers may present additional uncertainties."
+      },
+      {
+        "order": 16,
+        "category": null,
+        "heading": "We may have additional tax liabilities."
+      },
+      {
+        "order": 17,
+        "category": null,
+        "heading": "We face risks related to the protection and utilization of our intellectual property that may result in our business and operating results being harmed."
+      },
+      {
+        "order": 18,
+        "category": null,
+        "heading": "Third parties may claim that we infringe their intellectual property."
+      },
+      {
+        "order": 19,
+        "category": null,
+        "heading": "If our reputation or our brands are damaged, our business and results of operations may be harmed"
+      },
+      {
+        "order": 20,
+        "category": null,
+        "heading": "Adverse economic or market conditions could harm our business."
+      },
+      {
+        "order": 21,
+        "category": null,
+        "heading": "Catastrophic events or geopolitical conditions could disrupt our business."
+      },
+      {
+        "order": 22,
+        "category": null,
+        "heading": "Our global business exposes us to operational and economic risks."
+      },
+      {
+        "order": 23,
+        "category": null,
+        "heading": "Our business depends on our ability to attract and retain talented employees."
+      }
+    ]
+  },
+  "current": {
+    "report_date": "2026-06-30",
+    "factors": [
+      {
+        "order": 1,
+        "category": null,
+        "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations."
+      },
+      {
+        "order": 2,
+        "category": null,
+        "heading": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations."
+      },
+      {
+        "order": 3,
+        "category": null,
+        "heading": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth."
+      },
+      {
+        "order": 4,
+        "category": null,
+        "heading": "We make significant investments in products and services that may not achieve expected returns."
+      },
+      {
+        "order": 5,
+        "category": null,
+        "heading": "Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business."
+      },
+      {
+        "order": 6,
+        "category": null,
+        "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+      },
+      {
+        "order": 7,
+        "category": null,
+        "heading": "Disclosure and misuse of personal data could result in liability and harm our reputation."
+      },
+      {
+        "order": 8,
+        "category": null,
+        "heading": "We may not be able to protect information in our products and services from use by others"
+      },
+      {
+        "order": 9,
+        "category": null,
+        "heading": "Abuse of our platforms may harm our reputation or user engagement."
+      },
+      {
+        "order": 10,
+        "category": null,
+        "heading": "Our products and services, how they are used by customers, and how third-party products and services interact with them, may present security, privacy, and execution risks."
+      },
+      {
+        "order": 11,
+        "category": null,
+        "heading": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability"
+      },
+      {
+        "order": 12,
+        "category": null,
+        "heading": "We may be unable to develop and expand adequate infrastructure."
+      },
+      {
+        "order": 13,
+        "category": null,
+        "heading": "We may experience outages, disruptions, or capacity constraints if we fail to maintain and operate adequate infrastructure or secure the resources necessary to support it."
+      },
+      {
+        "order": 14,
+        "category": null,
+        "heading": "We may experience other quality problems."
+      },
+      {
+        "order": 15,
+        "category": null,
+        "heading": "We are subject to a variety of new, existing, and evolving legal and regulatory requirements that could adversely affect our results of operations."
+      },
+      {
+        "order": 16,
+        "category": null,
+        "heading": "We have claims and lawsuits against us that may result in adverse outcomes."
+      },
+      {
+        "order": 17,
+        "category": null,
+        "heading": "Our business with government customers may present additional uncertainties."
+      },
+      {
+        "order": 18,
+        "category": null,
+        "heading": "We may have additional tax liabilities."
+      },
+      {
+        "order": 19,
+        "category": null,
+        "heading": "We face risks related to the protection and utilization of our intellectual property that may result in our business and operating results being harmed."
+      },
+      {
+        "order": 20,
+        "category": null,
+        "heading": "Third parties may claim that we infringe their intellectual property."
+      },
+      {
+        "order": 21,
+        "category": null,
+        "heading": "If our reputation or our brands are damaged, our business and results of operations may be harmed"
+      },
+      {
+        "order": 22,
+        "category": null,
+        "heading": "Adverse economic or market conditions could harm our business."
+      },
+      {
+        "order": 23,
+        "category": null,
+        "heading": "Catastrophic events or geopolitical conditions could disrupt our business."
+      },
+      {
+        "order": 24,
+        "category": null,
+        "heading": "Our global business exposes us to operational and economic risks."
+      },
+      {
+        "order": 25,
+        "category": null,
+        "heading": "Our business depends on our ability to attract and retain talented employees."
+      }
+    ]
+  }
+}

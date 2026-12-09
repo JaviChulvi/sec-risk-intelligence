@@ -1,0 +1,1886 @@
+{
+  "generated_at_utc": "2026-11-24T06:59:45.902323+00:00",
+  "purpose": "local_annual_risk_transition_validation",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2023_000001961724000225.htm",
+      "source_sha256": "f7d48a9bfd108eb0a5abc9b7d95781f8ff03dd3b3b373e20823a6602c215b2d4",
+      "item_1a_word_count": 18832,
+      "segmented_factor_count": 40,
+      "filing": {
+        "company": "JPMorgan Chase & Co",
+        "ticker": "JPM",
+        "cik": "0000019617",
+        "form": "10-K",
+        "filing_date": "2024-02-16",
+        "report_date": "2023-12-31",
+        "accession_number": "0000019617-24-000225"
+      }
+    },
+    "current": {
+      "source_path": "data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2024_000001961725000270.htm",
+      "source_sha256": "f62bd288f3c4492140db19629acf7b9a8de9da72caf895b724a4229dc5b72d96",
+      "item_1a_word_count": 18910,
+      "segmented_factor_count": 41,
+      "filing": {
+        "company": "JPMorgan Chase & Co",
+        "ticker": "JPM",
+        "cik": "0000019617",
+        "form": "10-K",
+        "filing_date": "2025-02-14",
+        "report_date": "2024-12-31",
+        "accession_number": "0000019617-25-000270"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "JPM",
+    "prior_filing": {
+      "company": "JPMorgan Chase & Co",
+      "ticker": "JPM",
+      "cik": "0000019617",
+      "form": "10-K",
+      "filing_date": "2024-02-16",
+      "report_date": "2023-12-31",
+      "accession_number": "0000019617-24-000225",
+      "document_url": "local:data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2023_000001961724000225.htm"
+    },
+    "current_filing": {
+      "company": "JPMorgan Chase & Co",
+      "ticker": "JPM",
+      "cik": "0000019617",
+      "form": "10-K",
+      "filing_date": "2025-02-14",
+      "report_date": "2024-12-31",
+      "accession_number": "0000019617-25-000270",
+      "document_url": "local:data/edgar_crawler_live/RAW_FILINGS/10-K/19617_10K_2024_000001961725000270.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 40,
+      "current_factor_count": 41,
+      "matched_factor_count": 39,
+      "unchanged_factor_count": 0,
+      "editorial_factor_count": 7,
+      "incremental_factor_count": 9,
+      "substantive_factor_count": 10,
+      "unclear_factor_count": 13,
+      "added_factor_count": 2,
+      "removed_factor_count": 1,
+      "prior_word_count": 17836,
+      "current_word_count": 17942,
+      "word_count_delta": 106,
+      "mean_match_score": 0.8598
+    },
+    "matched": [
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 1,
+          "category": "Regulatory",
+          "heading": "JPMorgan Chase’s businesses are highly regulated, and the laws, rules and regulations that apply to JPMorgan Chase have a significant impact on its business and operations.",
+          "word_count": 375,
+          "sentence_count": 8,
+          "text_sha256": "181a96ea0b2756001814f9b10f3c76ebd0538a5285cdf78aaa809b029a315c20",
+          "body_excerpt": "JPMorgan Chase is a financial services firm with operations worldwide. JPMorgan Chase must comply with the laws, rules and regulations that apply to its operations in all of the jurisdictions around the world in which it does business, and financial services firms such as JPMorgan Chase are subject to extensive and constantly-evolving regulation and supervision.\nThe regulation and supervision of JPMorgan Chase significantly affects the way that it conducts its business and structures its operati"
+        },
+        "current": {
+          "order": 1,
+          "category": "Regulatory",
+          "heading": "JPMorganChase’s businesses are highly regulated, and the laws, rules and regulations that apply to JPMorganChase have a significant impact on its business and operations.",
+          "word_count": 441,
+          "sentence_count": 11,
+          "text_sha256": "155b1c3d70f779458546f617f10e4a8aa685a78213730a0871adf9fee08057de",
+          "body_excerpt": "JPMorganChase is a financial services firm with operations worldwide. JPMorganChase must comply with the laws, rules and regulations that apply to its operations in all of the jurisdictions around the world in which it does business, and financial services firms such as JPMorganChase are subject to extensive and constantly-evolving regulation and supervision.\nThe regulation and supervision of JPMorganChase significantly affects the way that it conducts its business and structures its operations,"
+        },
+        "similarity": {
+          "heading": 0.994,
+          "body_token_cosine": 0.6611,
+          "match_score": 0.8276,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 66,
+          "relative_word_count_delta": 0.176
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 2,
+          "category": "Regulatory",
+          "heading": "Differences and inconsistencies in financial services regulation and supervision can negatively impact JPMorgan Chase’s businesses, operations and financial results.",
+          "word_count": 624,
+          "sentence_count": 11,
+          "text_sha256": "cc2db37a5ca7fe1f79a52f7b22017f10b990155ac2fe5b7d89a130954bc864f9",
+          "body_excerpt": "The content and application of laws, rules and regulations affecting financial services firms can vary according to factors such as the size of the firm, the jurisdiction in which it is organized or operates, and other criteria. For example:\n•larger firms such as JPMorgan Chase are often subject to more stringent supervision, regulation and regulatory scrutiny\n•financial technology companies and other non-traditional competitors may not be subject to banking regulation, or may be supervised by a"
+        },
+        "current": {
+          "order": 2,
+          "category": "Regulatory",
+          "heading": "Differences and inconsistencies in financial services regulation and supervision can negatively impact JPMorganChase’s businesses, operations and financial results.",
+          "word_count": 620,
+          "sentence_count": 11,
+          "text_sha256": "876f41d30fcba168cfcd0c56bfa605e039844e587bc8ef71be22484e26f6b5f4",
+          "body_excerpt": "The content and application of laws, rules and regulations affecting financial services firms can vary according to factors such as the size of the firm, the jurisdiction in which it is organized or operates, and other criteria. For example:\n•larger firms such as JPMorganChase are often subject to more stringent supervision, regulation and regulatory scrutiny\n•financial technology companies and other non-traditional competitors may not be subject to banking regulation, or may be supervised by a "
+        },
+        "similarity": {
+          "heading": 0.9969,
+          "body_token_cosine": 0.8909,
+          "match_score": 0.9439,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -4,
+          "relative_word_count_delta": -0.0064
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 3,
+          "category": "Regulatory",
+          "heading": "Resolving regulatory investigations can subject JPMorgan Chase to significant penalties and collateral consequences, and could result in higher compliance costs or restrictions on its operations.",
+          "word_count": 871,
+          "sentence_count": 17,
+          "text_sha256": "c6230fee48965381b4a4e515c2b75d2cc3f94270578f3750f0fe2b7eaa1dfca5",
+          "body_excerpt": "JPMorgan Chase is subject to heightened oversight and scrutiny from regulatory authorities in many jurisdictions. JPMorgan Chase has paid significant fines, provided other monetary relief, incurred other penalties and experienced other repercussions in connection with resolving investigations and enforcement actions by governmental agencies. JPMorgan Chase could become subject to similar regulatory or governmental resolutions or other actions in the future, and addressing the requirements of any"
+        },
+        "current": {
+          "order": 3,
+          "category": "Regulatory",
+          "heading": "Resolving regulatory investigations can subject JPMorganChase to significant penalties and collateral consequences, and could result in higher compliance costs or restrictions on its operations.",
+          "word_count": 930,
+          "sentence_count": 19,
+          "text_sha256": "0117d82d1ea649e5e9c8e6d4214c922652ef818584a77b7577905099a8b0cfc7",
+          "body_excerpt": "JPMorganChase is subject to heightened oversight and scrutiny from regulatory authorities in many jurisdictions. JPMorganChase has paid significant fines, provided other monetary relief, incurred other\npenalties and experienced other repercussions in connection with resolving investigations and enforcement actions by governmental agencies. JPMorganChase could become subject to similar regulatory or governmental resolutions or other actions in the future, and addressing the requirements of any su"
+        },
+        "similarity": {
+          "heading": 0.9974,
+          "body_token_cosine": 0.7253,
+          "match_score": 0.8614,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 59,
+          "relative_word_count_delta": 0.0677
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 4,
+          "category": "Regulatory",
+          "heading": "Requirements for the orderly resolution of JPMorgan Chase could result in JPMorgan Chase having to restructure or reorganize its businesses and could increase its funding or operational costs or curtail its businesses.",
+          "word_count": 210,
+          "sentence_count": 6,
+          "text_sha256": "332825f605d51a797e0df537b3db12103bc35e9b12825d9e4c52fdc59c7bdb5c",
+          "body_excerpt": "JPMorgan Chase is required under Federal Reserve and FDIC rules to prepare and submit periodically to those agencies a detailed plan for rapid and orderly resolution in bankruptcy, without extraordinary government support, in the event of material financial distress or failure. The evaluation of JPMorgan Chase’s resolution plan by these agencies may change, and the requirements for resolution plans may be modified from time to time. Any such determinations or modifications could result in JPMorg"
+        },
+        "current": {
+          "order": 5,
+          "category": "Regulatory",
+          "heading": "Requirements for the orderly resolution of JPMorganChase could result in JPMorganChase having to restructure or reorganize its businesses and could increase its funding or operational costs or curtail its businesses.",
+          "word_count": 201,
+          "sentence_count": 6,
+          "text_sha256": "c3b4b24b1deab0ad5462178794d338afdceba775b79eb02e9b17da747815e85f",
+          "body_excerpt": "JPMorganChase is required under Federal Reserve and FDIC rules to prepare and submit periodically to those agencies a detailed plan for rapid and orderly resolution in bankruptcy, without extraordinary government support, in the event of material financial distress or failure. The evaluation of JPMorganChase’s resolution plan by these agencies may change, and the requirements for resolution plans may be modified from time to time. Any such determinations or modifications could result in JPMorgan"
+        },
+        "similarity": {
+          "heading": 0.9954,
+          "body_token_cosine": 0.6346,
+          "match_score": 0.815,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -9,
+          "relative_word_count_delta": -0.0429
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 5,
+          "category": "Regulatory",
+          "heading": "Holders of JPMorgan Chase & Co.’s debt and equity securities will absorb losses if it were to enter into a resolution.",
+          "word_count": 438,
+          "sentence_count": 12,
+          "text_sha256": "91152b9eb19eae806997e5645bbaeafc84e88b449162c882d19e17db47b2c760",
+          "body_excerpt": "Federal Reserve rules require that JPMorgan Chase & Co. (the “Parent Company”) maintain minimum levels of unsecured external long-term debt and other loss-absorbing capacity with specific terms (“eligible LTD”) for purposes of recapitalizing JPMorgan Chase’s operating subsidiaries if the Parent Company were to enter into a resolution either:\n•in a bankruptcy proceeding under Chapter 11 of the U.S. Bankruptcy Code, or\n•in a receivership administered by the FDIC under Title II of the Dodd-Frank Ac"
+        },
+        "current": {
+          "order": 6,
+          "category": "Regulatory",
+          "heading": "Holders of JPMorgan Chase & Co.’s debt and equity securities will absorb losses if it were to enter into a resolution.",
+          "word_count": 444,
+          "sentence_count": 10,
+          "text_sha256": "dca8420c621ae32344294f2b906e05be6cecfbf09ea051f1da50ce287c994fb7",
+          "body_excerpt": "Federal Reserve rules require that JPMorgan Chase & Co. (the “Parent Company”) maintain minimum levels of unsecured external long-term debt and other loss-absorbing capacity with specific terms (“eligible LTD”) for purposes of recapitalizing JPMorganChase’s operating subsidiaries if the Parent Company were to enter into a resolution either:\n•in a bankruptcy proceeding under Chapter 11 of the U.S. Bankruptcy Code, or\n•in a receivership administered by the FDIC under Title II of the Dodd-Frank Act"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9268,
+          "match_score": 0.9634,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 6,
+          "relative_word_count_delta": 0.0137
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "large_expansion_or_contraction_of_matched_risk"
+          ],
+          "signals": [
+            "large_word_count_change"
+          ]
+        },
+        "prior": {
+          "order": 6,
+          "category": "Political",
+          "heading": "Economic uncertainty or instability caused by political or geopolitical developments can negatively impact JPMorgan Chase’s businesses.",
+          "word_count": 881,
+          "sentence_count": 12,
+          "text_sha256": "c183c3647b4600881d83bf04f7240874f915e5a3d58c8d016e2768e805b1bba9",
+          "body_excerpt": "Political developments in the U.S. and other countries can cause uncertainty in the economic environment and market conditions in which JPMorgan Chase operates its businesses. Certain governmental policy initiatives, as well as heightened geopolitical tensions, could significantly affect U.S. and global economic growth and cause higher volatility in the financial markets, including:\n•an outbreak or escalation of hostilities, or other geopolitical instabilities\n•monetary policies and actions take"
+        },
+        "current": {
+          "order": 7,
+          "category": "Political",
+          "heading": "Economic uncertainty or instability caused by political and geopolitical developments can negatively impact JPMorganChase’s businesses.",
+          "word_count": 508,
+          "sentence_count": 8,
+          "text_sha256": "85a11e1fc48159da6e79f1f54b9b5d1779649c162e7f8096addc5968f2ce749e",
+          "body_excerpt": "Political developments in the U.S. and other countries can cause uncertainty in the economic environment and market conditions in which JPMorganChase operates its businesses. Certain governmental policy initiatives, as well as heightened geopolitical tensions,\ncould significantly affect U.S. and global economic growth and cause higher volatility in the financial markets, including:\n•monetary policies and actions taken by the Federal Reserve and other central banks or governmental authorities, in"
+        },
+        "similarity": {
+          "heading": 0.9776,
+          "body_token_cosine": 0.7123,
+          "match_score": 0.845,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -373,
+          "relative_word_count_delta": -0.4234
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 7,
+          "category": "Market",
+          "heading": "Economic and market events and conditions can materially affect JPMorgan Chase’s businesses and investment and market-making positions.",
+          "word_count": 275,
+          "sentence_count": 5,
+          "text_sha256": "d4f1e3fe86753781cfe91191801b35bb3775b89fb734dc0562b2c969695944f4",
+          "body_excerpt": "JPMorgan Chase’s results of operations can be negatively affected by adverse changes in any of the following:\n•investor, consumer and business sentiment\n•events that reduce confidence in the financial markets\n•inflation, deflation or recession\n•high unemployment or, conversely, a tightening labor market\n•the availability and cost of capital, liquidity and credit\n•levels and volatility of interest rates, credit spreads and market prices for currencies, equities and commodities, as well as the dur"
+        },
+        "current": {
+          "order": 8,
+          "category": "Market",
+          "heading": "Economic and market events and conditions can materially affect JPMorganChase’s businesses and investment and market-making positions.",
+          "word_count": 288,
+          "sentence_count": 5,
+          "text_sha256": "ddc521cddd21cb3a2db3df141ef83f4ea38a19346f22e562dd30a6827c40af6c",
+          "body_excerpt": "JPMorganChase’s results of operations can be negatively affected by adverse changes in any of the following:\n•investor, consumer and business sentiment\n•events that reduce confidence in the financial markets\n•inflation, deflation or recession\n•high unemployment or, conversely, a tightening labor market\n•the availability and cost of capital, liquidity and credit\n•levels and volatility of interest rates, credit spreads and market prices for currencies, debt and equity securities and commodities, a"
+        },
+        "similarity": {
+          "heading": 0.9963,
+          "body_token_cosine": 0.8649,
+          "match_score": 0.9306,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 13,
+          "relative_word_count_delta": 0.0473
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 8,
+          "category": "Market",
+          "heading": "JPMorgan Chase’s consumer businesses can be negatively affected by adverse economic conditions and governmental policies.",
+          "word_count": 315,
+          "sentence_count": 7,
+          "text_sha256": "4ba4ac9c1cd43d2535af8385f965fc61ce999916d89e2476c42bde580aa7501f",
+          "body_excerpt": "JPMorgan Chase’s consumer businesses are particularly affected by U.S. and global economic conditions, including:\n•personal and household income distribution\n•unemployment or underemployment\n•prolonged periods of exceptionally high or low interest rates\n•changes in the value of collateral such as residential real estate and vehicles\n•changes in housing prices\n•the level of inflation and its effect on prices for goods and services\n•consumer and small business confidence levels, and\n•changes in co"
+        },
+        "current": {
+          "order": 9,
+          "category": "Market",
+          "heading": "JPMorganChase’s consumer businesses can be negatively affected by adverse economic conditions and governmental policies.",
+          "word_count": 320,
+          "sentence_count": 7,
+          "text_sha256": "ed3fbe3c28e3a290056accf29a90a9693b909226153406b34d83b815feb5a3e3",
+          "body_excerpt": "JPMorganChase’s consumer businesses are particularly affected by U.S. and global economic conditions, including:\n•personal and household income distribution\n•unemployment or underemployment\n•prolonged periods of exceptionally high or low interest rates, or significant changes to interest rates\n•changes in the value of collateral such as residential real estate and vehicles\n•changes in housing prices\n•the level of inflation and its effect on prices for goods and services\n•consumer and small busin"
+        },
+        "similarity": {
+          "heading": 0.9958,
+          "body_token_cosine": 0.9373,
+          "match_score": 0.9665,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 5,
+          "relative_word_count_delta": 0.0159
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 9,
+          "category": "Market",
+          "heading": "Unfavorable market and economic conditions can have an adverse effect on JPMorgan Chase’s wholesale businesses.",
+          "word_count": 667,
+          "sentence_count": 15,
+          "text_sha256": "73607112f7fe201e45a5b35699f820e5bb5846dd27cdb261bdcc8508377effb3",
+          "body_excerpt": "In JPMorgan Chase’s wholesale businesses, market and economic factors can affect the volume of transactions that JPMorgan Chase executes for its clients or for which it advises clients, and, therefore, the revenue that JPMorgan Chase receives from those transactions. These factors can also influence the willingness of other financial institutions and investors to participate in capital markets transactions that JPMorgan Chase manages, such as loan syndications or securities underwriting. Further"
+        },
+        "current": {
+          "order": 10,
+          "category": "Market",
+          "heading": "Unfavorable market and economic conditions can have an adverse effect on JPMorganChase’s wholesale businesses.",
+          "word_count": 649,
+          "sentence_count": 15,
+          "text_sha256": "aed09423f40e2b5ad123e23c38251181c71ddb1fae68fd2584b400a38de63114",
+          "body_excerpt": "In JPMorganChase’s wholesale businesses, market and economic factors can affect the volume of transactions that JPMorganChase executes for its clients or for which it advises clients, and, therefore, the revenue that JPMorganChase receives from those transactions. These factors can also influence the willingness of other financial institutions and investors to participate in capital markets transactions that JPMorganChase manages, such as loan syndications or securities underwriting. Furthermore"
+        },
+        "similarity": {
+          "heading": 0.9954,
+          "body_token_cosine": 0.6811,
+          "match_score": 0.8382,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -18,
+          "relative_word_count_delta": -0.027
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 10,
+          "category": "Market",
+          "heading": "Changes in interest rates and credit spreads can adversely affect JPMorgan Chase’s earnings, its liquidity or its capital levels.",
+          "word_count": 421,
+          "sentence_count": 10,
+          "text_sha256": "63f342786f42782f1f95f6479b4d1214a550859039a62b0b31a15d317f6ab0e7",
+          "body_excerpt": "When interest rates are high or increasing, JPMorgan Chase can generally be expected to earn higher net interest income. However, higher interest rates can also lead to:\n•fewer originations of commercial and residential real estate loans\n•losses on underwriting exposures or incremental client-specific downgrades, or increases in the allowance for credit losses and net charge-offs due to higher financing costs for clients\n•the loss of deposits, particularly if customers withdraw deposits because "
+        },
+        "current": {
+          "order": 11,
+          "category": "Market",
+          "heading": "Changes in interest rates and credit spreads can adversely affect JPMorganChase’s earnings, its liquidity or its capital levels.",
+          "word_count": 408,
+          "sentence_count": 10,
+          "text_sha256": "0a2a88e49728462576ff9b6124b722ada78626e1a42a62efea7ee1caf9c947f8",
+          "body_excerpt": "When interest rates are high or increasing, JPMorganChase can generally be expected to earn higher net interest income. However, higher interest rates can also lead to:\n•fewer originations of commercial and residential real estate loans\n•losses on underwriting exposures or incremental client-specific downgrades, or increases in the allowance for credit losses and net charge-offs due to higher financing costs for clients\n•the loss of deposits, particularly if customers withdraw deposits because t"
+        },
+        "similarity": {
+          "heading": 0.996,
+          "body_token_cosine": 0.6769,
+          "match_score": 0.8365,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -13,
+          "relative_word_count_delta": -0.0309
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 11,
+          "category": "Market",
+          "heading": "JPMorgan Chase’s results may be materially affected by market fluctuations and significant changes in the value of financial instruments.",
+          "word_count": 221,
+          "sentence_count": 8,
+          "text_sha256": "f521a54148725b491db8ee0baa15e4fe40c5bad4ca0132f12f7f0c9fee5d5ce3",
+          "body_excerpt": "The value of securities, derivatives and other financial instruments which JPMorgan Chase owns or in which it makes markets can be materially affected by market fluctuations. Market volatility, illiquid market conditions and other disruptions in the financial markets may make it extremely difficult to value certain financial instruments. Subsequent valuations of financial instruments in future periods, in light of factors then prevailing, may result in significant changes in the value of these i"
+        },
+        "current": {
+          "order": 12,
+          "category": "Market",
+          "heading": "JPMorganChase’s results may be materially affected by market fluctuations and significant changes in the valuation of financial instruments.",
+          "word_count": 213,
+          "sentence_count": 8,
+          "text_sha256": "46cb1aa7f2ee6e571f65858ca790d0ab594f7ea68caec8427f068f55e7ffe29c",
+          "body_excerpt": "The value of securities, derivatives and other financial instruments which JPMorganChase owns or in which it makes markets can be materially affected by market fluctuations. Market volatility, illiquid market conditions and other disruptions in the financial markets may make it extremely difficult to value certain financial instruments. Subsequent valuations of financial instruments in future periods, in light of factors then prevailing, may result in significant changes in the value of these in"
+        },
+        "similarity": {
+          "heading": 0.9745,
+          "body_token_cosine": 0.7514,
+          "match_score": 0.863,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -8,
+          "relative_word_count_delta": -0.0362
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 12,
+          "category": "Credit",
+          "heading": "JPMorgan Chase can be negatively affected by adverse changes in the financial condition of clients, counterparties, custodians and CCPs.",
+          "word_count": 699,
+          "sentence_count": 20,
+          "text_sha256": "0c25e0c049c292d60c49f2497c77f407e9328ac74b6644e95b6f14667f296157",
+          "body_excerpt": "JPMorgan Chase routinely executes transactions with clients and counterparties such as corporations, financial institutions, asset managers, hedge funds, securities exchanges and government entities within and outside the U.S. Many of these transactions expose JPMorgan Chase to the credit risk of its clients and counterparties, and can involve JPMorgan Chase in disputes and litigation if a client or counterparty defaults. JPMorgan Chase can also be subject to losses or liability where a financia"
+        },
+        "current": {
+          "order": 13,
+          "category": "Credit",
+          "heading": "JPMorganChase can be negatively affected by adverse changes in the financial condition of clients, counterparties, custodians and CCPs.",
+          "word_count": 671,
+          "sentence_count": 20,
+          "text_sha256": "4e4f5b07d944163042be6a852a60ad5aef70208eedd304cd5450b0355f06b994",
+          "body_excerpt": "JPMorganChase routinely executes transactions with clients and counterparties such as corporations, financial institutions, asset managers, hedge funds, securities exchanges and government entities within and outside the U.S. Many of these transactions expose JPMorganChase to the credit risk of its clients and counterparties, and can involve JPMorganChase in disputes and litigation if a client or counterparty defaults. JPMorganChase can also be subject to losses\nor liability where a financial in"
+        },
+        "similarity": {
+          "heading": 0.9962,
+          "body_token_cosine": 0.5335,
+          "match_score": 0.7649,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -28,
+          "relative_word_count_delta": -0.0401
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 13,
+          "category": "Credit",
+          "heading": "JPMorgan Chase may suffer losses if the value of collateral declines in stressed market conditions.",
+          "word_count": 123,
+          "sentence_count": 3,
+          "text_sha256": "75ffcb08ead8d68f369308d6b8f389e1c2bc082f7935a047f56d99da4d7a6bfb",
+          "body_excerpt": "During periods of market stress or illiquidity, JPMorgan Chase’s credit risk may be further increased when:\n•JPMorgan Chase fails to realize the estimated value of the collateral it holds\n•collateral is liquidated at prices that are not sufficient to recover the full amount owed to it, or\n•counterparties are unable to post collateral, whether for operational or other reasons.\nFurthermore, disputes with counterparties concerning the valuation of collateral may increase in times of significant mar"
+        },
+        "current": {
+          "order": 14,
+          "category": "Credit",
+          "heading": "JPMorganChase may suffer losses if the value of collateral declines in stressed market conditions.",
+          "word_count": 119,
+          "sentence_count": 3,
+          "text_sha256": "7e7a321db5026add479820197e81ca8941c583daf06a81500932ab17e0202e53",
+          "body_excerpt": "During periods of market stress or illiquidity, JPMorganChase’s credit risk may be further increased when:\n•JPMorganChase fails to realize the estimated value of the collateral it holds\n•collateral is liquidated at prices that are not sufficient to recover the full amount owed to it, or\n•counterparties are unable to post collateral, whether for operational or other reasons.\nFurthermore, disputes with counterparties concerning the valuation of collateral may increase in times of significant marke"
+        },
+        "similarity": {
+          "heading": 0.9949,
+          "body_token_cosine": 0.8904,
+          "match_score": 0.9426,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -4,
+          "relative_word_count_delta": -0.0325
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 14,
+          "category": "Credit",
+          "heading": "JPMorgan Chase could incur significant losses arising from concentrations of credit and market risk.",
+          "word_count": 491,
+          "sentence_count": 14,
+          "text_sha256": "300dbd3f33218a2c2417acd66fcd294d9c7b7272452902f577261aefd9c66fbd",
+          "body_excerpt": "JPMorgan Chase is exposed to greater credit and market risk to the extent that groupings of its clients or counterparties, or obligors on securities and other financial instruments:\n•engage in similar or related businesses, or in businesses in related industries\n•do business in the same geographic region, or\n•have business profiles, models or strategies that could cause their ability to meet their obligations to be similarly affected by changes in economic conditions.\nFor example, a significant "
+        },
+        "current": {
+          "order": 15,
+          "category": "Credit",
+          "heading": "JPMorganChase could incur significant losses arising from concentrations of credit and market risk.",
+          "word_count": 480,
+          "sentence_count": 14,
+          "text_sha256": "5bc6655e080343d12f82de99990396be3d2bb4b085d884acc7080841cbfada64",
+          "body_excerpt": "JPMorganChase is exposed to greater credit and market risk to the extent that groupings of its clients or counterparties, or obligors on securities and other financial instruments:\n•engage in similar or related businesses, or in businesses in related industries\n•do business in the same geographic region, or\nPart I\n•have business profiles, models or strategies that could cause their ability to meet their obligations to be similarly affected by changes in economic conditions.\nFor example, a signif"
+        },
+        "similarity": {
+          "heading": 0.9949,
+          "body_token_cosine": 0.7671,
+          "match_score": 0.881,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -11,
+          "relative_word_count_delta": -0.0224
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 15,
+          "category": "Liquidity",
+          "heading": "JPMorgan Chase’s ability to operate its businesses could be impaired if its liquidity is constrained.",
+          "word_count": 332,
+          "sentence_count": 8,
+          "text_sha256": "8fbcd0cec2223ab5eb672be9d25c82c59c94fc69ca214ded56601257240c5331",
+          "body_excerpt": "JPMorgan Chase’s liquidity can be impacted at any given time as a result of factors such as:\n•market-wide illiquidity or disruption\n•changes in liquidity or capital requirements resulting from changes in laws, rules and regulations, including those in response to economic effects of systemic events\n•actions taken by the U.S. government or by the Federal Reserve to reduce its balance sheet, which may reduce\ndeposits held by JPMorgan Chase and other financial institutions\n•inability to sell assets"
+        },
+        "current": {
+          "order": 16,
+          "category": "Liquidity",
+          "heading": "JPMorganChase’s ability to operate its businesses could be impaired if its liquidity is constrained.",
+          "word_count": 322,
+          "sentence_count": 8,
+          "text_sha256": "501f513b6b988f4e98579ab0f37655dd6e7bee021d8c7ff6b14ce5e7eff125ff",
+          "body_excerpt": "JPMorganChase’s liquidity can be impacted at any given time as a result of factors such as:\n•market-wide illiquidity or disruption\n•changes in liquidity or capital requirements resulting from changes in laws, rules and regulations, including those in response to economic effects of systemic events\n•actions taken by the U.S. government or by the Federal Reserve to reduce its balance sheet, which may reduce deposits held by JPMorganChase and other financial institutions\n•inability to sell assets, "
+        },
+        "similarity": {
+          "heading": 0.995,
+          "body_token_cosine": 0.7379,
+          "match_score": 0.8664,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -10,
+          "relative_word_count_delta": -0.0301
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 16,
+          "category": "Liquidity",
+          "heading": "JPMorgan Chase & Co. is a holding company and depends on the cash flows of its subsidiaries to make payments on its outstanding securities.",
+          "word_count": 336,
+          "sentence_count": 17,
+          "text_sha256": "4956f977605b276842905d32f476bf12869780ac4970cb0c225d114a58e09af5",
+          "body_excerpt": "JPMorgan Chase & Co. is a holding company that holds the stock of JPMorgan Chase Bank, N.A. and an intermediate holding company, JPMorgan Chase Holdings LLC (the “IHC”). The IHC in turn generally holds the stock of JPMorgan Chase’s subsidiaries other than JPMorgan Chase Bank, N.A. and its subsidiaries. The IHC also owns other assets and provides intercompany lending to the Parent Company.\nThe Parent Company is obligated to contribute to the IHC substantially all the net proceeds received from se"
+        },
+        "current": {
+          "order": 17,
+          "category": "Liquidity",
+          "heading": "JPMorgan Chase & Co. is a holding company and depends on the cash flows of its subsidiaries to make payments on its outstanding securities.",
+          "word_count": 335,
+          "sentence_count": 17,
+          "text_sha256": "2bb656f0a2939d12248a0614d3e1c113c4913d5fc366a719eb71d29e7aaab704",
+          "body_excerpt": "JPMorgan Chase & Co. is a holding company that holds the stock of JPMorgan Chase Bank, N.A. and an intermediate holding company, JPMorgan Chase Holdings LLC (the “IHC”). The IHC in turn generally holds the stock of JPMorganChase’s subsidiaries other than JPMorgan Chase Bank, N.A. and its subsidiaries. The IHC also owns other assets and provides intercompany lending to the Parent Company.\nThe Parent Company is obligated to contribute to the IHC substantially all the net proceeds received from sec"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9981,
+          "match_score": 0.9991,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.003
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 17,
+          "category": "Liquidity",
+          "heading": "Reductions in JPMorgan Chase’s credit ratings may adversely affect its liquidity and cost of funding.",
+          "word_count": 261,
+          "sentence_count": 9,
+          "text_sha256": "9608a0ef1d8ec35f907ec904dc90fee90ee98c0d04a0aaa33438f838a6dc3720",
+          "body_excerpt": "JPMorgan Chase & Co. and certain of its principal subsidiaries are rated by credit rating agencies. Rating agencies evaluate general, firm-specific and industry-specific factors when determining credit ratings for a particular financial institution, including:\n•expected future profitability\n•risk management practices\n•legal expenses\n•ratings differentials between bank holding companies and their bank and non-bank subsidiaries\n•regulatory developments\n•assumptions about government support, and\n•e"
+        },
+        "current": {
+          "order": 18,
+          "category": "Liquidity",
+          "heading": "Reductions in JPMorganChase’s credit ratings may adversely affect its liquidity and cost of funding.",
+          "word_count": 252,
+          "sentence_count": 9,
+          "text_sha256": "cd13f8e22619f8e06998560258c6d69f9758764fecb512298b15b3c7ac087bbb",
+          "body_excerpt": "JPMorgan Chase & Co. and certain of its principal subsidiaries are rated by credit rating agencies. Rating agencies evaluate general, firm-specific and industry-specific factors when determining credit ratings for a particular financial institution, including:\n•expected future profitability\n•risk management practices\n•legal expenses\n•ratings differentials between bank holding companies and their bank and non-bank subsidiaries\n•regulatory developments\n•assumptions about government support, and\n•e"
+        },
+        "similarity": {
+          "heading": 0.995,
+          "body_token_cosine": 0.8557,
+          "match_score": 0.9253,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -9,
+          "relative_word_count_delta": -0.0345
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 18,
+          "category": "Capital",
+          "heading": "Maintaining the required level and composition of capital may impact JPMorgan Chase’s ability to support business activities, meet evolving regulatory requirements and distribute capital to shareholders.",
+          "word_count": 345,
+          "sentence_count": 7,
+          "text_sha256": "ed19fdebf72262c1d96ab073a813ee242e9fb7aa1fac5b6971d7c06b076fd97d",
+          "body_excerpt": "JPMorgan Chase is subject to various regulatory capital requirements, including leverage- and risk-based capital requirements. In addition, as a Global Systemically Important Bank (“GSIB”), JPMorgan Chase is required to hold additional capital buffers, including a GSIB surcharge, a Stress Capital Buffer (“SCB”), and a countercyclical buffer, each of which is reassessed at least annually. The amount of capital that JPMorgan Chase is required to hold in order to satisfy these leverage- and risk-ba"
+        },
+        "current": {
+          "order": 19,
+          "category": "Capital",
+          "heading": "Maintaining the required level and composition of capital may impact JPMorganChase’s ability to support business activities, meet evolving regulatory requirements and distribute capital to shareholders.",
+          "word_count": 360,
+          "sentence_count": 9,
+          "text_sha256": "dab8590efe847487e56a4dad2b314d38fddc9e4aab16ac3a1857999cbe13c6e5",
+          "body_excerpt": "JPMorganChase is subject to various regulatory capital requirements, including leverage- and risk-based capital requirements. In addition, as a Global Systemically Important Bank (“GSIB”), JPMorganChase is required to hold additional capital buffers, including a GSIB surcharge, a Stress Capital Buffer (“SCB”), and a countercyclical buffer, each of which is reassessed at least annually. The amount of capital that JPMorganChase is required to hold in order to satisfy these leverage- and risk-based"
+        },
+        "similarity": {
+          "heading": 0.9975,
+          "body_token_cosine": 0.6213,
+          "match_score": 0.8094,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 15,
+          "relative_word_count_delta": 0.0435
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 19,
+          "category": "Operational",
+          "heading": "JPMorgan Chase’s businesses are dependent on the effectiveness of internal and external operational systems.",
+          "word_count": 1242,
+          "sentence_count": 19,
+          "text_sha256": "f7f4d1184749a89a79b393a5e6f3ce716798288bd8932ea22e1c41792d5ca7b7",
+          "body_excerpt": "JPMorgan Chase’s businesses rely on the ability of JPMorgan Chase’s financial, accounting, transaction execution, data processing and other operational systems to process, record, monitor and report a large number of transactions on a continuous basis, and to do so accurately, quickly and securely. In addition to proper design, installation, maintenance and training, the effective functioning of JPMorgan Chase’s operational systems depends on:\n•the quality of the information contained in those s"
+        },
+        "current": {
+          "order": 20,
+          "category": "Operational",
+          "heading": "JPMorganChase’s businesses are dependent on the effectiveness of internal and external operational systems.",
+          "word_count": 1231,
+          "sentence_count": 20,
+          "text_sha256": "b379513134dbc2d2544d73137a3c7ccc1dbe00e0eb0d280944c6f44336d4c752",
+          "body_excerpt": "JPMorganChase’s businesses rely on the ability of JPMorganChase’s financial, accounting, transaction execution, data processing and other operational systems, including devices supporting those systems, to process, record, monitor and report a large number of transactions on a continuous basis, and to do so accurately, quickly and securely. In addition to proper design, installation, maintenance and training, the effective functioning of JPMorganChase’s operational systems depends on:\n•the quali"
+        },
+        "similarity": {
+          "heading": 0.9953,
+          "body_token_cosine": 0.6548,
+          "match_score": 0.8251,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -11,
+          "relative_word_count_delta": -0.0089
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 20,
+          "category": "Operational",
+          "heading": "A successful cyber attack affecting JPMorgan Chase could cause significant harm to JPMorgan Chase and its clients and customers.",
+          "word_count": 1225,
+          "sentence_count": 17,
+          "text_sha256": "1a265c474a3292ac17dce265bc91cdb7e8977a166d769dede5a5150637f25cea",
+          "body_excerpt": "JPMorgan Chase experiences numerous cyber attacks on its computer systems, software, networks and other technology assets on a daily basis from various actors, including groups acting on behalf of hostile countries, cyber-criminals, “hacktivists” (i.e., individuals or groups that use technology to promote a political agenda or social change) and others. These cyber attacks can take many forms, including attempts to introduce computer viruses or malicious code, which are commonly referred to as “"
+        },
+        "current": {
+          "order": 21,
+          "category": "Operational",
+          "heading": "A successful cyber attack affecting JPMorganChase could cause significant harm to JPMorganChase and its clients and customers.",
+          "word_count": 1258,
+          "sentence_count": 17,
+          "text_sha256": "1883509a6cb461298c1197c27dcc89155a1e6e722a2b6ee2c3fcdc1f2bb6cc6b",
+          "body_excerpt": "JPMorganChase experiences numerous cyber attacks on its computer systems, software, networks and other technology assets on a daily basis from various actors, including groups acting on behalf of hostile countries, cyber-criminals, “hacktivists” (i.e., individuals or groups that use technology to promote a political agenda or social change) and others. These cyber attacks can take many forms, including attempts to introduce computer viruses or malicious code, which are commonly referred to as “m"
+        },
+        "similarity": {
+          "heading": 0.9921,
+          "body_token_cosine": 0.6164,
+          "match_score": 0.8042,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 33,
+          "relative_word_count_delta": 0.0269
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 21,
+          "category": "Operational",
+          "heading": "JPMorgan Chase can be negatively affected if it fails to identify and address operational risks associated with the introduction of or changes to products, services and delivery platforms or the adoption of new technologies.",
+          "word_count": 202,
+          "sentence_count": 4,
+          "text_sha256": "7a15c8becf9439eb50e4457c857656c115cd942667a49378e8537c8c6147a36c",
+          "body_excerpt": "When JPMorgan Chase launches a new product or service, introduces a new platform for the delivery or distribution of products or services (including mobile connectivity, electronic trading and cloud computing), acquires or invests in a business, makes changes to an existing product, service\nPart I\nor delivery platform, or adopts a new technology, it may not fully appreciate or identify new operational risks that may arise from those changes, including increased reliance on third party providers,"
+        },
+        "current": {
+          "order": 22,
+          "category": "Operational",
+          "heading": "JPMorganChase can be negatively affected if it fails to identify and address operational risks associated with the introduction of or changes to products, services and delivery platforms or the adoption of new technologies.",
+          "word_count": 197,
+          "sentence_count": 4,
+          "text_sha256": "1e0491da22892192ae785328e9f38daa7dfe2ddecaaedce805078bce3c7e4054",
+          "body_excerpt": "When JPMorganChase launches a new product or service, introduces a new platform for the delivery or\nPart I\ndistribution of products or services (including mobile connectivity, electronic trading and cloud computing), acquires or invests in a business, makes changes to an existing product, service or delivery platform, or adopts a new technology, it may not fully appreciate or identify new operational risks that may arise from those changes, including increased reliance on third party providers, "
+        },
+        "similarity": {
+          "heading": 0.9977,
+          "body_token_cosine": 0.7787,
+          "match_score": 0.8882,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -5,
+          "relative_word_count_delta": -0.0248
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 22,
+          "category": "Operational",
+          "heading": "JPMorgan Chase’s business and operations rely on its ability, and the ability of key external parties, to maintain appropriately-staffed workforces, and on the competence, trustworthiness, health and safety of employees.",
+          "word_count": 316,
+          "sentence_count": 5,
+          "text_sha256": "fe29a9a4ba4b075a3d94400a4bcffd9a246244ac39af76c0a2eac4ebd6d26f58",
+          "body_excerpt": "JPMorgan Chase’s ability to operate its businesses efficiently and profitably, to offer products and services that meet the expectations of its clients and customers, and to maintain an effective risk management framework is highly dependent on its ability to staff its operations appropriately and on the competence, trustworthiness, health and safety of its employees. JPMorgan Chase's businesses and operations similarly rely on the workforces of third parties, including employees of vendors, cus"
+        },
+        "current": {
+          "order": 23,
+          "category": "Operational",
+          "heading": "JPMorganChase’s business and operations rely on its ability, and the ability of key external parties, to maintain appropriately-staffed workforces, and on the competence, trustworthiness, health and safety of employees.",
+          "word_count": 306,
+          "sentence_count": 5,
+          "text_sha256": "4cb16de0c06a91dd8888fbf7eeead512d8edbf5603b970c19b860f35cc10fb62",
+          "body_excerpt": "JPMorganChase’s ability to operate its businesses efficiently and profitably, to offer products and services that meet the expectations of its clients and customers, and to maintain an effective risk management framework is highly dependent on its ability to staff its operations appropriately and on the competence, trustworthiness, health and safety of its employees. JPMorganChase's businesses and operations similarly rely on the workforces of third parties, including employees of vendors, custo"
+        },
+        "similarity": {
+          "heading": 0.9977,
+          "body_token_cosine": 0.6735,
+          "match_score": 0.8356,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -10,
+          "relative_word_count_delta": -0.0316
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 23,
+          "category": "Operational",
+          "heading": "JPMorgan Chase faces substantial legal and operational risks in the processing and safeguarding of personal information.",
+          "word_count": 629,
+          "sentence_count": 15,
+          "text_sha256": "b717ebaef4c529627fd8699529747793446ecf7b9472dc661ad46eb54b031ad8",
+          "body_excerpt": "JPMorgan Chase’s businesses and operations are subject to complex and evolving laws, rules and regulations, both within and outside the U.S., governing the privacy and protection of personal information of individuals. Governmental authorities around the world have adopted and are considering the adoption of numerous legislative and regulatory initiatives concerning privacy, data protection and security. Litigation or enforcement actions relating to these laws, rules and regulations could result"
+        },
+        "current": {
+          "order": 24,
+          "category": "Operational",
+          "heading": "JPMorganChase faces substantial legal and operational risks in the processing and safeguarding of personal information.",
+          "word_count": 682,
+          "sentence_count": 18,
+          "text_sha256": "dd47bc5e94ccc1f593739a9b450ee029a26bda74a9e97667b4de58f78347b625",
+          "body_excerpt": "JPMorganChase’s businesses and operations are subject to complex and evolving laws, rules and regulations, both within and outside the U.S., governing the privacy and protection of personal information of individuals. Governmental authorities around the world have adopted and are considering the adoption of numerous legislative and regulatory initiatives concerning privacy, data protection and security. Litigation or enforcement actions relating to these laws, rules and regulations could result "
+        },
+        "similarity": {
+          "heading": 0.9958,
+          "body_token_cosine": 0.6499,
+          "match_score": 0.8229,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 53,
+          "relative_word_count_delta": 0.0843
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 24,
+          "category": "Operational",
+          "heading": "JPMorgan Chase’s operations, results and reputation could be harmed by occurrences of extraordinary events beyond its control.",
+          "word_count": 540,
+          "sentence_count": 8,
+          "text_sha256": "6b4e831295ca9c16255efa328e86d41e02d098704d1ec17d9a847b39c9b4356d",
+          "body_excerpt": "JPMorgan Chase’s business and operational systems could be seriously disrupted, and its reputation could be harmed, by events or contributing factors that are wholly or partially beyond its control, including material instances of:\n•cyber attacks\n•security breaches of its physical premises, including threats to health and safety\n•power, telecommunications or internet outages, or shutdowns of mass transit\n•failure of, or loss of access to, technology or operational systems, including any resultin"
+        },
+        "current": {
+          "order": 25,
+          "category": "Operational",
+          "heading": "JPMorganChase’s operations, results and reputation could be harmed by occurrences of extraordinary events beyond its control.",
+          "word_count": 580,
+          "sentence_count": 9,
+          "text_sha256": "a4d5adb047337fcf97d73feb8ab3e95b7db81629b1c01f2ff9df1292eb60560d",
+          "body_excerpt": "JPMorganChase’s business and operational systems could be seriously disrupted, and its reputation could be harmed, by events or contributing factors that are wholly or partially beyond its control, including material instances of:\n•cyber attacks\n•security breaches of its physical premises, including threats to health and safety\n•power, telecommunications or internet outages, or shutdowns of mass transit\n•failure of, or loss of access to, technology or operational systems, including any resulting"
+        },
+        "similarity": {
+          "heading": 0.996,
+          "body_token_cosine": 0.6994,
+          "match_score": 0.8477,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 40,
+          "relative_word_count_delta": 0.0741
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 26,
+          "category": "Operational",
+          "heading": "Enhanced regulatory and other standards for the oversight of vendors and other service providers can result in higher costs and other potential exposures.",
+          "word_count": 162,
+          "sentence_count": 5,
+          "text_sha256": "35bd1694079493a62bc28694e29b3a4f35552206dd92c82e6c98f3e0bf0ae96d",
+          "body_excerpt": "JPMorgan Chase must comply with enhanced regulatory and other standards associated with doing business with vendors and other service providers, including standards\nrelating to the outsourcing of functions as well as the performance of significant banking and other functions by subsidiaries. JPMorgan Chase incurs significant costs and expenses in connection with its initiatives to address the risks associated with oversight of its internal and external service providers. JPMorgan Chase’s failure"
+        },
+        "current": {
+          "order": 27,
+          "category": "Operational",
+          "heading": "Enhanced regulatory and other standards for the oversight of vendors and other service providers can result in higher costs and other potential exposures.",
+          "word_count": 157,
+          "sentence_count": 5,
+          "text_sha256": "13a36370be07b65f8c5bcac318464d16d8936e822a5c599abd994b76f83dd11a",
+          "body_excerpt": "JPMorganChase must comply with enhanced regulatory and other standards associated with doing\nbusiness with vendors and other service providers, including standards relating to the outsourcing of functions as well as the performance of significant banking and other functions by subsidiaries. JPMorganChase incurs significant costs and expenses in connection with its initiatives to address the risks associated with oversight of its internal and external service providers. JPMorganChase’s failure to"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.7822,
+          "match_score": 0.8911,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -5,
+          "relative_word_count_delta": -0.0309
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened"
+          ]
+        },
+        "prior": {
+          "order": 27,
+          "category": "Operational",
+          "heading": "JPMorgan Chase’s risk management framework and control environment may not be effective in identifying and mitigating every risk to JPMorgan Chase.",
+          "word_count": 318,
+          "sentence_count": 11,
+          "text_sha256": "e66ef6c255e6172ed02140413159ffca175d6628251ba51bd3ba2db12a19e30d",
+          "body_excerpt": "Any inadequacy or lapse in JPMorgan Chase’s risk management framework, governance structure, practices, models or reporting systems, or in its control environment could expose it to unexpected losses, and its financial condition or results of operations could be materially and adversely affected. Any such inadequacy or lapse could:\n•hinder the timely escalation of material risk issues to JPMorgan Chase’s senior management and Board of Directors\n•lead to business decisions that have negative outc"
+        },
+        "current": {
+          "order": 28,
+          "category": "Operational",
+          "heading": "JPMorganChase’s risk management framework and control environment will not be effective in identifying and mitigating every risk to JPMorganChase.",
+          "word_count": 257,
+          "sentence_count": 8,
+          "text_sha256": "e93176518e31d1f827db4a82384ac72f2b83e3e19bdc05a339d1c977efd74712",
+          "body_excerpt": "Any inadequacy or lapse in JPMorganChase’s risk management framework, governance structure, practices, models or reporting systems, or in its control environment, could expose it to unexpected losses, and its financial condition or results of operations could be materially and adversely affected. Any such inadequacy or lapse could:\n•hinder the timely escalation of material risk issues to JPMorganChase’s senior management and Board of Directors\n•lead to business decisions that have negative outco"
+        },
+        "similarity": {
+          "heading": 0.9691,
+          "body_token_cosine": 0.656,
+          "match_score": 0.8126,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -61,
+          "relative_word_count_delta": -0.1918
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 28,
+          "category": "Operational",
+          "heading": "JPMorgan Chase could recognize unexpected losses, its capital levels could be reduced and it could face greater regulatory scrutiny if its models, estimations or judgments, including those used in its financial statements, are inadequate or incorrect.",
+          "word_count": 608,
+          "sentence_count": 15,
+          "text_sha256": "a6c9f809436065a81b496b3705721227b3e44fa1011d71ae5fa6a3ffed208d72",
+          "body_excerpt": "JPMorgan Chase has developed and uses a variety of models and other analytical and judgment-based estimations to measure, monitor and implement controls over its market, credit, capital, liquidity, operational and other risks. JPMorgan Chase also uses internal models and estimations as a basis for its stress testing and in connection with the preparation of its financial statements under U.S. generally accepted accounting principles (“U.S. GAAP”).\nThese models and estimations are based on a vari"
+        },
+        "current": {
+          "order": 29,
+          "category": "Operational",
+          "heading": "JPMorganChase could recognize unexpected losses, its capital levels could be reduced and it could face greater regulatory scrutiny if its models, estimations or judgments, including those used in its financial statements, are inadequate or incorrect.",
+          "word_count": 606,
+          "sentence_count": 15,
+          "text_sha256": "0695f484134a7963401f13f31c16381ba1e1d9d473de7ecc2419734bd8d5597e",
+          "body_excerpt": "JPMorganChase has developed and uses a variety of models and other analytical and judgment-based estimations to measure, monitor and implement controls over its market, credit, capital, liquidity, operational and other risks. JPMorganChase also uses internal models and estimations as a basis for its stress testing and in connection with the preparation of its financial statements under U.S. generally accepted accounting principles (“U.S. GAAP”).\nThese models and estimations are based on a variet"
+        },
+        "similarity": {
+          "heading": 0.998,
+          "body_token_cosine": 0.7837,
+          "match_score": 0.8908,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0033
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 29,
+          "category": "Operational",
+          "heading": "Lapses in controls over disclosure or financial reporting could materially affect JPMorgan Chase’s profitability or reputation.",
+          "word_count": 158,
+          "sentence_count": 4,
+          "text_sha256": "e68344b9ff309f52d0dfedb3369b1f068803cd6321eaaa67b510dcc9e3346f6c",
+          "body_excerpt": "JPMorgan Chase’s businesses and operations are subject to complex and evolving laws, rules and regulations, both within and outside the U.S., requiring continuous enhancements to various disclosures in its financial statements and regulatory reports.\nThere can be no assurance that JPMorgan Chase’s disclosure controls and procedures will be effective in every circumstance, or that a material weakness or significant deficiency in internal control over financial reporting will not occur. Any such l"
+        },
+        "current": {
+          "order": 30,
+          "category": "Operational",
+          "heading": "Lapses, weaknesses or deficiencies in controls over disclosure or financial reporting could materially affect JPMorganChase’s profitability or reputation.",
+          "word_count": 156,
+          "sentence_count": 4,
+          "text_sha256": "e2bc1f0ca0c804c731838e2593ede2d0c824151ea961b3399939985d13449736",
+          "body_excerpt": "JPMorganChase’s businesses and operations are subject to complex and evolving laws, rules and regulations, both within and outside the U.S., requiring continuous enhancements to various disclosures in its financial statements and regulatory reports.\nThere can be no assurance that JPMorganChase’s disclosure controls and procedures will be effective in every circumstance, or that a material weakness or significant deficiency in internal control over financial reporting will not occur. Any such lap"
+        },
+        "similarity": {
+          "heading": 0.8993,
+          "body_token_cosine": 0.6762,
+          "match_score": 0.7878,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0127
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 30,
+          "category": "Strategic",
+          "heading": "If JPMorgan Chase’s management fails to develop and execute effective business strategies, and to anticipate changes affecting those strategies, JPMorgan Chase’s competitive standing and results could suffer.",
+          "word_count": 409,
+          "sentence_count": 8,
+          "text_sha256": "62eaba0da21cd610b8d0d8b09e764d1e5744fe7b4afd638c35786a58c30723b6",
+          "body_excerpt": "JPMorgan Chase’s business strategies significantly affect its competitive standing and operations. These strategies relate to:\n•the products and services that JPMorgan Chase offers\n•the geographies in which it operates\n•the types of clients and customers that it serves\n•the businesses that it acquires or in which it invests\n•the counterparties with which it does business, and\n•the methods, distribution channels and third party service providers by or through which it offers products and services"
+        },
+        "current": {
+          "order": 31,
+          "category": "Strategic",
+          "heading": "JPMorganChase’s results or competitive standing could suffer if its management fails to develop and execute effective business strategies, and to anticipate changes affecting those strategies.",
+          "word_count": 445,
+          "sentence_count": 8,
+          "text_sha256": "e71383f1b665851c0844434a57fcd023daa02a5ec61b199352ae2c09437d6a6a",
+          "body_excerpt": "The development and execution of effective business strategies by JPMorganChase’s management, along with the ability to anticipate and respond to shifts in the competitive environment, are critical to JPMorganChase's competitive standing and to achieving its strategic objectives. These strategies relate to:\n•the products and services that JPMorganChase offers\n•the geographies in which it operates\n•the types of clients and customers that it serves\n•the businesses that it acquires or in which it i"
+        },
+        "similarity": {
+          "heading": 0.6987,
+          "body_token_cosine": 0.7455,
+          "match_score": 0.7221,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 36,
+          "relative_word_count_delta": 0.088
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 31,
+          "category": "Strategic",
+          "heading": "JPMorgan Chase faces significant and increasing competition in the rapidly evolving financial services industry.",
+          "word_count": 537,
+          "sentence_count": 17,
+          "text_sha256": "17efef5f77c76b17f7a1756b692b527477675c3d2e04f6dd157aab3f37928f66",
+          "body_excerpt": "JPMorgan Chase operates in a highly competitive environment in which it must evolve and adapt to changes in financial regulation, technological advances, increased public scrutiny and changes in economic conditions. JPMorgan Chase expects that competition in the U.S. and global financial services industry will continue to be intense. Competitors include:\n•other banks and financial institutions\n•trading, advisory and investment management firms\n•finance companies\n•technology companies, and\n•other"
+        },
+        "current": {
+          "order": 32,
+          "category": "Strategic",
+          "heading": "JPMorganChase faces significant and increasing competition in the rapidly evolving financial services industry.",
+          "word_count": 524,
+          "sentence_count": 17,
+          "text_sha256": "3d5f360258042f433ef531a512161a02a9fd37aa58fff4079a14ce32ef298f34",
+          "body_excerpt": "JPMorganChase operates in a highly competitive environment in which it must evolve and adapt to changes in financial regulation, technological advances, increased public scrutiny and changes in economic conditions. JPMorganChase expects that competition in the U.S. and global financial services industry will continue to be intense. Competitors include:\n•other banks and financial institutions\n•trading, advisory and investment management firms\n•finance companies\n•technology companies, and\n•other n"
+        },
+        "similarity": {
+          "heading": 0.9955,
+          "body_token_cosine": 0.7871,
+          "match_score": 0.8913,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -13,
+          "relative_word_count_delta": -0.0242
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 32,
+          "category": "Strategic",
+          "heading": "The effects of climate change could adversely affect JPMorgan Chase’s business and operations, both directly and as a result of impacts on its clients and customers.",
+          "word_count": 420,
+          "sentence_count": 11,
+          "text_sha256": "639faf82ac9dc70b3bb5f56104eaae78593758599dab546dedf9bf00998f3ec2",
+          "body_excerpt": "JPMorgan Chase operates in many regions, countries and communities around the world where its business, and the activities of its clients and customers, could be adversely affected by climate change. Climate change could manifest as a financial risk to JPMorgan Chase either through changes in the physical climate or from the process of transitioning to a low-carbon economy. Both physical risks and transition risks associated with climate change could have negative impacts on the financial condit"
+        },
+        "current": {
+          "order": 33,
+          "category": "Strategic",
+          "heading": "The effects of climate change could adversely affect JPMorganChase’s business and operations, both directly and as a result of impacts on its clients and customers.",
+          "word_count": 448,
+          "sentence_count": 11,
+          "text_sha256": "0f1f3a172eb9a38f92b71bb2a242eb79a8b70f5bbd4bb821b8a462588e335e13",
+          "body_excerpt": "JPMorganChase operates in many regions, countries and communities around the world where its business, and the activities of its clients and customers, could be adversely affected by climate change. Climate change could manifest as a financial risk to JPMorganChase either through changes in the physical climate or from the process of transitioning to a lower-carbon economy. Both physical risks and transition risks associated with climate change could have negative impacts on the financial condit"
+        },
+        "similarity": {
+          "heading": 0.9969,
+          "body_token_cosine": 0.8581,
+          "match_score": 0.9275,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 28,
+          "relative_word_count_delta": 0.0667
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 33,
+          "category": "Conduct",
+          "heading": "Conduct failure by JPMorgan Chase employees can harm clients and customers, impact market integrity, damage JPMorgan Chase’s reputation and trigger litigation and regulatory action.",
+          "word_count": 587,
+          "sentence_count": 12,
+          "text_sha256": "dce65f965c92e4fe6911a8dbe215ff52d05fbc4f6b948ba3c5ef8462ef410d5f",
+          "body_excerpt": "Part I\nJPMorgan Chase’s employees interact with clients, customers, counterparties and other market and industry participants, and with each other, every day. All employees are expected to demonstrate values and exhibit the behaviors that are an integral part of JPMorgan Chase’s Code of Conduct and Business Principles, including JPMorgan Chase’s commitment to “do first class business in a first class way.” JPMorgan Chase endeavors to embed conduct risk management throughout an employee’s life cy"
+        },
+        "current": {
+          "order": 34,
+          "category": "Conduct",
+          "heading": "Conduct failure by JPMorganChase employees can harm clients and customers, impact market integrity, damage JPMorganChase’s reputation and trigger litigation and regulatory action.",
+          "word_count": 551,
+          "sentence_count": 13,
+          "text_sha256": "3d39c44077f4579ee38e83a71ac48bf04ea6e5d72981ccfe8fb24ba3dba300aa",
+          "body_excerpt": "JPMorganChase’s employees interact with clients, customers, counterparties and other market and industry participants, and with each other, every day. All employees are expected to demonstrate values and exhibit the behaviors that are an integral part of JPMorganChase’s Code of Conduct and Business Principles. JPMorganChase endeavors to embed conduct risk management throughout an employee’s life cycle, including recruiting, onboarding, training and development, and performance management. Conduc"
+        },
+        "similarity": {
+          "heading": 0.9944,
+          "body_token_cosine": 0.6296,
+          "match_score": 0.812,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -36,
+          "relative_word_count_delta": -0.0613
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened",
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 34,
+          "category": "Reputation",
+          "heading": "Damage to JPMorgan Chase’s reputation could harm its businesses.",
+          "word_count": 710,
+          "sentence_count": 14,
+          "text_sha256": "54d6b7f35ee5dee9fdcdb17182b90ae3616b7851a09939f0662bf96f8b18fe81",
+          "body_excerpt": "Maintaining trust in JPMorgan Chase is critical to its ability to attract and retain clients, customers, investors and employees. Damage to JPMorgan Chase’s reputation can therefore cause significant harm to JPMorgan Chase’s business and prospects, and can arise from numerous sources, including:\n•employee misconduct, including discriminatory behavior or harassment with respect to clients, customers or employees, or actions that are contrary to JPMorgan Chase’s goal of fostering a diverse and inc"
+        },
+        "current": {
+          "order": 35,
+          "category": "Reputation",
+          "heading": "Damage to JPMorganChase’s reputation could harm its businesses.",
+          "word_count": 789,
+          "sentence_count": 14,
+          "text_sha256": "244e32bbf5ada6082fb94df4bce3d0b6119d86444f1d3b1c67500528d18b7fcc",
+          "body_excerpt": "Maintaining trust in JPMorganChase is critical to its ability to attract and retain clients, customers, investors and employees. Damage to JPMorganChase’s reputation can therefore cause significant harm to JPMorganChase’s business and prospects, and can arise from numerous sources, including:\n•employee misconduct, including discriminatory behavior or harassment with respect to clients, customers or employees, or actions that are contrary to JPMorganChase’s goal of fostering an inclusive workplac"
+        },
+        "similarity": {
+          "heading": 0.992,
+          "body_token_cosine": 0.5128,
+          "match_score": 0.7524,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 79,
+          "relative_word_count_delta": 0.1113
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 35,
+          "category": "Reputation",
+          "heading": "Failure to effectively manage potential conflicts of interest or to satisfy fiduciary obligations can result in litigation and enforcement actions, as well as damage JPMorgan Chase’s reputation.",
+          "word_count": 284,
+          "sentence_count": 4,
+          "text_sha256": "29b4e260893e18224a2c196306ca861f9c79567962edf69c3721196d2b70823a",
+          "body_excerpt": "JPMorgan Chase’s ability to manage potential conflicts of interest is highly complex due to the broad range of its business activities which encompass a variety of transactions, obligations and interests with and among JPMorgan Chase’s clients and customers. JPMorgan Chase can become subject to litigation, enforcement actions, and heightened regulatory scrutiny, and its reputation can be damaged, by the failure or perceived failure to:\n•adequately address or appropriately disclose conflicts of i"
+        },
+        "current": {
+          "order": 36,
+          "category": "Reputation",
+          "heading": "Failure to effectively manage potential conflicts of interest or to satisfy fiduciary obligations can result in litigation and enforcement actions, as well as damage JPMorganChase’s reputation.",
+          "word_count": 276,
+          "sentence_count": 4,
+          "text_sha256": "2294b4431d5e9c1d1d31ae6eff388759dd8330249dd076b4368884d84147b59b",
+          "body_excerpt": "JPMorganChase’s ability to manage potential conflicts of interest is highly complex due to the broad range of its business activities which encompass a variety of transactions, obligations and interests with and among JPMorganChase’s clients and customers. JPMorganChase can become subject to litigation, enforcement actions, and heightened regulatory scrutiny, and its reputation can be damaged, by the failure or perceived failure to:\n•adequately address or appropriately disclose conflicts of inte"
+        },
+        "similarity": {
+          "heading": 0.9974,
+          "body_token_cosine": 0.8823,
+          "match_score": 0.9399,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -8,
+          "relative_word_count_delta": -0.0282
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 36,
+          "category": "Country",
+          "heading": "An outbreak or escalation of hostilities between countries or within a country or region could have a material adverse effect on the global economy and on JPMorgan Chase’s businesses within the affected region or globally.",
+          "word_count": 259,
+          "sentence_count": 6,
+          "text_sha256": "1e0e2ca9c7cbeef5a574dcc29f9e8d3ebfb168606381e85f8c74a9b8dfac5ba8",
+          "body_excerpt": "Aggressive actions by hostile governments or groups, including armed conflict or intensified cyber attacks, could expand in unpredictable ways by drawing in other countries or escalating into full-scale war with potentially catastrophic consequences, particularly if one or more of the combatants possess nuclear weapons. Depending on the scope of the conflict, the hostilities could result in:\n•worldwide economic disruption\n•heightened volatility in financial markets\n•severe declines in asset valu"
+        },
+        "current": {
+          "order": 37,
+          "category": "Country",
+          "heading": "An outbreak or escalation of hostilities between countries or within a country or region could have a material adverse effect on the global economy and on JPMorganChase’s businesses within the affected region or globally.",
+          "word_count": 279,
+          "sentence_count": 6,
+          "text_sha256": "e37a6e7cfd9e55741a3db13b7627c3c046a19bec2db1449eb2aa35eadcfb9cc6",
+          "body_excerpt": "Aggressive actions by hostile governments or groups, including armed conflict or intensified cyber attacks, could expand in unpredictable ways by drawing in other countries or escalating into full-scale war with potentially catastrophic consequences, particularly if one or more of the combatants possess nuclear weapons. Depending on the scope of the conflict, the hostilities could result in:\n•worldwide economic disruption\n•heightened volatility in financial markets\n•severe declines in asset valu"
+        },
+        "similarity": {
+          "heading": 0.9977,
+          "body_token_cosine": 0.8852,
+          "match_score": 0.9415,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 20,
+          "relative_word_count_delta": 0.0772
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 37,
+          "category": "Country",
+          "heading": "JPMorgan Chase’s business and operations in certain countries can be adversely affected by local economic, political, regulatory and social factors.",
+          "word_count": 376,
+          "sentence_count": 10,
+          "text_sha256": "bcaef1ca4d18f4d6c5559a5c015fc0c961de524d35f246e26e171ecca37ae632",
+          "body_excerpt": "Some of the countries in which JPMorgan Chase conducts business have economies or markets that are less developed and more volatile or may have political, legal and regulatory regimes that are less established or predictable than other countries in which JPMorgan Chase operates. In addition, in some jurisdictions in which JPMorgan Chase conducts business, the local economy and business activities are subject to substantial government influence or control. Some of these countries have in the past"
+        },
+        "current": {
+          "order": 38,
+          "category": "Country",
+          "heading": "JPMorganChase’s business and operations in certain countries can be adversely affected by local economic, political, regulatory and social factors.",
+          "word_count": 374,
+          "sentence_count": 10,
+          "text_sha256": "018b7912a59d284f0152c33feaefeaedffc987238e6a7c8e1bed0320249bc2cf",
+          "body_excerpt": "Some of the countries in which JPMorganChase conducts business have economies or markets that are less developed and more volatile or may have political, legal and regulatory regimes that are less established or predictable than other countries in which JPMorganChase operates. In addition, in some jurisdictions in which JPMorganChase conducts business, the local economy and business activities are subject to substantial government influence or control. Some of these countries have in the past ex"
+        },
+        "similarity": {
+          "heading": 0.9965,
+          "body_token_cosine": 0.88,
+          "match_score": 0.9383,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0053
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 38,
+          "category": "People",
+          "heading": "JPMorgan Chase’s ability to attract and retain qualified and diverse employees is critical to its success.",
+          "word_count": 196,
+          "sentence_count": 7,
+          "text_sha256": "3d4e465416262fe1094457904dd3fc6ba53f61c81a1b2807d95f41d39b9f8df7",
+          "body_excerpt": "JPMorgan Chase’s employees are its most important resource, and in many areas of the financial services industry, competition for qualified personnel is intense. JPMorgan Chase endeavors to attract talented and diverse new employees and retain, develop and motivate its existing employees. JPMorgan Chase's efforts to hire and retain talented and diverse employees could be hindered by factors such as:\n•the emerging need for more-skilled workers in an evolving labor and workplace environment, inclu"
+        },
+        "current": {
+          "order": 39,
+          "category": "People",
+          "heading": "JPMorganChase’s ability to attract and retain qualified employees is critical to its success.",
+          "word_count": 213,
+          "sentence_count": 7,
+          "text_sha256": "374d9dce4c5ae3dfc5cda02c4e6cfd37f63e6857a1bd59226719ed5afa3fc1f1",
+          "body_excerpt": "JPMorganChase’s employees are its most important resource, and in many areas of the financial services industry, competition for qualified personnel is intense. JPMorganChase endeavors to attract talented new employees from a variety of backgrounds and retain, develop and motivate its existing employees. JPMorganChase's efforts to hire and retain talented employees could be hindered by factors such as:\n•the emerging need for more-skilled workers in an evolving labor and workplace environment, in"
+        },
+        "similarity": {
+          "heading": 0.934,
+          "body_token_cosine": 0.4751,
+          "match_score": 0.7045,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 17,
+          "relative_word_count_delta": 0.0867
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "differences_are_limited_to_spacing_punctuation_or_case"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 39,
+          "category": "People",
+          "heading": "Unfavorable changes in immigration or travel policies could adversely affect JPMorgan Chase’s businesses and operations.",
+          "word_count": 123,
+          "sentence_count": 3,
+          "text_sha256": "de1f2e77c82318c8a67861db85829fd5d24ccb6f99acc6ccb4cec9a970f03b8f",
+          "body_excerpt": "JPMorgan Chase relies on the skills, knowledge and expertise of employees located throughout the world. Changes in immigration or travel policies in the U.S. and other countries that unduly restrict or otherwise make it more difficult for employees or their family members to work in, or travel to or transfer between, jurisdictions in which JPMorgan Chase has operations or conducts its business could inhibit JPMorgan Chase’s ability to attract and retain qualified employees, and thereby dilute th"
+        },
+        "current": {
+          "order": 40,
+          "category": "People",
+          "heading": "Unfavorable changes in immigration or travel policies could adversely affect JPMorganChase’s businesses and operations.",
+          "word_count": 118,
+          "sentence_count": 3,
+          "text_sha256": "5ce417fd56a9e1129eedf93f71db2fdb182f422fe7c01df804c4c9a9d4555512",
+          "body_excerpt": "JPMorganChase relies on the skills, knowledge and expertise of employees located throughout the world. Changes in immigration or travel policies in the U.S. and other countries that unduly restrict or otherwise make it more difficult for employees or their family members to work in, or travel to or transfer between, jurisdictions in which JPMorganChase has operations or conducts its business could inhibit JPMorganChase’s ability to attract and retain qualified employees, and thereby dilute the q"
+        },
+        "similarity": {
+          "heading": 0.9958,
+          "body_token_cosine": 0.7391,
+          "match_score": 0.8675,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -5,
+          "relative_word_count_delta": -0.0407
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "stable_risk_heading_but_body_was_substantially_rewritten"
+          ],
+          "signals": [
+            "low_body_similarity"
+          ]
+        },
+        "prior": {
+          "order": 40,
+          "category": "Legal",
+          "heading": "JPMorgan Chase faces significant legal risks from litigation and formal and informal regulatory and government investigations.",
+          "word_count": 391,
+          "sentence_count": 13,
+          "text_sha256": "b2cc29a877ca6fd8c5d0e83a211746814715bbbe8cb1ab63f10a22c7d159e9b5",
+          "body_excerpt": "JPMorgan Chase is named as a defendant or is otherwise involved in many legal proceedings, including class actions, derivative actions and other litigation or disputes with third parties, as well as criminal proceedings. Actions currently pending against JPMorgan Chase may result in judgments, settlements, fines, penalties or other sanctions adverse to JPMorgan Chase. Any of these matters could materially and adversely affect JPMorgan Chase’s business, financial condition or results of operation"
+        },
+        "current": {
+          "order": 41,
+          "category": "Legal",
+          "heading": "JPMorganChase faces significant legal risks from litigation and formal and informal regulatory and government investigations.",
+          "word_count": 443,
+          "sentence_count": 14,
+          "text_sha256": "4fee213de4bd00880fb3bfc7d0af72e0a5bd46e18bea5ffd4f53ef34360b0871",
+          "body_excerpt": "JPMorganChase is named as a defendant or is otherwise involved in many legal proceedings, including class actions, derivative actions and other litigation or disputes with third parties, as well as criminal proceedings. Actions currently pending against JPMorganChase may result in judgments, settlements, fines, penalties or other sanctions adverse to JPMorganChase. Any of these matters could materially and adversely affect JPMorganChase’s business, financial condition or results of operations, o"
+        },
+        "similarity": {
+          "heading": 0.996,
+          "body_token_cosine": 0.5001,
+          "match_score": 0.7481,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 52,
+          "relative_word_count_delta": 0.133
+        }
+      }
+    ],
+    "added": [
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 4,
+          "category": "Regulatory",
+          "heading": "JPMorganChase's businesses may be negatively impacted by governmental policies that either discourage or penalize business with certain industries or require specific business practices.",
+          "word_count": 212,
+          "sentence_count": 4,
+          "text_sha256": "2c48ff5d10be1b3024694cfd7916c7c02fd4f2bdc4dfb4ec1d3031136b7ca680",
+          "body_excerpt": "JPMorganChase's businesses and results of operations may be adversely affected by actions or initiatives by national, state or local governmental authorities that:\n•seek to discourage financial institutions from doing business with companies engaged in certain industries, or conversely, to penalize financial institutions that elect not to do business with such companies, or\n•mandate specific business practices that companies operating in the relevant jurisdiction must adopt.\nBecause governmental"
+        }
+      },
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 26,
+          "category": "Operational",
+          "heading": "Data quality is essential to JPMorganChase’s business and operations, and if JPMorganChase fails to maintain adequate data management processes, this could adversely affect its ability to effectively manage its businesses, comply with applicable laws, rules and regulations, or remain competitive.",
+          "word_count": 279,
+          "sentence_count": 3,
+          "text_sha256": "7c95122e2a92ab170aeb38b483f73a37fb1a5a12a997bdb7e846b143d8ed86c2",
+          "body_excerpt": "JPMorganChase relies on accurate, timely and complete data to effectively operate its systems and processes, including:\n•assessing risk exposures and limits\n•monitoring and detecting fraudulent transactions and cyber threats\n•developing or maintaining models and other analytical and judgment-based estimations, including those that use machine learning or artificial intelligence\n•implementing and maintaining compliance programs, and\n•preparing financial statements, disclosures and regulatory repo"
+        }
+      }
+    ],
+    "removed": [
+      {
+        "change_type": "removed",
+        "classification": {
+          "change_type": "removed",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_current_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_removed"
+          ]
+        },
+        "factor": {
+          "order": 25,
+          "category": "Operational",
+          "heading": "JPMorgan Chase’s acquisition of certain assets and liabilities of First Republic Bank may not result in all of the benefits anticipated.",
+          "word_count": 259,
+          "sentence_count": 8,
+          "text_sha256": "9df8fffaaf7af629549411c96f71d0d0f96c7f0d2643fb448f58aef3a54ba96e",
+          "body_excerpt": "On May 1, 2023, JPMorgan Chase Bank, N.A. acquired certain assets and assumed certain liabilities of First Republic Bank from the FDIC (the “First Republic acquisition”). Actual results associated with the First Republic acquisition may differ from the anticipated positive results, including with respect to:\n•the settlement of the final purchase price\n•the total cost of integration\n•the time required to complete the integration\n•the overall performance of the assets and liabilities acquired in t"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Editorial, incremental and substantive labels are heuristic candidates.",
+    "One-to-one matching does not represent split or merged risk factors.",
+    "Matching and classification thresholds require manually reviewed filing pairs."
+  ]
+}

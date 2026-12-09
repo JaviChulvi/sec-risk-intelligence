@@ -1,0 +1,265 @@
+{
+  "created_at_utc": "2026-11-24T18:33:09.738977+00:00",
+  "purpose": "independent_human_annotation_calibration",
+  "algorithm": "category_company_balanced_seeded_v1",
+  "seed": "mag7-annual-risk-transition-pilot-v1",
+  "sample_size": 24,
+  "blind_annotation": {
+    "automatic_change_type_in_annotation_csv": false,
+    "automatic_reasons_and_signals_in_annotation_csv": false,
+    "automatic_similarity_scores_in_annotation_csv": false,
+    "news_evidence_allowed": false
+  },
+  "split_policy": {
+    "included_splits": [
+      "train"
+    ],
+    "pilot_must_only_use_train": true
+  },
+  "selection_design": {
+    "target_by_automatic_category": {
+      "unchanged": 3,
+      "editorial": 4,
+      "incremental": 4,
+      "substantive": 4,
+      "added": 3,
+      "removed": 3,
+      "unclear": 3
+    },
+    "fallback": "If a category has insufficient candidates, fill deterministically from remaining categories while favouring underrepresented companies.",
+    "final_order": "seeded SHA-256 rank independent of source order"
+  },
+  "counts": {
+    "by_company": {
+      "AAPL": 6,
+      "GOOGL": 6,
+      "MSFT": 6,
+      "NVDA": 6
+    },
+    "by_comparison_scope": {
+      "both_years": 19,
+      "current_only": 3,
+      "prior_only": 2
+    },
+    "by_selection_stratum": {
+      "added": 3,
+      "editorial": 4,
+      "incremental": 4,
+      "removed": 2,
+      "substantive": 4,
+      "unchanged": 4,
+      "unclear": 3
+    }
+  },
+  "sources": [
+    {
+      "company": "AAPL",
+      "split_stage": "train",
+      "prior_accession_number": "0000320193-25-000079",
+      "current_accession_number": "0000320193-26-000026",
+      "source_transition_json": "output/annual_risk_transitions/mag7_pilot/aapl_2025_2026.json",
+      "factor_index": "output/annual_risk_transitions/mag7_pilot/aapl_2025_2026_factor_index.json",
+      "prior_document": "data/mag7_10k_pilot/AAPL/0000320193-25-000079/original.htm",
+      "current_document": "data/mag7_10k_pilot/AAPL/0000320193-26-000026/original.htm"
+    },
+    {
+      "company": "MSFT",
+      "split_stage": "train",
+      "prior_accession_number": "0000950170-25-100235",
+      "current_accession_number": "0001193125-26-323660",
+      "source_transition_json": "output/annual_risk_transitions/mag7_pilot/msft_2025_2026.json",
+      "factor_index": "output/annual_risk_transitions/mag7_pilot/msft_2025_2026_factor_index.json",
+      "prior_document": "data/mag7_10k_pilot/MSFT/0000950170-25-100235/original.htm",
+      "current_document": "data/mag7_10k_pilot/MSFT/0001193125-26-323660/original.htm"
+    },
+    {
+      "company": "GOOGL",
+      "split_stage": "train",
+      "prior_accession_number": "0001652044-25-000014",
+      "current_accession_number": "0001652044-26-000018",
+      "source_transition_json": "output/annual_risk_transitions/mag7_pilot/googl_2024_2025.json",
+      "factor_index": "output/annual_risk_transitions/mag7_pilot/googl_2024_2025_factor_index.json",
+      "prior_document": "data/mag7_10k_pilot/GOOGL/0001652044-25-000014/original.htm",
+      "current_document": "data/mag7_10k_pilot/GOOGL/0001652044-26-000018/original.htm"
+    },
+    {
+      "company": "NVDA",
+      "split_stage": "train",
+      "prior_accession_number": "0001045810-25-000023",
+      "current_accession_number": "0001045810-26-000021",
+      "source_transition_json": "output/annual_risk_transitions/mag7_pilot/nvda_2025_2026.json",
+      "factor_index": "output/annual_risk_transitions/mag7_pilot/nvda_2025_2026_factor_index.json",
+      "prior_document": "data/mag7_10k_pilot/NVDA/0001045810-25-000023/original.htm",
+      "current_document": "data/mag7_10k_pilot/NVDA/0001045810-26-000021/original.htm"
+    }
+  ],
+  "artifacts": {
+    "base": {
+      "path": "risk-transition-calibration/annual_risk_transition_pilot_24.csv",
+      "sha256": "9518cb36b09f8478b1b4e8edef5b998da0084f479f4e2358f17d2b2fb2eb2a8f"
+    },
+    "annotators": {
+      "javi": {
+        "reviewer": "Javi",
+        "path": "risk-transition-calibration/annual_risk_transition_pilot_24_javi.csv",
+        "sha256": "c8ed261d51cb2b25d37cfaa4099a1259379c4a13ac242440fe5c2ad80f673c06"
+      },
+      "hugo": {
+        "reviewer": "Hugo",
+        "path": "risk-transition-calibration/annual_risk_transition_pilot_24_hugo.csv",
+        "sha256": "4249b1247e146c0861f4adc8af50a1e54d06d0c42e5266508385770f618921ae"
+      },
+      "higinio": {
+        "reviewer": "Higinio",
+        "path": "risk-transition-calibration/annual_risk_transition_pilot_24_higinio.csv",
+        "sha256": "5eb60d5270f60554eedb08fc2c2613a3aa004fea9a5db3792498c1806192b9ab"
+      }
+    }
+  },
+  "rows": [
+    {
+      "review_order": 1,
+      "transition_id": "art-919852e3b6a1398fea8c",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 2,
+      "transition_id": "art-052c7c1814ef1aacebcd",
+      "company": "GOOGL",
+      "comparison_scope": "current_only"
+    },
+    {
+      "review_order": 3,
+      "transition_id": "art-a3b91f590e101287dbf1",
+      "company": "NVDA",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 4,
+      "transition_id": "art-e9d957d8156957c6aff1",
+      "company": "NVDA",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 5,
+      "transition_id": "art-2f93ad52442e35ef54f0",
+      "company": "NVDA",
+      "comparison_scope": "current_only"
+    },
+    {
+      "review_order": 6,
+      "transition_id": "art-9fd68da42c8def9dda3c",
+      "company": "AAPL",
+      "comparison_scope": "current_only"
+    },
+    {
+      "review_order": 7,
+      "transition_id": "art-c48190e3f502d2a5eba9",
+      "company": "NVDA",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 8,
+      "transition_id": "art-28759c522634cfc09aec",
+      "company": "AAPL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 9,
+      "transition_id": "art-d5bbe81f5062dbba72f2",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 10,
+      "transition_id": "art-e4cebfaa314d1bcb65ac",
+      "company": "NVDA",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 11,
+      "transition_id": "art-76252307ae65475475ee",
+      "company": "AAPL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 12,
+      "transition_id": "art-b65cc3442a26220ed2cf",
+      "company": "GOOGL",
+      "comparison_scope": "prior_only"
+    },
+    {
+      "review_order": 13,
+      "transition_id": "art-3ec78af39ffc4e1ecee9",
+      "company": "AAPL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 14,
+      "transition_id": "art-d057c0bf58be55a04009",
+      "company": "GOOGL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 15,
+      "transition_id": "art-4f94a8cd39047827960d",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 16,
+      "transition_id": "art-76833ab6d8ef2f42000a",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 17,
+      "transition_id": "art-18e1507dea78a86e6308",
+      "company": "AAPL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 18,
+      "transition_id": "art-026d5a204b3e54c9c2f5",
+      "company": "GOOGL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 19,
+      "transition_id": "art-ab700c97931adb4c8868",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 20,
+      "transition_id": "art-a980a2fc95b28ec2ae14",
+      "company": "AAPL",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 21,
+      "transition_id": "art-f2258ecc5d2ce2668f63",
+      "company": "NVDA",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 22,
+      "transition_id": "art-eb3bdba592171f501899",
+      "company": "GOOGL",
+      "comparison_scope": "prior_only"
+    },
+    {
+      "review_order": 23,
+      "transition_id": "art-9097c911cde92c02d1d9",
+      "company": "MSFT",
+      "comparison_scope": "both_years"
+    },
+    {
+      "review_order": 24,
+      "transition_id": "art-5df10f322953bc7a6fdf",
+      "company": "GOOGL",
+      "comparison_scope": "both_years"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "company": "GOOGL",
+  "purpose": "blind_annotation_factor_heading_index",
+  "prior": {
+    "report_date": "2024-12-31",
+    "factors": [
+      {
+        "order": 1,
+        "category": "Risks Specific to our Company",
+        "heading": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers, a loss of partners, or new and existing technologies that block ads online and/or affect our ability to personalize ads could harm our business."
+      },
+      {
+        "order": 2,
+        "category": "Risks Specific to our Company",
+        "heading": "We face intense competition. If we do not continue to innovate and provide products and services that are useful to users, customers, and other partners, we may not remain competitive, which could harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 3,
+        "category": "Risks Specific to our Company",
+        "heading": "Our ongoing investment in new businesses, products, services, and technologies is inherently risky, and could divert management attention and harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 4,
+        "category": "Risks Specific to our Company",
+        "heading": "Our revenue growth rate could decline over time, and we may experience downward pressure on our operating margin in the future."
+      },
+      {
+        "order": 5,
+        "category": "Risks Specific to our Company",
+        "heading": "Our intellectual property rights are valuable, and any inability to protect them could reduce the value of our products, services, and brands as well as affect our ability to compete."
+      },
+      {
+        "order": 6,
+        "category": "Risks Specific to our Company",
+        "heading": "Our business depends on strong brands, and failing to maintain and enhance our brands would hurt our ability to expand our base of users, advertisers, customers, content providers, and other partners."
+      },
+      {
+        "order": 7,
+        "category": "Risks Specific to our Company",
+        "heading": "We face a number of manufacturing and supply chain risks that could harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 8,
+        "category": "Risks Specific to our Company",
+        "heading": "Interruption to, interference with, or failure of our complex information technology and communications systems could hurt our ability to effectively provide our products and services, which could harm our reputation, financial condition, and operating results."
+      },
+      {
+        "order": 9,
+        "category": "Risks Specific to our Company",
+        "heading": "Our international operations expose us to additional risks that could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 10,
+        "category": "Risks Specific to our Company",
+        "heading": "We are exposed to fluctuations in the fair values of our investments and, in some instances, our financial statements incorporate inherently subjective valuation methodologies."
+      },
+      {
+        "order": 11,
+        "category": "Risks Related to our Industry",
+        "heading": "People access our products and services through a variety of platforms and devices that continue to evolve with the advancement of technology and user preferences. If manufacturers and users do not widely adopt versions of our products and services developed for these interfaces, our business could be harmed."
+      },
+      {
+        "order": 12,
+        "category": "Risks Related to our Industry",
+        "heading": "Issues in the development and use of AI may result in reputational harm and increased liability exposure."
+      },
+      {
+        "order": 13,
+        "category": "Risks Related to our Industry",
+        "heading": "Data privacy and security concerns relating to our technology and our practices could harm our reputation, cause us to incur significant liability, and deter current and potential users or customers from using our products and services. Computer viruses, software bugs or defects, security breaches, and attacks on our systems could result in the improper disclosure and use of user data and interference with our users’ and customers’ ability to use our products and services, harming our business and reputation."
+      },
+      {
+        "order": 14,
+        "category": "Risks Related to our Industry",
+        "heading": "Our ongoing investments in safety, security, and content review will likely continue to identify abuse of our platforms and misuse of user data."
+      },
+      {
+        "order": 15,
+        "category": "Risks Related to our Industry",
+        "heading": "Problematic content on our platforms, including low-quality user-generated content, web spam, content farms, and other violations of our guidelines could affect the quality of our services, which could harm our reputation and deter our current and potential users from using our products and services."
+      },
+      {
+        "order": 16,
+        "category": "Risks Related to our Industry",
+        "heading": "Our business depends on continued and unimpeded access to the Internet by us and our users. Internet access providers may be able to restrict, block, degrade, or charge for access to certain of our products and services, which could lead to additional expenses and the loss of users and advertisers."
+      },
+      {
+        "order": 17,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We are subject to a variety of new, existing, and changing laws and regulations worldwide that could harm our business, and will likely be subject to an even broader scope of laws and regulations as we continue to expand our business."
+      },
+      {
+        "order": 18,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We are and may continue to be subject to claims, lawsuits, regulatory and government inquiries and investigations, enforcement actions, consent orders, and other forms of regulatory scrutiny and legal liability, including competition matters, that could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 19,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "Privacy, data protection, data usage, and portability regulations are complex and rapidly evolving areas. Any failure or alleged failure to comply with these laws could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 20,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We face, and may continue to face, intellectual property infringement or misappropriation, violation of rights of publicity, and other claims that could be costly to defend, result in significant damage awards or other costs (including indemnification awards), and limit our ability to use certain technologies."
+      },
+      {
+        "order": 21,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We could be subject to changes in tax rates, the adoption of new U.S. or international tax legislation, or exposure to additional tax liabilities."
+      },
+      {
+        "order": 22,
+        "category": "Risks Related to Ownership of our Stock",
+        "heading": "We cannot guarantee that any share repurchase program or dividend program will be continuously active or fully consummated or will enhance long-term stockholder value, and share repurchases or dividends could increase the volatility of our stock prices and could diminish our cash reserves."
+      },
+      {
+        "order": 23,
+        "category": "Risks Related to Ownership of our Stock",
+        "heading": "The concentration of our stock ownership limits our stockholders’ ability to influence corporate matters."
+      },
+      {
+        "order": 24,
+        "category": "Risks Related to Ownership of our Stock",
+        "heading": "Provisions in our charter documents and under Delaware law could discourage a takeover that stockholders may consider favorable."
+      },
+      {
+        "order": 25,
+        "category": "Risks Related to Ownership of our Stock",
+        "heading": "The trading price for our Class A stock and non-voting Class C stock may continue to be volatile."
+      },
+      {
+        "order": 26,
+        "category": "General Risks",
+        "heading": "Our operating results may fluctuate, which makes our results difficult to predict and could cause our results to fall short of expectations."
+      },
+      {
+        "order": 27,
+        "category": "General Risks",
+        "heading": "Acquisitions, joint ventures, investments, and divestitures could result in operating difficulties, dilution, and other consequences that could harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 28,
+        "category": "General Risks",
+        "heading": "We rely on highly skilled personnel and, if we are unable to retain or motivate key personnel, hire qualified personnel, or maintain and continue to adapt our corporate culture, we may not be able to grow or operate effectively."
+      }
+    ]
+  },
+  "current": {
+    "report_date": "2025-12-31",
+    "factors": [
+      {
+        "order": 1,
+        "category": "Risks Specific to our Company",
+        "heading": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers, a loss of partners, shifts in online advertising, new and evolving advertising formats, or new or existing technologies that block ads online or affect our ability to personalize ads could harm our business."
+      },
+      {
+        "order": 2,
+        "category": "Risks Specific to our Company",
+        "heading": "Our increasing investment in new businesses, products, services, and technologies is inherently risky, and could divert management attention and harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 3,
+        "category": "Risks Specific to our Company",
+        "heading": "We face intense competition. If we do not continue to innovate and provide products and services that are useful to users, customers, and other partners, we may not remain competitive, which could harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 4,
+        "category": "Risks Specific to our Company",
+        "heading": "Our revenue growth rate could decline over time, and we may experience downward pressure on our operating margin in the future."
+      },
+      {
+        "order": 5,
+        "category": "Risks Specific to our Company",
+        "heading": "Our intellectual property rights are valuable, and any inability to protect them could reduce the value of our products, services, and brands as well as affect our ability to compete."
+      },
+      {
+        "order": 6,
+        "category": "Risks Specific to our Company",
+        "heading": "Our business depends on strong brands, and failing to maintain and enhance our brands would hurt our ability to expand our base of users, advertisers, customers, content providers, and other partners."
+      },
+      {
+        "order": 7,
+        "category": "Risks Specific to our Company",
+        "heading": "We face a number of manufacturing and supply chain risks that could affect our ability to supply our products and services and harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 8,
+        "category": "Risks Specific to our Company",
+        "heading": "Interruption to, interference with, or failure of our complex information technology and communications systems could hurt our ability to effectively provide our products and services, which could harm our reputation, financial condition, and operating results."
+      },
+      {
+        "order": 9,
+        "category": "Risks Specific to our Company",
+        "heading": "Our international operations expose us to additional risks that could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 10,
+        "category": "Risks Specific to our Company",
+        "heading": "Disruptions in our ability to access future financing or manage our indebtedness could adversely affect our ability to execute our strategy and harm our financial condition."
+      },
+      {
+        "order": 11,
+        "category": "Risks Specific to our Company",
+        "heading": "We are exposed to fluctuations in the fair values of our investments and, in some instances, our financial statements incorporate inherently subjective valuation methodologies."
+      },
+      {
+        "order": 12,
+        "category": "Risks Related to our Industry",
+        "heading": "Issues in the development and use of AI may result in reputational harm and increased liability exposure."
+      },
+      {
+        "order": 13,
+        "category": "Risks Related to our Industry",
+        "heading": "People access our products and services through a variety of platforms and devices that continue to evolve with the advancement of technology and user preferences. If manufacturers and users do not widely adopt versions of our products and services developed for these interfaces, our business could be harmed."
+      },
+      {
+        "order": 14,
+        "category": "Risks Related to our Industry",
+        "heading": "Problematic content on our platforms, including low-quality user-generated content, web spam, content farms, and other violations of our guidelines could affect the quality of our services, which could harm our reputation and deter our current and potential users from using our products and services."
+      },
+      {
+        "order": 15,
+        "category": "Risks Related to our Industry",
+        "heading": "Data privacy and security concerns relating to our technology and our practices could harm our reputation, cause us to incur significant liability, and deter current and potential users or customers from using our products and services. Computer viruses, software bugs or defects, security breaches, and attacks on our systems could result in the improper disclosure and use of user data and interference with our users' and customers' ability to use our products and services, harming our business and reputation."
+      },
+      {
+        "order": 16,
+        "category": "Risks Related to our Industry",
+        "heading": "Our ongoing investments in safety, security, and content review will likely continue to identify abuse of our platforms and misuse of user data."
+      },
+      {
+        "order": 17,
+        "category": "Risks Related to our Industry",
+        "heading": "Our business depends on continued and unimpeded access to the Internet by us and our users. Internet access providers may be able to restrict, block, degrade, or charge for access to certain of our products and services, which could lead to additional expenses and the loss of users and advertisers."
+      },
+      {
+        "order": 18,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We are subject to a variety of new, existing, and changing laws and regulations worldwide that could harm our business, and will likely be subject to an even broader scope of laws and regulations as we continue to expand our business."
+      },
+      {
+        "order": 19,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We are and may continue to be subject to claims, lawsuits, regulatory and government inquiries and investigations, enforcement actions, consent orders, and other forms of regulatory scrutiny and legal liability, including competition matters, that could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 20,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "Privacy, data protection, data usage, and portability regulations are complex and rapidly evolving areas. Any failure or alleged failure to comply with these laws could harm our business, reputation, financial condition, and operating results."
+      },
+      {
+        "order": 21,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We face, and may continue to face, intellectual property infringement or misappropriation, violation of rights of publicity, and other claims that could be costly to defend, result in significant damage awards or other costs (including indemnification awards), and limit our ability to use certain technologies."
+      },
+      {
+        "order": 22,
+        "category": "Risks Related to Laws, Regulations, and Policies",
+        "heading": "We could be subject to changes in tax rates, the adoption of new US or international tax legislation, or exposure to additional tax liabilities."
+      },
+      {
+        "order": 23,
+        "category": "Risks Related to Ownership of Our Stock",
+        "heading": "We cannot guarantee that any share repurchase program or dividend program will be continuously active or fully consummated or will enhance long-term stockholder value, and share repurchases or dividends could increase the volatility of our stock prices and could diminish our cash reserves."
+      },
+      {
+        "order": 24,
+        "category": "Risks Related to Ownership of Our Stock",
+        "heading": "The concentration of our stock ownership limits our stockholders' ability to influence corporate matters."
+      },
+      {
+        "order": 25,
+        "category": "Risks Related to Ownership of Our Stock",
+        "heading": "Provisions in our charter documents and under Delaware law could discourage a takeover that stockholders may consider favorable."
+      },
+      {
+        "order": 26,
+        "category": "General Risks",
+        "heading": "Our operating results may fluctuate, which makes our results difficult to predict and could cause our results to fall short of expectations."
+      },
+      {
+        "order": 27,
+        "category": "General Risks",
+        "heading": "Acquisitions, joint ventures, investments, and divestitures could result in operating difficulties, dilution, and other consequences that could harm our business, financial condition, and operating results."
+      },
+      {
+        "order": 28,
+        "category": "General Risks",
+        "heading": "We rely on highly skilled personnel and, if we are unable to retain or motivate key personnel, hire qualified personnel, or maintain and continue to adapt our corporate culture, we may not be able to grow or operate effectively."
+      }
+    ]
+  }
+}

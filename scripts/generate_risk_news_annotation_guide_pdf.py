@@ -1,4 +1,4 @@
-"""Generate the two-page risk-news annotation guide PDF."""
+"""Generate the risk-news annotation guide PDF."""
 
 from pathlib import Path
 
@@ -281,7 +281,7 @@ class RiskNewsAnnotationGuidePdf:
         canvas.line(20 * mm, 14 * mm, width - 20 * mm, 14 * mm)
         canvas.setFillColor(MUTED)
         canvas.setFont("Helvetica", 6.8)
-        canvas.drawString(20 * mm, 9 * mm, "Guía de anotación de noticias de riesgo - versión 1.0")
+        canvas.drawString(20 * mm, 9 * mm, "Guía de anotación de noticias de riesgo - versión 1.6")
         canvas.drawRightString(width - 20 * mm, 9 * mm, f"Página {document.page}")
         canvas.restoreState()
 
@@ -374,7 +374,8 @@ class RiskNewsAnnotationGuidePdf:
             "Se invierte la relación comercial: ser cliente de un proveedor no prueba un fallo de suministro para la empresa objetivo.",
             "Se anuncia un producto o servicio de ciberseguridad sin incidente ni exposición concreta.",
             "El asunto es regulatorio, legal, de privacidad o competencia, sin componente real de ciberseguridad.",
-            "Es análisis bursátil, recomendación, predicción o módulo editorial.",
+            "Es análisis bursátil, recomendación, predicción o módulo editorial sin hechos concretos que acrediten una exposición de la empresa.",
+            "El riesgo descrito es concentración de ingresos o ventas en pocos clientes; queda fuera del estudio y no es riesgo de proveedores críticos.",
             "Existe una escasez sectorial, pero no se demuestra un efecto o dependencia material para la empresa.",
         ]
         quality_items = [
@@ -432,6 +433,45 @@ class RiskNewsAnnotationGuidePdf:
             ),
         ]
 
+    def _page_three(self) -> list:
+        return [
+            self._p("ACUERDOS DE CALIBRACIÓN - MUESTRA DE 40 NOTICIAS", "kicker"),
+            self._p("Resolución de discrepancias", "title"),
+            self._p("Criterios acordados para resolver casos similares en futuras anotaciones."),
+            self._callout(
+                "CASO 1<br/>NOTICIA 3",
+                "Si la empresa adopta una <b>medida concreta</b> (p. ej., actualiza software) frente a una amenaza hipotética aún no materializada, contarla como <b>noticia con riesgo relevante</b>. Noticia 3: Apple actualiza iMessage ante posibles ataques cuánticos; <font name='Courier'>cybersecurity</font>, <font name='Courier'>emerging</font>. Una mera hipótesis sin medida concreta sigue siendo negativa.",
+            ),
+            Spacer(1, 8),
+            self._callout(
+                "CASO 2<br/>NOTICIA 9",
+                "Si la noticia describe un <b>riesgo identificado ya solucionado antes de materializarse</b> en un incidente o impacto, excluirla como noticia de riesgo relevante. Noticia 9: Microsoft mitigó las preocupaciones de seguridad sobre Recall antes de que hubiera una brecha; <font name='Courier'>relevant_risk_news=false</font>. Aquí el riesgo concreto identificado ya quedó resuelto.",
+                amber=True,
+            ),
+            Spacer(1, 8),
+            self._callout(
+                "CASO 3<br/>NOTICIA 14",
+                "Un contrato con un <b>nuevo proveedor de un recurso crítico</b> traslada a la compañía los riesgos potenciales de que el proveedor no pueda cumplir, si la noticia muestra una dependencia o incertidumbre concreta. Noticia 14: Google acuerda comprar electricidad de una planta de NextEra cuya reapertura depende de aprobaciones; <font name='Courier'>relevant_risk_news=true</font>, <font name='Courier'>critical_suppliers</font>. No se exige un fallo ya materializado.",
+            ),
+            Spacer(1, 8),
+            self._callout(
+                "CASO 4<br/>NOTICIA 24",
+                "Un <b>análisis bursátil también puede describir riesgo relevante</b> si aporta hechos concretos sobre un componente crítico del que depende la empresa. Noticia 24: la escasez de memoria HBM y el aumento de su precio exponen a Nvidia al riesgo de suministro y coste; <font name='Courier'>relevant_risk_news=true</font>, <font name='Courier'>critical_suppliers</font>. La presión futura sobre los márgenes es una predicción, no un impacto ya materializado.",
+            ),
+            Spacer(1, 8),
+            self._callout(
+                "CASO 5<br/>NOTICIA 26",
+                "Las noticias cuyo riesgo es la <b>concentración de clientes quedan fuera del estudio</b>, aunque describan una exposición real. Los clientes no son proveedores críticos. Noticia 26: Nvidia depende de un grupo reducido de grandes clientes para buena parte de sus ingresos; <font name='Courier'>relevant_risk_news=false</font>.",
+                amber=True,
+            ),
+            Spacer(1, 8),
+            self._callout(
+                "CASO 6<br/>NOTICIA 39",
+                "El fallo de un software de terceros usado por clientes <b>no implica riesgo de proveedores críticos</b> para la empresa si el tercero no es su proveedor. Noticia 39: la actualización defectuosa de CrowdStrike afectó a equipos Windows de clientes, pero CrowdStrike no es proveedor de Microsoft en este incidente; <font name='Courier'>relevant_risk_news=false</font>.",
+                amber=True,
+            ),
+        ]
+
     def build(self) -> Path:
         self.output_path.parent.mkdir(parents=True, exist_ok=True)
         document = SimpleDocTemplate(
@@ -445,7 +485,7 @@ class RiskNewsAnnotationGuidePdf:
             author="Proyecto sec-risk-intelligence",
             subject="Criterios operativos para la calibración del dataset de noticias",
         )
-        story = [*self._page_one(), PageBreak(), *self._page_two()]
+        story = [*self._page_one(), PageBreak(), *self._page_two(), PageBreak(), *self._page_three()]
         document.build(
             story,
             onFirstPage=self._draw_header_footer,
