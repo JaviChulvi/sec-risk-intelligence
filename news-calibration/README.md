@@ -6,7 +6,10 @@ Desde la raíz del repositorio (Python 3.10 o posterior, sin dependencias adicio
 python3 news-calibration/server.py
 ```
 
-Abre `http://127.0.0.1:8765/`. La pantalla carga directamente las noticias.
+Abre `http://127.0.0.1:8765/` para noticias o
+`http://127.0.0.1:8765/transitions` para las transiciones 10-K. Ambas vistas
+comparten sesión, persistencia y control de revisiones, pero mantienen formularios
+y validaciones independientes.
 
 Todo lo necesario está en esta carpeta:
 
@@ -65,3 +68,26 @@ Para usar otra carpeta o puerto: `--data-dir RUTA --port 8766`.
 
 Este flujo carga la muestra ya seleccionada por Higinio. No necesita
 `risk_news_candidates.csv`, acceso a EODHD ni volver a generar las 40 noticias.
+
+## Arquitectura compartida
+
+La interfaz separa ya la infraestructura reutilizable de las reglas específicas de
+noticias:
+
+- `calibration-core.js` gestiona API, sesión, borradores locales, revisiones,
+  conflictos y exportación CSV sin conocer los campos de una anotación concreta.
+- `app.js` conserva únicamente la presentación y las decisiones propias de noticias.
+- `src/calibration/csv_annotation_repository.py` implementa lectura, rutas seguras,
+  validación de columnas inmutables y escritura atómica por revisor.
+- `NewsAnnotationSchema`, en `server.py`, define la identidad y las reglas semánticas
+  de las noticias sobre el repositorio común.
+- `TransitionAnnotationSchema` aplica las reglas de `match_correct`, categoría,
+  confianza y compatibilidad con `comparison_scope`.
+- `transitions.html` y `transitions.js` presentan los factores anterior y actual,
+  además del índice neutro de encabezados, sin mostrar las etiquetas automáticas.
+
+Los CSV de transiciones se leen por defecto desde `risk-transition-calibration/v2/`.
+La muestra base y las copias de Javi, Hugo e Higinio conservan sus nombres actuales;
+la aplicación distingue la base de las copias por revisor sin mover ni duplicar
+archivos. Para usar otra versión, arranca el servidor con
+`--transition-data-dir RUTA`.

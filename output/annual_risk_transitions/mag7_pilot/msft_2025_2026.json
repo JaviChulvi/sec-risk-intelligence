@@ -1,0 +1,416 @@
+{
+  "generated_at_utc": "2026-11-24T18:33:07.240312+00:00",
+  "purpose": "mag7_annual_risk_transition_pilot_source",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/mag7_10k_pilot/MSFT/0000950170-25-100235/original.htm",
+      "source_sha256": "bd12d1d000a291b2169e28cfc9e56dc38a7f3a8ef0ff78706c3df7fe042e5698",
+      "item_1a_word_count": 10077,
+      "segmented_factor_count": 7,
+      "filing": {
+        "company": "MICROSOFT CORPORATION",
+        "ticker": "MSFT",
+        "cik": "0000789019",
+        "form": "10-K",
+        "filing_date": "2025-07-30",
+        "report_date": "2025-06-30",
+        "accession_number": "0000950170-25-100235"
+      }
+    },
+    "current": {
+      "source_path": "data/mag7_10k_pilot/MSFT/0001193125-26-323660/original.htm",
+      "source_sha256": "e4289989cfa36551f347a28312cb21ac4ca272816e03c90c11b0673862dc0a0d",
+      "item_1a_word_count": 11715,
+      "segmented_factor_count": 7,
+      "filing": {
+        "company": "MICROSOFT CORPORATION",
+        "ticker": "MSFT",
+        "cik": "0000789019",
+        "form": "10-K",
+        "filing_date": "2026-07-29",
+        "report_date": "2026-06-30",
+        "accession_number": "0001193125-26-323660"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "MSFT",
+    "prior_filing": {
+      "company": "MICROSOFT CORPORATION",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "form": "10-K",
+      "filing_date": "2025-07-30",
+      "report_date": "2025-06-30",
+      "accession_number": "0000950170-25-100235",
+      "document_url": "local:data/mag7_10k_pilot/MSFT/0000950170-25-100235/original.htm"
+    },
+    "current_filing": {
+      "company": "MICROSOFT CORPORATION",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "form": "10-K",
+      "filing_date": "2026-07-29",
+      "report_date": "2026-06-30",
+      "accession_number": "0001193125-26-323660",
+      "document_url": "local:data/mag7_10k_pilot/MSFT/0001193125-26-323660/original.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 7,
+      "current_factor_count": 7,
+      "matched_factor_count": 7,
+      "unchanged_factor_count": 4,
+      "editorial_factor_count": 1,
+      "incremental_factor_count": 1,
+      "substantive_factor_count": 1,
+      "unclear_factor_count": 0,
+      "added_factor_count": 0,
+      "removed_factor_count": 0,
+      "prior_word_count": 2230,
+      "current_word_count": 2300,
+      "word_count_delta": 70,
+      "mean_match_score": 0.781
+    },
+    "matched": [
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 1,
+          "category": null,
+          "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations.",
+          "word_count": 20,
+          "sentence_count": 1,
+          "text_sha256": "24a901949929759b9fd5b678f72da9514ef5d22b9ff43094715c44ff358aaef5",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 1,
+          "category": null,
+          "heading": "We face intense competition across all markets for our products and services, which could adversely affect our results of operations.",
+          "word_count": 20,
+          "sentence_count": 1,
+          "text_sha256": "24a901949929759b9fd5b678f72da9514ef5d22b9ff43094715c44ff358aaef5",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 2,
+          "category": "Competition in the technology sector",
+          "heading": "Competition among platform-based ecosystems",
+          "word_count": 492,
+          "sentence_count": 25,
+          "text_sha256": "462f874aa426e0228c5cc45cf1f00986242a5003cbfbd828693636e3ed58d3f5",
+          "body_excerpt": "An important element of our business model has been to create platform-based ecosystems on which many participants can build diverse solutions. A well-established ecosystem creates beneficial network effects among users, application developers, and the platform provider that can accelerate growth. Establishing significant scale in the marketplace is necessary to meet consumer demand and to achieve and maintain attractive margins. We face significant competition from firms that provide competing "
+        },
+        "current": {
+          "order": 2,
+          "category": "Competition in the technology sector",
+          "heading": "Competition among platform-based ecosystems",
+          "word_count": 501,
+          "sentence_count": 24,
+          "text_sha256": "8ef3ac226adcafeb2784eff3d1d50002b907e44b3698556019006ccf7f2765b4",
+          "body_excerpt": "An important element of our business model has been to create platform-based ecosystems on which many participants can build diverse solutions. A well-established ecosystem creates beneficial network effects among users, application developers, and the platform provider that can accelerate growth. Establishing significant scale in the marketplace is necessary to meet consumer demand and to achieve and maintain attractive margins. Firms offering competing platforms may make it more difficult to a"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9791,
+          "match_score": 0.9895,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 9,
+          "relative_word_count_delta": 0.0183
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 3,
+          "category": "Business model competition",
+          "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position.",
+          "word_count": 21,
+          "sentence_count": 1,
+          "text_sha256": "e17fe367d32e50801dd31d5f8501226be8a351360f3a4ae5c8ae417c01af8e9a",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 3,
+          "category": "Business model competition",
+          "heading": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position.",
+          "word_count": 21,
+          "sentence_count": 1,
+          "text_sha256": "e17fe367d32e50801dd31d5f8501226be8a351360f3a4ae5c8ae417c01af8e9a",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 4,
+          "category": "Security of our information technology",
+          "heading": "Security of our products, services, devices, and customers’ data",
+          "word_count": 637,
+          "sentence_count": 25,
+          "text_sha256": "ebf1663cb1833a7ebe9ce09ad8f395b3b7acc34f2e16542dd0150a59e2139925",
+          "body_excerpt": "The security of our products and services is important in our customers’ decisions to purchase or use our products or services across cloud and on-premises environments. Security threats are a significant challenge to companies like us, whose business is providing technology products and services to others. Threats to or attacks on our own infrastructure, such as the nation-state attack described in the prior risk factor, have also affected our customers and may do so in the future. The reliabil"
+        },
+        "current": {
+          "order": 4,
+          "category": "Security of our information technology",
+          "heading": "Security of our products, services, devices, and customers’ data",
+          "word_count": 711,
+          "sentence_count": 27,
+          "text_sha256": "bb3b043e36518f17a873920eb5a7fd2e883f8f47ffb6a986f0b9c68b5599654a",
+          "body_excerpt": "The security of our products and services is important in our customers’ decisions to purchase or use our products or services across cloud and on-premises environments. Security threats are a significant challenge to companies like us, whose business is providing technology products and services to others. Threats to, or attacks on, our own infrastructure, such as the nation-state attack described in the prior risk factor, have also affected our customers and may do so in the future. The reliab"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9708,
+          "match_score": 0.9854,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 74,
+          "relative_word_count_delta": 0.1162
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_weakened"
+          ]
+        },
+        "prior": {
+          "order": 5,
+          "category": "Security of our information technology",
+          "heading": "Development and deployment of defensive measures",
+          "word_count": 914,
+          "sentence_count": 33,
+          "text_sha256": "7deeff6bce3ad09e31d667af88582b1b12181ea791e2c401ea3bbcbd7525ab1b",
+          "body_excerpt": "To defend against security threats to our internal infrastructure, our cloud-based services, and our customers’ systems, we must take a complex and multifaceted approach. This includes continuously engineering more secure products and services, and enhancing security, threat detection, and reliability features. We must also escalate and improve our development processes and the deployment of software updates to address security vulnerabilities in our own products as well as those provided by oth"
+        },
+        "current": {
+          "order": 5,
+          "category": "Security of our information technology",
+          "heading": "Development and deployment of defensive measures",
+          "word_count": 901,
+          "sentence_count": 33,
+          "text_sha256": "10e5e7ffa9c8cc66a46d2b5952df461ffbd7900ae316a3565d17375c7a9b2331",
+          "body_excerpt": "To defend against security threats to our internal infrastructure, our cloud-based services, and our customers’ systems, we must take a complex and multifaceted approach. This includes continuously engineering more secure products and services, and enhancing security, threat detection, and reliability features, including through the deployment of AI-based and automated defenses. We must also escalate and improve our development processes and the deployment of software updates to address security"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.984,
+          "match_score": 0.992,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -13,
+          "relative_word_count_delta": -0.0142
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 6,
+          "category": "Security of our information technology",
+          "heading": "Abuse of our platforms may harm our reputation or user engagement.",
+          "word_count": 11,
+          "sentence_count": 1,
+          "text_sha256": "0c02e6ac9c6d9472efc9866c909bb4e5c063cc15539ee57a2a6ccd155fcaa120",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 6,
+          "category": "Security of our information technology",
+          "heading": "Abuse of our platforms may harm our reputation or user engagement.",
+          "word_count": 11,
+          "sentence_count": 1,
+          "text_sha256": "0c02e6ac9c6d9472efc9866c909bb4e5c063cc15539ee57a2a6ccd155fcaa120",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 7,
+          "category": "Security of our information technology",
+          "heading": "Advertising, professional, marketplace, and gaming platform abuses",
+          "word_count": 135,
+          "sentence_count": 3,
+          "text_sha256": "23cde2d71c7b4e1b1c507f5d6704eab4952f9f6cb94e3fc8133b8bd32fb63dee",
+          "body_excerpt": "For platform products and services that provide content or host ads that come from or can be influenced by third parties, our reputation or user engagement may be negatively affected by activity that is hostile or inappropriate. This activity may come from users impersonating other people or organizations, including through the use of AI technologies, dissemination of information that may be viewed as misleading or intended to manipulate the opinions of our users, or the use of our products or s"
+        },
+        "current": {
+          "order": 7,
+          "category": "Security of our information technology",
+          "heading": "Advertising, professional, marketplace, and gaming platform abuses",
+          "word_count": 135,
+          "sentence_count": 3,
+          "text_sha256": "23cde2d71c7b4e1b1c507f5d6704eab4952f9f6cb94e3fc8133b8bd32fb63dee",
+          "body_excerpt": "For platform products and services that provide content or host ads that come from or can be influenced by third parties, our reputation or user engagement may be negatively affected by activity that is hostile or inappropriate. This activity may come from users impersonating other people or organizations, including through the use of AI technologies, dissemination of information that may be viewed as misleading or intended to manipulate the opinions of our users, or the use of our products or s"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      }
+    ],
+    "added": [],
+    "removed": []
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Automatic change labels are hidden candidates, not ground truth.",
+    "One-to-one matching does not represent split or merged factors."
+  ]
+}

@@ -1,0 +1,1350 @@
+{
+  "generated_at_utc": "2026-11-24T18:33:05.495477+00:00",
+  "purpose": "mag7_annual_risk_transition_pilot_source",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/mag7_10k_pilot/AAPL/0000320193-25-000079/original.htm",
+      "source_sha256": "96d412db63c241eeae57639bf03e040d774ed991442733c9a140e89739abbe8d",
+      "item_1a_word_count": 9782,
+      "segmented_factor_count": 27,
+      "filing": {
+        "company": "Apple Inc.",
+        "ticker": "AAPL",
+        "cik": "0000320193",
+        "form": "10-K",
+        "filing_date": "2025-10-31",
+        "report_date": "2025-09-27",
+        "accession_number": "0000320193-25-000079"
+      }
+    },
+    "current": {
+      "source_path": "data/mag7_10k_pilot/AAPL/0000320193-26-000026/original.htm",
+      "source_sha256": "502cdd211c5335ef05b94f58e84bedb6cf5d58489c934feb92d77d194998cdbd",
+      "item_1a_word_count": 12332,
+      "segmented_factor_count": 28,
+      "filing": {
+        "company": "Apple Inc.",
+        "ticker": "AAPL",
+        "cik": "0000320193",
+        "form": "10-K",
+        "filing_date": "2026-11-03",
+        "report_date": "2026-09-26",
+        "accession_number": "0000320193-26-000026"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "AAPL",
+    "prior_filing": {
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "form": "10-K",
+      "filing_date": "2025-10-31",
+      "report_date": "2025-09-27",
+      "accession_number": "0000320193-25-000079",
+      "document_url": "local:data/mag7_10k_pilot/AAPL/0000320193-25-000079/original.htm"
+    },
+    "current_filing": {
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "form": "10-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-09-26",
+      "accession_number": "0000320193-26-000026",
+      "document_url": "local:data/mag7_10k_pilot/AAPL/0000320193-26-000026/original.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 27,
+      "current_factor_count": 28,
+      "matched_factor_count": 27,
+      "unchanged_factor_count": 0,
+      "editorial_factor_count": 1,
+      "incremental_factor_count": 16,
+      "substantive_factor_count": 5,
+      "unclear_factor_count": 5,
+      "added_factor_count": 1,
+      "removed_factor_count": 0,
+      "prior_word_count": 9608,
+      "current_word_count": 12150,
+      "word_count_delta": 2542,
+      "mean_match_score": 0.917
+    },
+    "matched": [
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 1,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "The Company’s operations and performance depend significantly on global and regional economic conditions and adverse economic conditions can materially adversely affect the Company’s business, results of operations, financial condition and stock price.",
+          "word_count": 291,
+          "sentence_count": 10,
+          "text_sha256": "27a94de4fc85bed0256035981ccac6f8b09eaa8f0d7fa04669b00623bf098f9c",
+          "body_excerpt": "The Company has international operations with sales outside the U.S. representing a majority of the Company’s total net sales. In addition, the Company’s global supply chain is large and complex and a majority of the Company’s supplier facilities, including manufacturing and assembly sites, are located outside the U.S. As a result, the Company’s operations and performance depend significantly on global and regional economic conditions.\nAdverse macroeconomic conditions, including slow growth or r"
+        },
+        "current": {
+          "order": 1,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "The Company’s operations and performance depend significantly on global and regional economic conditions.",
+          "word_count": 241,
+          "sentence_count": 9,
+          "text_sha256": "965f139b110484c2b842f5fe139ee52eae2d58b3bcd507707398e231d2450bbf",
+          "body_excerpt": "The Company has international operations with sales outside the U.S. representing a majority of the Company’s total net sales. In addition, the Company’s global supply chain is large and complex and a majority of the Company’s supplier facilities, including manufacturing and assembly sites, are located outside the U.S.\nAdverse macroeconomic conditions, including slow growth or recession, high unemployment, inflation, tighter credit, higher interest rates, and currency fluctuations, can adversely"
+        },
+        "similarity": {
+          "heading": 0.5892,
+          "body_token_cosine": 0.9792,
+          "match_score": 0.7842,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -50,
+          "relative_word_count_delta": -0.1718
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 2,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "The Company’s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions.",
+          "word_count": 1040,
+          "sentence_count": 30,
+          "text_sha256": "517c7b62c40bf48248fe72d01f6671fc56843e977e5bfddc0e499aab2807eeb9",
+          "body_excerpt": "Political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions can have a material adverse effect on the Company and its customers, employees, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners.\nThe Company has a large, global business with sales outside the U.S. representing a majority of the"
+        },
+        "current": {
+          "order": 2,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "The Company’s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions.",
+          "word_count": 1020,
+          "sentence_count": 27,
+          "text_sha256": "a31729b0d1b1b70cecc263b7de98869324a39878f07fd7efd51ec533d7bbdbe3",
+          "body_excerpt": "Political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions can have a material adverse effect on the Company and its customers, employees, developers, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners.\nThe Company has a large, global business with sales outside the U.S. representing a maj"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9739,
+          "match_score": 0.987,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -20,
+          "relative_word_count_delta": -0.0192
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 3,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "Global markets for the Company’s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets.",
+          "word_count": 597,
+          "sentence_count": 25,
+          "text_sha256": "fa44c514a40fc370621eafb124f2a1bb9a2531505ad98d0790c56c6ab41af818",
+          "body_excerpt": "The Company’s products and services are offered in highly competitive global markets. These markets are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. These markets are further defined by frequent introduction of new products and services, short product life cycles, evolving industry standards, and rapid adoption of technological advancements.\nThe Compa"
+        },
+        "current": {
+          "order": 3,
+          "category": "Macroeconomic and Industry Risks",
+          "heading": "Global markets for the Company’s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets.",
+          "word_count": 648,
+          "sentence_count": 25,
+          "text_sha256": "a2c6e1cd3770b76cfe0e5ea9d8abe0610b13a134d8fc6fde4e218086c0cb7494",
+          "body_excerpt": "The Company’s products and services are offered in highly competitive global markets characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. These markets are further defined by frequent introduction of new products and services, short product life cycles, evolving industry standards, and rapid adoption of technological advancements.\nThe Company’s ability to com"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9782,
+          "match_score": 0.9891,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 51,
+          "relative_word_count_delta": 0.0854
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 4,
+          "category": "Business Risks",
+          "heading": "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products and services.",
+          "word_count": 296,
+          "sentence_count": 7,
+          "text_sha256": "6d3e5fb4924d6e54f4df80137d8fd3fe6a89df5093658b56dfa14a72213d4871",
+          "body_excerpt": "Due to the highly volatile and competitive nature of the markets and industries in which the Company competes, the Company must continually introduce new products, services and technologies, enhance existing products and services, effectively stimulate customer demand for new and upgraded products and services, navigate global regulatory requirements and barriers to market access, and successfully manage the transition to these new and upgraded products and services. The success of new product a"
+        },
+        "current": {
+          "order": 4,
+          "category": "Business Risks",
+          "heading": "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products, services and technologies.",
+          "word_count": 346,
+          "sentence_count": 8,
+          "text_sha256": "427b11951201357f9ce98c17d58c348b446930ef396585d4b80f433781574654",
+          "body_excerpt": "Due to the highly volatile and competitive nature of the markets and industries in which the Company competes, the Company must continually introduce new products, services and technologies, enhance existing products and services, effectively stimulate customer demand for new and upgraded products, services and technologies, navigate global regulatory requirements and barriers to market access, and successfully manage the transition to or adoption of these new and upgraded products, services and"
+        },
+        "similarity": {
+          "heading": 0.9338,
+          "body_token_cosine": 0.9487,
+          "match_score": 0.9412,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 50,
+          "relative_word_count_delta": 0.1689
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 5,
+          "category": "Business Risks",
+          "heading": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S.",
+          "word_count": 285,
+          "sentence_count": 8,
+          "text_sha256": "cf6d1cc83150c3e1665ddbdf4e1820109df4d0bb9fae15df2ff81785d371a736",
+          "body_excerpt": "A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities located in the U.S. The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia, for final assembly of substantially all of the Company’s hardware produc"
+        },
+        "current": {
+          "order": 5,
+          "category": "Business Risks",
+          "heading": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S.",
+          "word_count": 288,
+          "sentence_count": 10,
+          "text_sha256": "2511c9b051ccfc4b5decd7e7ffb8333fe66623dd60dbdee3940ce1af5d7e580b",
+          "body_excerpt": "A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities in the U.S. The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia for final assembly of substantially all of the Company’s hardware products. The C"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9844,
+          "match_score": 0.9922,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 3,
+          "relative_word_count_delta": 0.0105
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "experiential_language_removed",
+            "large_word_count_change",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 6,
+          "category": "Business Risks",
+          "heading": "Future operating results depend upon the Company’s ability to obtain components in sufficient quantities on commercially reasonable terms.",
+          "word_count": 299,
+          "sentence_count": 11,
+          "text_sha256": "96d5c929b34d4285fa17510396196be3ac40339d1d656dcc81c1fc3a2d82058a",
+          "body_excerpt": "Because the Company currently obtains certain components from single or limited sources, the Company is subject to significant supply and pricing risks. Many components, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations that can materially adversely affect the Company’s business, results of operations, financial condition and stock price. For example, the global semiconductor industry has in th"
+        },
+        "current": {
+          "order": 6,
+          "category": "Business Risks",
+          "heading": "Future operating results depend upon the Company’s ability to obtain components, compute capacity and storage resources in sufficient quantities and on commercially reasonable terms.",
+          "word_count": 676,
+          "sentence_count": 22,
+          "text_sha256": "dbee6c9284eaed98d42ab1bcc8b8f57336922d8b6d063b00f2d204485ff1e8e3",
+          "body_excerpt": "The Company currently obtains certain components from single or limited sources, which exposes it to significant supply and pricing risks. In addition, many components, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations. For example, the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconducto"
+        },
+        "similarity": {
+          "heading": 0.8644,
+          "body_token_cosine": 0.769,
+          "match_score": 0.8167,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 377,
+          "relative_word_count_delta": 1.2609
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "experiential_language_added",
+            "large_word_count_change",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 7,
+          "category": "Business Risks",
+          "heading": "The Company’s products and services may be affected from time to time by design and manufacturing defects that could materially adversely affect the Company’s business and result in harm to the Company’s reputation.",
+          "word_count": 345,
+          "sentence_count": 13,
+          "text_sha256": "588ebee8214cc19f70c1c2394d05837f4a7f00f235bafb0dfe04a35f20d28c23",
+          "body_excerpt": "The Company offers complex hardware and software products and services that can be affected by design and manufacturing defects. Sophisticated operating system software and applications, such as those offered by the Company, often have issues that can unexpectedly interfere with the intended operation of hardware or software products and services. Defects can also exist in components and products the Company purchases from third parties. Component defects could make the Company’s products unsafe"
+        },
+        "current": {
+          "order": 7,
+          "category": "Business Risks",
+          "heading": "The Company’s products, services and technologies, including artificial intelligence technologies and features, may be affected from time to time by design and manufacturing defects.",
+          "word_count": 481,
+          "sentence_count": 16,
+          "text_sha256": "78d64f07d50bd9ddba8b464b191aa6ec2c48a1f7354d8ade09084253a132cdc1",
+          "body_excerpt": "The Company offers complex hardware and software products, services and technologies, including artificial intelligence technologies and features, that can be affected by design and manufacturing defects. Defects can exist in components and products designed by the Company or that the Company purchases from third parties. Defects could make the Company’s products unsafe and create a risk of environmental or property damage and personal injury. These risks may increase as the Company’s products a"
+        },
+        "similarity": {
+          "heading": 0.5153,
+          "body_token_cosine": 0.8322,
+          "match_score": 0.6737,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 136,
+          "relative_word_count_delta": 0.3942
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 8,
+          "category": "Business Risks",
+          "heading": "The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk.",
+          "word_count": 206,
+          "sentence_count": 8,
+          "text_sha256": "007154968bdead9c4ed7721df3ad343caf1876f645f998ac4c2763aa3628179a",
+          "body_excerpt": "The Company records a write-down for product and component inventories if cost exceeds net realizable value. The Company reviews other assets, including capital assets held at its suppliers’ facilities, inventory prepayments and other long-lived assets, for impairment whenever events or circumstances indicate the assets may not be recoverable. Although the Company believes its inventory, capital assets, inventory prepayments and other assets are currently recoverable, the Company may incur write"
+        },
+        "current": {
+          "order": 8,
+          "category": "Business Risks",
+          "heading": "The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk.",
+          "word_count": 196,
+          "sentence_count": 8,
+          "text_sha256": "66d16a739e12fdc498861c29ee686db9b527b027df85c261539f19cdd3a097a5",
+          "body_excerpt": "The Company records a write-down for product and component inventories if cost exceeds net realizable value. The Company reviews other assets, including capital assets held at its suppliers’ facilities, inventory prepayments and other long-lived assets, for impairment whenever events or circumstances indicate the assets may not be recoverable. Although the Company believes its inventory, capital assets, inventory prepayments and other assets are currently recoverable, the Company may incur write"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9918,
+          "match_score": 0.9959,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -10,
+          "relative_word_count_delta": -0.0485
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 9,
+          "category": "Business Risks",
+          "heading": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms, or at all.",
+          "word_count": 259,
+          "sentence_count": 8,
+          "text_sha256": "8162e85874724532b222516aa3cd37d6b6f2ed19b8749e8d9b90d7205f182189",
+          "body_excerpt": "The Company’s products and services include technology or intellectual property that must be licensed from third parties. In addition, because of technological changes in the industries in which the Company currently competes or in the future may compete, current extensive intellectual property coverage and the rapid rate of new intellectual property rights generation, the Company’s products and services may be alleged to infringe existing intellectual property rights of others. This risk may be"
+        },
+        "current": {
+          "order": 9,
+          "category": "Business Risks",
+          "heading": "The Company relies on access to third-party intellectual property, which may not be available to the Company on commercially reasonable terms, or at all.",
+          "word_count": 257,
+          "sentence_count": 7,
+          "text_sha256": "bb26fbe908be9acc0cc9edc2228164e33630c1927e8d6f75b467a39496db5a7e",
+          "body_excerpt": "The Company’s products and services include technology or intellectual property that must be licensed from third parties. In addition, the Company’s products and services have been, and may in the future be, alleged to infringe the intellectual property rights of others due to extensive existing intellectual property coverage, the rapid pace of new intellectual property rights generation, and technological changes in the industries in which the Company currently competes or may compete in the fu"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.982,
+          "match_score": 0.991,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0077
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "large_expansion_or_contraction_of_matched_risk"
+          ],
+          "signals": [
+            "large_word_count_change",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 10,
+          "category": "Business Risks",
+          "heading": "The Company’s future performance depends in part on support from third-party software developers.",
+          "word_count": 326,
+          "sentence_count": 10,
+          "text_sha256": "3b9c5855fe795b88ba7799b37544d90b9f8efca5ae797235390dffc915fdc850",
+          "body_excerpt": "The Company believes decisions by customers to purchase its hardware products depend in part on the availability of third-party software applications and services. Third-party developers may discontinue the development and maintenance of software applications and services for the Company’s products. If third-party software applications and services cease to be developed and maintained for the Company’s products, customers may choose not to buy the Company’s products, adversely impacting the Comp"
+        },
+        "current": {
+          "order": 10,
+          "category": "Business Risks",
+          "heading": "The Company’s future performance depends in part on support from third-party software developers.",
+          "word_count": 561,
+          "sentence_count": 17,
+          "text_sha256": "59388e051141d14d45ba59230a5d3cbcce30555d935ed49d64b9814048d673e6",
+          "body_excerpt": "The Company believes decisions by customers to purchase its hardware products depend in part on the availability of third-party software applications and services. Third-party developers may discontinue the development and maintenance of software applications and services for the Company’s products, which could cause customers to choose not to buy the Company’s products.\nThe Company believes that third-party developer support depends on the perceived benefits of creating software and services fo"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.8999,
+          "match_score": 0.95,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 235,
+          "relative_word_count_delta": 0.7209
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 11,
+          "category": "Business Risks",
+          "heading": "Failure to obtain or create digital content that appeals to the Company’s customers, or to make such content available on commercially reasonable terms, could have a material adverse impact on the Company’s business, results of operations and financial condition.",
+          "word_count": 227,
+          "sentence_count": 8,
+          "text_sha256": "a7e1d56a11635068dc1ced3c7067cc40885c95ad657b9a0d5e03a4e2cc39b5ff",
+          "body_excerpt": "The Company contracts with numerous third parties to offer their digital content to customers. This includes the right to sell, or offer subscriptions to, third-party content, as well as the right to incorporate specific content into the Company’s own services. The licensing or other distribution arrangements for this content can be for relatively short time periods and do not guarantee the continuation or renewal of these arrangements on commercially reasonable terms, or at all. Some third-part"
+        },
+        "current": {
+          "order": 11,
+          "category": "Business Risks",
+          "heading": "The Company may be unable to obtain or create digital content that appeals to the Company’s customers or to make such content available on commercially reasonable terms.",
+          "word_count": 215,
+          "sentence_count": 8,
+          "text_sha256": "fe4677e723eadae558cea9abf1b102d0401e6b9477128ecc901cf696669bdbdc",
+          "body_excerpt": "The Company contracts with numerous third parties to offer their digital content to customers. This includes the right to sell, or offer subscriptions to, third-party content, as well as the right to incorporate specific content into the Company’s own services. The licensing or other distribution arrangements for this content can be for relatively short time periods and do not guarantee the continuation or renewal of these arrangements on commercially reasonable terms, or at all. Some third-part"
+        },
+        "similarity": {
+          "heading": 0.6838,
+          "body_token_cosine": 1.0,
+          "match_score": 0.8419,
+          "match_basis": "exact_body"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": -12,
+          "relative_word_count_delta": -0.0529
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 12,
+          "category": "Business Risks",
+          "heading": "The Company’s success depends largely on the talents and efforts of its team members, the continued service and availability of highly skilled employees, including key personnel, and the Company’s ability to nurture its distinctive and inclusive culture.",
+          "word_count": 306,
+          "sentence_count": 10,
+          "text_sha256": "189d0a4c0ed4dc65741d6c0d9635dd4f3e59f8f8597c4bbc5e633275c63dd2d9",
+          "body_excerpt": "Much of the Company’s future success depends on the talents and efforts of its team members and the continued availability and service of key personnel, including its Chief Executive Officer, executive team and other highly skilled employees. Experienced personnel in the technology industry are in high demand and competition for their talents is intense, especially in Silicon Valley, where most of the Company’s key personnel are located. Periods of intense competition for talent in particular fi"
+        },
+        "current": {
+          "order": 12,
+          "category": "Business Risks",
+          "heading": "The Company’s success depends largely on the talents and efforts of its team members, the continued service and availability of highly skilled employees, including key personnel, and the Company’s ability to nurture its distinctive and inclusive culture.",
+          "word_count": 296,
+          "sentence_count": 11,
+          "text_sha256": "f3fc3cb8363132f3f8bf2abfef0c44a789ce29b81134526ee936bcbd2d9d4c61",
+          "body_excerpt": "Much of the Company’s future success depends on the talents and efforts of its team members and the continued availability and service of key personnel, including its Chief Executive Officer, executive team and other highly skilled employees. Experienced personnel in the technology industry are in high demand and competition for their talents is intense, especially in Silicon Valley, where most of the Company’s key personnel are located. Periods of intense competition for talent in particular fi"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9817,
+          "match_score": 0.9909,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -10,
+          "relative_word_count_delta": -0.0327
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 13,
+          "category": "Business Risks",
+          "heading": "The Company depends on the performance of carriers and other resellers.",
+          "word_count": 181,
+          "sentence_count": 6,
+          "text_sha256": "9d001def240b2427677d005afb68b7bd2cc6b2450d82f50e46fbeb8aa9891ec9",
+          "body_excerpt": "The Company distributes its products and certain of its services through cellular network carriers and other resellers, many of which distribute products and services from competitors. Resellers offer financing, installment payment plans or subsidies for users’ purchases of devices, and such plans may be discontinued or modified any time.\nThe Company has invested and will continue to invest in programs to enhance reseller sales, including staffing selected resellers’ stores with Company employee"
+        },
+        "current": {
+          "order": 13,
+          "category": "Business Risks",
+          "heading": "The Company depends on the performance of carriers and other resellers.",
+          "word_count": 182,
+          "sentence_count": 6,
+          "text_sha256": "9a9f4151c75e2b502cd492440b106755a4c130204ffba76a3e2de8b929ff6232",
+          "body_excerpt": "The Company distributes its products and certain of its services through cellular network carriers and other resellers, many of which distribute products and services from competitors. Resellers offer financing, installment payment plans or subsidies for users’ purchases of devices, and such plans may be discontinued or modified at any time.\nThe Company has invested and will continue to invest in programs to enhance reseller sales, including staffing selected resellers’ stores with Company emplo"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9977,
+          "match_score": 0.9989,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 1,
+          "relative_word_count_delta": 0.0055
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 14,
+          "category": "Business Risks",
+          "heading": "The Company’s business and reputation are impacted by information technology system failures and network disruptions.",
+          "word_count": 154,
+          "sentence_count": 5,
+          "text_sha256": "e405dadb6e72077939e1b70afab30fc014bf031980cc9ef41ffdb40ae8a8d847",
+          "body_excerpt": "The Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology system failures or network disruptions caused by natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions. System upgrades, redundancy and other continuity measures may be ineffective or "
+        },
+        "current": {
+          "order": 14,
+          "category": "Business Risks",
+          "heading": "The Company’s business and reputation are impacted by information technology system failures and network disruptions.",
+          "word_count": 200,
+          "sentence_count": 6,
+          "text_sha256": "cdbe20172c5b919184be25836a931a36fce2692f2adf52a7de6076d9c8d8664e",
+          "body_excerpt": "The Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology system failures or network disruptions caused by natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions. Additionally, the implementation of upgrades or replacements to the Company’s gl"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9399,
+          "match_score": 0.9699,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 46,
+          "relative_word_count_delta": 0.2987
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 15,
+          "category": "Business Risks",
+          "heading": "Losses or unauthorized access to or releases of confidential information, including personal information, could subject the Company to significant reputational, financial, legal and operational consequences.",
+          "word_count": 588,
+          "sentence_count": 18,
+          "text_sha256": "9aa10a86d16de2b804c9b8ec78a0bc60ab5955e2050e57f2063a1511cf068c00",
+          "body_excerpt": "The Company’s business requires it to use and store confidential information, including personal and sensitive health and financial information with respect to the Company’s customers and employees. The Company devotes significant resources to systems and data security, including through the use of encryption and other security measures intended to protect its systems and data. But these measures cannot provide absolute security, and losses or unauthorized access to or releases of confidential i"
+        },
+        "current": {
+          "order": 15,
+          "category": "Business Risks",
+          "heading": "The Company experiences cybersecurity incidents and inadvertent losses and unauthorized access to or releases of confidential information, including personal information.",
+          "word_count": 714,
+          "sentence_count": 23,
+          "text_sha256": "c28805234e88b02cd850f7fbc422c8d74358fe89291182c8cf304370b6f5a219",
+          "body_excerpt": "The Company’s business requires it to use and store confidential information, including personal and sensitive health and financial information with respect to the Company’s customers and employees. The Company’s business also requires it to share confidential information with suppliers, service providers and other third parties. The Company relies on global suppliers that are also exposed to cybersecurity, ransomware and other malicious attacks that can disrupt business operations. The Company "
+        },
+        "similarity": {
+          "heading": 0.5459,
+          "body_token_cosine": 0.9265,
+          "match_score": 0.7362,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 126,
+          "relative_word_count_delta": 0.2143
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 16,
+          "category": "Business Risks",
+          "heading": "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company’s ongoing business, present risks not originally contemplated, and materially adversely affect the Company’s business, reputation, results of operations and financial condition.",
+          "word_count": 206,
+          "sentence_count": 6,
+          "text_sha256": "21bcea413601e7ab0137885f081340692687e8913e6c65104e54795807dd0c1a",
+          "body_excerpt": "The Company has invested, and in the future may invest, in new business strategies, commercial relationships and acquisitions. Such endeavors may involve significant risks and uncertainties, including distraction of management from current operations, greater-than-expected liabilities and expenses, economic, political, legal and regulatory challenges associated with operating in new businesses, regions or countries, inadequate return on capital, potential impairment of tangible and intangible as"
+        },
+        "current": {
+          "order": 16,
+          "category": "Business Risks",
+          "heading": "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company’s ongoing business and present risks not originally contemplated.",
+          "word_count": 249,
+          "sentence_count": 8,
+          "text_sha256": "27cf72dded18d6dec0e21c066d53680aa4e74e0a2676b591a6038be873a458fe",
+          "body_excerpt": "The Company has invested, and in the future may invest, in new business strategies, commercial relationships and acquisitions. Such endeavors may involve significant risks and uncertainties, including diversion of management’s efforts from current operations, greater-than-expected liabilities and expenses, economic, political, legal and regulatory challenges associated with operating in new businesses, regions or countries, inadequate return on capital, potential impairment of tangible and intan"
+        },
+        "similarity": {
+          "heading": 0.7411,
+          "body_token_cosine": 0.8512,
+          "match_score": 0.7961,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 43,
+          "relative_word_count_delta": 0.2087
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened",
+            "experiential_language_added",
+            "large_word_count_change",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 17,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company’s business, results of operations and financial condition could be adversely impacted by unfavorable results of legal proceedings or government investigations.",
+          "word_count": 572,
+          "sentence_count": 20,
+          "text_sha256": "a77167ba38e283c518f31975b4790951f30d57d72b5eb144f139d1d50d634dd3",
+          "body_excerpt": "The Company is subject to various claims, legal proceedings and government investigations that have arisen in the ordinary course of business and have not yet been fully resolved, and new matters may arise in the future. In addition, the Company enters into agreements that include indemnification provisions that can subject the Company to costs and damages in the event of a claim against an indemnified third party. The number of claims, legal proceedings and government investigations involving t"
+        },
+        "current": {
+          "order": 18,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company is subject to the risks of adverse impacts from legal proceedings and government investigations.",
+          "word_count": 923,
+          "sentence_count": 28,
+          "text_sha256": "a89655e4fb3dbda8a3903446c42c7350b29c4a7c533cb018161be757444ac5ce",
+          "body_excerpt": "The Company is subject to various claims, legal proceedings and government investigations that have arisen in the ordinary course of business and have not yet been fully resolved, and new matters may arise in the future. In addition, the Company enters into agreements that include indemnification provisions that can subject the Company to costs and damages in the event of a claim against an indemnified third party. The number of claims, legal proceedings and government investigations involving t"
+        },
+        "similarity": {
+          "heading": 0.6232,
+          "body_token_cosine": 0.9069,
+          "match_score": 0.765,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 351,
+          "relative_word_count_delta": 0.6136
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 18,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company is subject to complex and changing laws and regulations worldwide, which exposes the Company to potential liabilities, increased costs and other adverse effects on the Company’s business.",
+          "word_count": 437,
+          "sentence_count": 11,
+          "text_sha256": "089cad5435da2c4f8421f34dd2cfa52c1df725ba2b15c19ad6f7b9737c2f212c",
+          "body_excerpt": "The Company’s global operations are subject to complex and changing laws and regulations worldwide on subjects including antitrust; privacy, data security and data localization; online safety; age verification; consumer protection; advertising, sales, billing and e-commerce; financial services and technology; product liability; intellectual property ownership and infringement; digital platforms; machine learning and artificial intelligence; internet, telecommunications and mobile communications;"
+        },
+        "current": {
+          "order": 19,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company is subject to the risks and costs of complex and changing laws and regulations worldwide.",
+          "word_count": 560,
+          "sentence_count": 16,
+          "text_sha256": "3b06d177c6f736bc6ceeea42e202c8fd66f3e1c1582b658ac80c553fa13921df",
+          "body_excerpt": "The Company’s global operations are subject to complex and changing laws and regulations worldwide on subjects including antitrust; privacy, data security and data localization; online safety; age verification; consumer protection; advertising, sales, billing and e-commerce; financial services and technology, including gift cards; product liability; intellectual property ownership and infringement; digital platforms; data centers and technical infrastructure; machine learning, artificial intelli"
+        },
+        "similarity": {
+          "heading": 0.5203,
+          "body_token_cosine": 0.9427,
+          "match_score": 0.7315,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 123,
+          "relative_word_count_delta": 0.2815
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 19,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "Varied stakeholder expectations about social and other issues expose the Company to potential liabilities, increased costs, reputational harm, and other adverse effects on the Company’s business.",
+          "word_count": 231,
+          "sentence_count": 6,
+          "text_sha256": "c5f0a142c81071abd995271605c61a06fd7edaa282242fbae3a9794e37a5e6d9",
+          "body_excerpt": "Various stakeholders, including governments, regulators, investors, employees, customers and others, have differing expectations about a wide range of social and other issues related to the Company’s business. The Company makes statements about its values, including the environmental and societal impact of its business, through various reports, information provided on the Company’s website, and in press statements and other communications. The Company also pursues environmental and other goals a"
+        },
+        "current": {
+          "order": 20,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "Varied stakeholder expectations about social and other issues expose the Company to potential liabilities, increased costs, reputational harm, and other adverse effects on the Company’s business.",
+          "word_count": 229,
+          "sentence_count": 5,
+          "text_sha256": "6abc6b952ff60ac391cb9c4d5a1c44d5f14a3918d4f468a6897d1498be06dab6",
+          "body_excerpt": "Various stakeholders, including governments, regulators, investors, employees, customers and others, have differing expectations about a wide range of social and other issues related to the Company’s business. The Company makes statements about its values, including the environmental and societal impact of its business, products and services, through various reports, information provided on the Company’s website, and in press statements and other communications. The Company also pursues environm"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9813,
+          "match_score": 0.9907,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0087
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 20,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The technology industry, including, in some instances, the Company, is subject to intense media, political and regulatory scrutiny, which exposes the Company to increasing regulation, government investigations, legal actions and penalties.",
+          "word_count": 864,
+          "sentence_count": 28,
+          "text_sha256": "276dadfa26496b90232240f206705187f79388fcee40f608d9ad82782d06a001",
+          "body_excerpt": "From time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S., the Company has implemented changes to how developers communicate with consumers within apps on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms and is currently subject to "
+        },
+        "current": {
+          "order": 21,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The technology industry, including, in some instances, the Company, is subject to intense media, political and regulatory scrutiny, which exposes the Company to increasing regulation, government investigations, legal actions and penalties.",
+          "word_count": 1106,
+          "sentence_count": 35,
+          "text_sha256": "a766fdf3a37ddf091b54784c5f05c0db9f24f4c511c7f982f636cd5f9d71d9b5",
+          "body_excerpt": "From time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S., the Company has implemented changes to how developers communicate with consumers within applications on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms. The Company is also"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9617,
+          "match_score": 0.9808,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 242,
+          "relative_word_count_delta": 0.2801
+        }
+      },
+      {
+        "change_type": "unclear",
+        "classification": {
+          "change_type": "unclear",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "lexical_evidence_does_not_support_a_safe_change_class"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 21,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company’s business is subject to a variety of U.S. and international laws, rules, policies and other obligations regarding the collection, use, protection and transfer of personal data.",
+          "word_count": 483,
+          "sentence_count": 16,
+          "text_sha256": "02f0297e71072e9583caaef567e031e32d99aafc2630329cd1c821246324a6d3",
+          "body_excerpt": "The Company is subject to an increasing number of federal, state and international laws relating to the collection, use, retention, protection and transfer of various types of personal data. In many cases, these laws apply not only to third-party transactions, but also restrict transfers of personal data among the Company and its international subsidiaries. Several jurisdictions have passed laws in this area, and additional jurisdictions are considering imposing additional restrictions or have l"
+        },
+        "current": {
+          "order": 22,
+          "category": "Legal and Regulatory Compliance Risks",
+          "heading": "The Company’s business is subject to a variety of U.S. and international laws, rules, policies and other obligations regarding the collection, use, protection and transfer of personal data.",
+          "word_count": 625,
+          "sentence_count": 20,
+          "text_sha256": "9e082ca43885cfe96f086cfa41e30971c0ad440488bb98b06a0eed4ba4c2ffd5",
+          "body_excerpt": "The Company is subject to an increasing number of federal, state and international laws relating to the collection, use, retention, protection and transfer of various types of personal data. In many cases, these laws apply not only to third-party transactions, but also restrict transfers of personal data among the Company and its international subsidiaries. Several jurisdictions have passed laws in this area, and additional jurisdictions are considering imposing additional restrictions or have l"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9476,
+          "match_score": 0.9738,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 142,
+          "relative_word_count_delta": 0.294
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "large_expansion_or_contraction_of_matched_risk"
+          ],
+          "signals": [
+            "large_word_count_change"
+          ]
+        },
+        "prior": {
+          "order": 22,
+          "category": "Financial Risks",
+          "heading": "The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors.",
+          "word_count": 268,
+          "sentence_count": 5,
+          "text_sha256": "4ae2786269a08ef6a90741314db71844729f1290b19a1a5328ba94137091baa0",
+          "body_excerpt": "The Company’s gross margins vary significantly across its products, services, geographic segments and distribution channels and can change over time. The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors, including: continued industry-wide global product pricing pressures and product pricing actions that the Company may take in response to such pressures; increased competition; the Company’s ability to effectively stimulate demand f"
+        },
+        "current": {
+          "order": 23,
+          "category": "Financial Risks",
+          "heading": "The Company’s net sales, gross margins and results of operations are subject to volatility and downward pressure due to a variety of factors.",
+          "word_count": 359,
+          "sentence_count": 6,
+          "text_sha256": "a3befb1253a524d2ed468d79c40641060254ffa0d5305982277e368042f1fdea",
+          "body_excerpt": "The Company’s gross margins vary significantly across its products, services, geographic segments and distribution channels and can change over time. The Company’s net sales, gross margins and results of operations are subject to volatility and downward pressure due to a variety of factors, including: industry-wide supply constraints and rising costs for key components such as advanced semiconductors, memory and storage; product pricing pressures and product pricing actions that the Company take"
+        },
+        "similarity": {
+          "heading": 0.8828,
+          "body_token_cosine": 0.9304,
+          "match_score": 0.9066,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 91,
+          "relative_word_count_delta": 0.3396
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 23,
+          "category": "Financial Risks",
+          "heading": "The Company’s financial performance is subject to risks associated with changes in the value of the U.S. dollar relative to local currencies.",
+          "word_count": 301,
+          "sentence_count": 9,
+          "text_sha256": "f44314226f2f2fce9cff183e24b9ec4a01a8885bcf62f1f1ecf3ff4c067a4fef",
+          "body_excerpt": "The Company’s primary exposure to movements in foreign exchange rates relates to non-U.S. dollar-denominated sales, cost of sales and operating expenses worldwide. Gross margins on the Company’s products in foreign countries and on products that include components obtained from foreign suppliers have in the past been adversely affected and could in the future be materially adversely affected by foreign exchange rate fluctuations.\nThe weakening of foreign currencies relative to the U.S. dollar ad"
+        },
+        "current": {
+          "order": 24,
+          "category": "Financial Risks",
+          "heading": "The Company’s financial performance is subject to risks associated with changes in the value of the U.S. dollar relative to local currencies.",
+          "word_count": 293,
+          "sentence_count": 9,
+          "text_sha256": "fce8affaba1a0570802b80208927282e770f80937b68f192783139f1aeee9dff",
+          "body_excerpt": "The Company’s primary exposure to movements in foreign exchange rates relates to non-U.S. dollar-denominated sales, cost of sales and operating expenses worldwide. Gross margins on the Company’s products in foreign countries and on products that include components obtained from foreign suppliers have in the past been adversely affected and could in the future be materially adversely affected by foreign exchange rate fluctuations.\nThe weakening of foreign currencies relative to the U.S. dollar ad"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9969,
+          "match_score": 0.9984,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -8,
+          "relative_word_count_delta": -0.0266
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 24,
+          "category": "Financial Risks",
+          "heading": "The Company is exposed to credit risk and fluctuations in the values of its investment portfolio.",
+          "word_count": 108,
+          "sentence_count": 4,
+          "text_sha256": "8cc8c1158b035a937cc616699e0093b0f0a189e1dad6b49df5ca6d7ea973e8a9",
+          "body_excerpt": "The Company’s investments can be negatively affected by changes in liquidity, credit deterioration, financial results, market and economic conditions, political risk, sovereign risk, interest rate fluctuations or other factors. As a result, the value and liquidity of the Company’s cash, cash equivalents and marketable securities may fluctuate substantially. Although the Company has not realized significant losses on its cash, cash equivalents and marketable securities, future fluctuations in the"
+        },
+        "current": {
+          "order": 25,
+          "category": "Financial Risks",
+          "heading": "The Company is exposed to credit risk and fluctuations in the values of its investment portfolio.",
+          "word_count": 117,
+          "sentence_count": 5,
+          "text_sha256": "e73a192608d43580024186255a0ab4ee3dd204cf8dce0f5ddfaaa95df2124b0e",
+          "body_excerpt": "The Company’s investments can be negatively affected by changes in liquidity, credit deterioration, financial results, market and economic conditions, political risk, sovereign risk, interest rate fluctuations or other factors. As a result, the value and liquidity of the Company’s cash, cash equivalents and marketable securities may fluctuate substantially. Although the Company has not realized significant losses on its cash, cash equivalents and marketable securities, future fluctuations in the"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.968,
+          "match_score": 0.984,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 9,
+          "relative_word_count_delta": 0.0833
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 25,
+          "category": "Financial Risks",
+          "heading": "The Company is exposed to credit risk on its trade accounts receivable, vendor non-trade receivables and prepayments related to long-term supply agreements, and this risk is heightened during periods when economic conditions worsen.",
+          "word_count": 239,
+          "sentence_count": 9,
+          "text_sha256": "55d1f9438f27c38763a228eae2e8dd396ab00c696ea92cc5e245f23f3d339def",
+          "body_excerpt": "The Company distributes its products and certain of its services through third-party cellular network carriers and other resellers. The Company also sells its products and services directly to small and mid-sized businesses and education, enterprise and government customers. A substantial majority of the Company’s outstanding trade receivables are not covered by collateral, third-party bank support or financing arrangements, or credit insurance, and a significant portion of the Company’s trade r"
+        },
+        "current": {
+          "order": 26,
+          "category": "Financial Risks",
+          "heading": "The Company is exposed to credit risk on its trade accounts receivable, vendor non-trade receivables and prepayments related to long-term supply agreements, and this risk is heightened during periods when economic conditions worsen.",
+          "word_count": 240,
+          "sentence_count": 9,
+          "text_sha256": "86d00d2583cf5881eda84bd601423b79130810e84927ebe76920f86abed9e93e",
+          "body_excerpt": "The Company distributes its products and certain of its services through third-party cellular network carriers and other resellers. The Company also sells its products and services directly to small and mid-sized businesses and education, enterprise and government customers. A substantial majority of the Company’s outstanding trade receivables are not covered by collateral, third-party bank support or financing arrangements, or credit insurance, and a significant portion of the Company’s trade r"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9974,
+          "match_score": 0.9987,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 1,
+          "relative_word_count_delta": 0.0042
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 26,
+          "category": "Financial Risks",
+          "heading": "The Company is subject to changes in tax rates, the adoption of new U.S. or international tax legislation and exposure to additional tax liabilities.",
+          "word_count": 277,
+          "sentence_count": 11,
+          "text_sha256": "f68ad012fd2ff5e70204fbe30dbf5857ac4084f1502bb9ce30b24c43b45f105c",
+          "body_excerpt": "The Company is subject to taxes in the U.S. and numerous foreign jurisdictions, including Ireland and Singapore, where a number of the Company’s subsidiaries are organized. Due to economic and political conditions, tax laws and tax rates for income taxes and other non-income taxes in various jurisdictions may be subject to significant change. For example, the Organisation for Economic Co-operation and Development continues to advance proposals for modernizing international tax rules, including t"
+        },
+        "current": {
+          "order": 27,
+          "category": "Financial Risks",
+          "heading": "The Company is subject to changes in tax rates, the adoption of new U.S. or international tax legislation and exposure to additional tax liabilities.",
+          "word_count": 269,
+          "sentence_count": 10,
+          "text_sha256": "1e1c45c112ae0b5b556b3e7005df9e303f0b453ed77f483fd68f3ba7beb7866f",
+          "body_excerpt": "The Company is subject to taxes in the U.S. and numerous foreign jurisdictions, including Ireland and Singapore, where a number of the Company’s subsidiaries are organized. Due to economic and political conditions, tax laws and tax rates for income taxes and other non-income taxes in various jurisdictions may be subject to significant change. For example, the Organisation for Economic Co-operation and Development continues to advance proposals for modernizing international tax rules, including t"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9955,
+          "match_score": 0.9978,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -8,
+          "relative_word_count_delta": -0.0289
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 27,
+          "category": "General Risks",
+          "heading": "The price of the Company’s stock is subject to volatility.",
+          "word_count": 222,
+          "sentence_count": 8,
+          "text_sha256": "3c296546e6e4fd099ade3fdbd7e4cf3651fd7b49143a77dc061946d99fb2bc4e",
+          "body_excerpt": "The Company’s stock has experienced substantial price volatility in the past and may continue to do so in the future. Additionally, the Company, the technology industry and the stock market as a whole have, from time to time, experienced extreme stock price and volume fluctuations that have affected stock prices in ways that may have been unrelated to these companies’ operating performance. Price volatility may cause the average price at which the Company repurchases its stock in a given period "
+        },
+        "current": {
+          "order": 28,
+          "category": "General Risks",
+          "heading": "The price of the Company’s stock is subject to volatility.",
+          "word_count": 223,
+          "sentence_count": 8,
+          "text_sha256": "115ea49374e0434fb44820bc5bb3059beb9c493324e4428896e3d5e555aedce8",
+          "body_excerpt": "The Company’s stock has experienced substantial price volatility in the past and may continue to do so in the future. Additionally, the Company, the technology industry and the stock market as a whole have, from time to time, experienced extreme stock price and volume fluctuations that have affected stock prices in ways that may have been unrelated to these companies’ operating performance. Price volatility may cause the average price at which the Company repurchases its stock in a given period "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9533,
+          "match_score": 0.9767,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 1,
+          "relative_word_count_delta": 0.0045
+        }
+      }
+    ],
+    "added": [
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 17,
+          "category": "Business Risks",
+          "heading": "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business.",
+          "word_count": 636,
+          "sentence_count": 19,
+          "text_sha256": "75a7c55f472f77ee7c9dece21775e58fddb648869319f84efcff1197d7a7ff9b",
+          "body_excerpt": "Artificial intelligence technologies are increasingly integrated into the Company’s products and services and its business and operations. These technologies present emerging legal, regulatory, ethical and operational risks.\nFor example, the Company’s artificial intelligence efforts may give rise to risks related to, among other things: competition and strategy; recouping costs and returns on investments; product liability; intellectual property infringement; data privacy; cybersecurity; sanctio"
+        }
+      }
+    ],
+    "removed": []
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Automatic change labels are hidden candidates, not ground truth.",
+    "One-to-one matching does not represent split or merged factors."
+  ]
+}

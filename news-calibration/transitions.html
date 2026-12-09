@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calibración de transiciones 10-K · SEC Risk Intelligence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="transitions.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="heading"><h1>Anotar transiciones 10-K</h1><span id="progress-label" class="muted">Sin muestra cargada</span></div>
+    <div class="actions">
+      <a class="button view-link" href="/">Noticias</a>
+      <label class="reviewer-label" for="reviewer">Revisor <select id="reviewer" disabled></select></label>
+      <details class="file-menu"><summary>Archivo</summary><div class="file-options">
+        <label class="sample-label" for="samples">Muestra <select id="samples" disabled></select></label>
+        <label class="button" for="csv">Cargar otro CSV</label>
+        <input id="csv" type="file" accept=".csv,text/csv" class="file-input">
+      </div></details>
+      <button id="export" disabled>Descargar CSV</button>
+    </div>
+  </header>
+  <main class="transition-main">
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <button id="reload" hidden>Descartar borrador y recargar guardado</button>
+    <section id="workspace">
+      <div class="transition-review-grid">
+        <article class="transition-evidence">
+          <div class="transition-meta">
+            <strong id="company">Empresa</strong>
+            <span id="period">Sin periodo</span>
+            <span id="scope" class="scope-badge"></span>
+          </div>
+          <h2 id="transition-title" tabindex="-1">Sin transición seleccionada</h2>
+          <div class="factor-comparison">
+            <section class="factor-card" aria-labelledby="prior-label">
+              <div class="factor-card-header"><h3 id="prior-label">10-K anterior</h3><span id="prior-order" class="muted"></span></div>
+              <p id="prior-category" class="factor-category"></p>
+              <h4 id="prior-heading" class="factor-heading"></h4>
+              <div id="prior-body" class="factor-body"></div>
+              <p id="prior-document" class="document-path muted"></p>
+            </section>
+            <section class="factor-card" aria-labelledby="current-label">
+              <div class="factor-card-header"><h3 id="current-label">10-K actual</h3><span id="current-order" class="muted"></span></div>
+              <p id="current-category" class="factor-category"></p>
+              <h4 id="current-heading" class="factor-heading"></h4>
+              <div id="current-body" class="factor-body"></div>
+              <p id="current-document" class="document-path muted"></p>
+            </section>
+          </div>
+          <details id="factor-index-details" class="factor-index">
+            <summary>Consultar índice neutro de factores de ambos años</summary>
+            <p id="factor-index-status" class="muted">Abre este panel para cargar los encabezados.</p>
+            <div id="factor-index-content" class="factor-index-grid"></div>
+          </details>
+        </article>
+        <form id="review" class="transition-form" novalidate>
+          <fieldset id="annotation-fields" disabled>
+            <h2>¿Es correcto el emparejamiento?</h2>
+            <fieldset class="decision"><legend class="sr-only">Validez del emparejamiento</legend>
+              <label><input type="radio" name="match_correct" value="yes"> Sí</label>
+              <label><input type="radio" name="match_correct" value="no"> No</label>
+              <label><input type="radio" name="match_correct" value="unclear"> No está claro</label>
+            </fieldset>
+            <p id="scope-help" class="muted"></p>
+            <section id="category-section" hidden>
+              <label for="annotated_change_type">Categoría del cambio</label>
+              <select id="annotated_change_type"></select>
+            </section>
+            <label for="confidence">Confianza</label>
+            <select id="confidence">
+              <option value="">Selecciona una opción</option>
+              <option value="high">Alta (high)</option>
+              <option value="medium">Media (medium)</option>
+              <option value="low">Baja (low)</option>
+            </select>
+            <label for="notes">Nota</label>
+            <textarea id="notes" rows="4" placeholder="Diferencia decisiva, evidencia o correspondencia alternativa."></textarea>
+            <p id="form-error" class="error" role="alert" hidden></p>
+            <div class="form-actions"><button id="complete" class="primary" type="submit">Guardar y siguiente</button><button id="save-draft" type="button">Guardar borrador</button><button id="defer" type="button">Dejar pendiente</button></div>
+          </fieldset>
+          <p id="saved" class="muted" role="status">Guardado separado por revisor</p>
+          <nav class="navigation" aria-label="Navegación entre transiciones">
+            <button id="previous" type="button" disabled>Anterior</button>
+            <label class="jump-label" for="jump"><span class="sr-only">Transición</span><select id="jump" disabled><option>Sin transiciones cargadas</option></select></label>
+            <button id="next" type="button" disabled>Siguiente</button>
+            <button id="pending" type="button" disabled>Ir a pendiente</button>
+          </nav>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1483 @@
+{
+  "generated_at_utc": "2026-11-24T18:33:09.720012+00:00",
+  "purpose": "mag7_annual_risk_transition_pilot_source",
+  "network_access": false,
+  "inputs": {
+    "prior": {
+      "source_path": "data/mag7_10k_pilot/NVDA/0001045810-25-000023/original.htm",
+      "source_sha256": "708cec986bd8f496fc8d83cdb04e992ab765f35cbe06cf97ca0bf4870e57a5c5",
+      "item_1a_word_count": 16494,
+      "segmented_factor_count": 31,
+      "filing": {
+        "company": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "cik": "0001045810",
+        "form": "10-K",
+        "filing_date": "2025-02-26",
+        "report_date": "2025-01-26",
+        "accession_number": "0001045810-25-000023"
+      }
+    },
+    "current": {
+      "source_path": "data/mag7_10k_pilot/NVDA/0001045810-26-000021/original.htm",
+      "source_sha256": "f7b182a440ee1f9b52688accb1986ef5b9667932fd08145c535bbd719343db05",
+      "item_1a_word_count": 17047,
+      "segmented_factor_count": 32,
+      "filing": {
+        "company": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "cik": "0001045810",
+        "form": "10-K",
+        "filing_date": "2026-02-25",
+        "report_date": "2026-01-25",
+        "accession_number": "0001045810-26-000021"
+      }
+    }
+  },
+  "transition": {
+    "schema_version": 2,
+    "company_key": "NVDA",
+    "prior_filing": {
+      "company": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "form": "10-K",
+      "filing_date": "2025-02-26",
+      "report_date": "2025-01-26",
+      "accession_number": "0001045810-25-000023",
+      "document_url": "local:data/mag7_10k_pilot/NVDA/0001045810-25-000023/original.htm"
+    },
+    "current_filing": {
+      "company": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "form": "10-K",
+      "filing_date": "2026-02-25",
+      "report_date": "2026-01-25",
+      "accession_number": "0001045810-26-000021",
+      "document_url": "local:data/mag7_10k_pilot/NVDA/0001045810-26-000021/original.htm"
+    },
+    "matching_method": {
+      "name": "global_greedy_lexical_one_to_one",
+      "match_threshold": 0.6,
+      "heading_weight": 0.5,
+      "body_weight": 0.5,
+      "heading_similarity": "normalized_sequence_matcher",
+      "body_similarity": "filtered_token_cosine",
+      "exact_match_overrides": [
+        "heading",
+        "non_empty_body"
+      ]
+    },
+    "classification_method": {
+      "name": "conservative_lexical_change_classifier",
+      "output_status": "candidate",
+      "thresholds": {
+        "editorial_heading_similarity": 0.95,
+        "editorial_body_similarity": 0.97,
+        "editorial_max_word_delta_ratio": 0.05,
+        "incremental_min_match_score": 0.75,
+        "incremental_min_body_similarity": 0.82,
+        "incremental_max_word_delta_ratio": 0.25,
+        "substantive_word_delta_ratio": 0.3,
+        "substantive_min_word_delta": 50,
+        "substantive_min_body_similarity": 0.65
+      }
+    },
+    "summary": {
+      "prior_factor_count": 31,
+      "current_factor_count": 32,
+      "matched_factor_count": 31,
+      "unchanged_factor_count": 11,
+      "editorial_factor_count": 11,
+      "incremental_factor_count": 8,
+      "substantive_factor_count": 1,
+      "unclear_factor_count": 0,
+      "added_factor_count": 1,
+      "removed_factor_count": 0,
+      "prior_word_count": 16414,
+      "current_word_count": 16967,
+      "word_count_delta": 553,
+      "mean_match_score": 0.9278
+    },
+    "matched": [
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 1,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Our Industry and Markets",
+          "word_count": 34,
+          "sentence_count": 2,
+          "text_sha256": "49bcc9a22041efa4193b89554f5c61940b233f60bd41aed274e6de01bbf2e9e6",
+          "body_excerpt": "•Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.\n•Competition could adversely impact our market share and financial results."
+        },
+        "current": {
+          "order": 1,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Our Industry and Markets",
+          "word_count": 34,
+          "sentence_count": 2,
+          "text_sha256": "49bcc9a22041efa4193b89554f5c61940b233f60bd41aed274e6de01bbf2e9e6",
+          "body_excerpt": "•Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.\n•Competition could adversely impact our market share and financial results."
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 2,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Demand, Supply, and Manufacturing",
+          "word_count": 92,
+          "sentence_count": 3,
+          "text_sha256": "3503cf26ebf0650980d57289b8defe1648085eba004679587a1b128d16dff7c7",
+          "body_excerpt": "•Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand.\n•Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and quality, manufacturing yields, and product delivery schedules and could harm our business.\n•Defects in our products have caused and c"
+        },
+        "current": {
+          "order": 2,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Demand, Supply, and Manufacturing",
+          "word_count": 92,
+          "sentence_count": 3,
+          "text_sha256": "7bc58e65a3e780f56b4051ebcb3663119aa974705b8c1d6ffc6ed77d6b6104d8",
+          "body_excerpt": "•Long manufacturing lead times and uncertain supply and capacity availability, combined with a failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand.\n•Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and quality, manufacturing yields, and product delivery schedules and could harm our business.\n•Defects in our products have caused and co"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9839,
+          "match_score": 0.9919,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 3,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Our Global Operating Business",
+          "word_count": 205,
+          "sentence_count": 10,
+          "text_sha256": "efb20a5e1260cfaf86ba7d379e112e4b76383f60311d9cb1e364039626c4cbb5",
+          "body_excerpt": "•Adverse economic conditions may harm our business.\n•International sales and operations are a significant part of our business, which exposes us to risks that could harm our business.\n•Product, system security and data breaches and cyber-attacks could disrupt our operations and adversely affect our financial condition, stock price and reputation.\n•Business disruptions could harm our operations and financial results.\n•Climate change may have a long-term impact on our business.\n•We may not be able"
+        },
+        "current": {
+          "order": 3,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Our Global Operating Business",
+          "word_count": 235,
+          "sentence_count": 11,
+          "text_sha256": "9b1acb957d3673d80a2819ef24a74de564b1a9cf4864d769583fbd055d64b841",
+          "body_excerpt": "•Adverse economic conditions may harm our business.\n•International sales and operations are a significant part of our business, which exposes us to risks that could harm our business.\n•Product, system security and data protection incidents or breaches, as well as cyber-attacks could disrupt our operations and adversely affect our financial condition, stock price and reputation.\n•Business disruptions could harm our operations and financial results.\n•Climate change may have a long-term impact on o"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9337,
+          "match_score": 0.9669,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 30,
+          "relative_word_count_delta": 0.1463
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 4,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Regulatory, Legal, Our Stock, and Other Matters",
+          "word_count": 202,
+          "sentence_count": 9,
+          "text_sha256": "ac92dc317b87812ca082bccd90183926c743e205e51d6ea8617e292e9fc0bb54",
+          "body_excerpt": "•We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.\n•Increased scrutiny regarding our corporate sustainability practices could result in financial, reputational, or operational harm and liability.\n•Issues relating to the responsible use of our technologies, including AI, may result in reputational or financial harm and liability.\n•Adequately protecting our IP rights co"
+        },
+        "current": {
+          "order": 4,
+          "category": "Risk Factors Summary",
+          "heading": "Risks Related to Regulatory, Legal, Our Stock, and Other Matters",
+          "word_count": 201,
+          "sentence_count": 9,
+          "text_sha256": "8927eedd14d463389d46d729f62c169bebe2c3af9a0b53ad3c01ea3068484df7",
+          "body_excerpt": "•We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.\n•Scrutiny regarding our corporate sustainability practices could result in financial, reputational, or operational harm and liability.\n•Issues relating to the responsible use of our technologies, including AI, may result in reputational or financial harm and liability.\n•Adequately protecting our IP rights could be cos"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9968,
+          "match_score": 0.9984,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.005
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 5,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Our Industry and Markets",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "4420a2d5f7c7f470e409a4d10cf05d565aa4736dcb2fc1d7745bb3765c1ed4c4",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 5,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Our Industry and Markets",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "4420a2d5f7c7f470e409a4d10cf05d565aa4736dcb2fc1d7745bb3765c1ed4c4",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 6,
+          "category": "Risk Factors",
+          "heading": "Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.",
+          "word_count": 496,
+          "sentence_count": 17,
+          "text_sha256": "813b52bcd49d14f5c7c0ea9d3480b10cd38154874e22c915f4f8d4823d9b83fa",
+          "body_excerpt": "Our accelerated computing platforms experience rapid changes in technology, customer requirements, competitive products, and industry standards.\nOur success depends on our ability to:\n•timely identify industry changes, adapt our strategies, and develop new or enhance and maintain existing products and technologies that meet the evolving needs of our markets, including addressing unexpected shifts in industry standards or disruptive technological innovations that could render our products incompa"
+        },
+        "current": {
+          "order": 6,
+          "category": "Risk Factors",
+          "heading": "Failure to meet the evolving needs of our industry and markets may adversely impact our financial results.",
+          "word_count": 570,
+          "sentence_count": 20,
+          "text_sha256": "aada7227ba4c7091a5406a6e2725c278f0c7432a58ae9194d8e5f12477f02ca6",
+          "body_excerpt": "Our accelerated computing platforms experience rapid changes in technology, customer requirements, competitive products, and industry standards.\nOur success depends on our ability to:\n•timely identify industry changes, adapt our strategies, and develop new or enhance and maintain existing products and technologies that meet the evolving needs of our markets, including addressing unexpected shifts in industry standards or disruptive technological innovations that could render our products incompa"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.8996,
+          "match_score": 0.9498,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 74,
+          "relative_word_count_delta": 0.1492
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 7,
+          "category": "Risk Factors",
+          "heading": "Competition could adversely impact our market share and financial results.",
+          "word_count": 269,
+          "sentence_count": 8,
+          "text_sha256": "dd40c727bfceee6459558118691496221f2b82205d4a16814159a69949c44136",
+          "body_excerpt": "Our target markets remain competitive, and competition may intensify with expanding and changing product and service offerings, industry standards, customer and market needs, new entrants and consolidations. Our competitors’ products, services and technologies, including those mentioned above in this Annual Report on Form 10-K, may be cheaper or provide better functionality or features than ours, which has resulted and may in the future result in lower-than-expected selling prices or demand for "
+        },
+        "current": {
+          "order": 7,
+          "category": "Risk Factors",
+          "heading": "Competition could adversely impact our market share and financial results.",
+          "word_count": 268,
+          "sentence_count": 8,
+          "text_sha256": "eb0e8a269302ffaad7c0fbeffb49df924018ffd05cd586fc4b10179ef885e8fe",
+          "body_excerpt": "Our target markets remain competitive, and competition may intensify with expanding and changing product and service offerings, industry standards, customer and market needs, new entrants and consolidations. Our competitors’ products, services and technologies, including those mentioned above in this Annual Report on Form 10-K, may be cheaper or provide better functionality or features than ours, which has resulted and may in the future result in lower-than-expected selling prices or demand for "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9878,
+          "match_score": 0.9939,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.0037
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 8,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Demand, Supply, and Manufacturing",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "cbdeec3352531d62b6893fd56cbedc0f53bf46314cf8050b2a115f1331df8e76",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 8,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Demand, Supply, and Manufacturing",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "cbdeec3352531d62b6893fd56cbedc0f53bf46314cf8050b2a115f1331df8e76",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "substantive",
+        "classification": {
+          "change_type": "substantive",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "meaning_sensitive_language_changed"
+          ],
+          "signals": [
+            "certainty_strengthened",
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 9,
+          "category": "Risk Factors",
+          "heading": "Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately, has led and could lead to mismatches between supply and demand.",
+          "word_count": 1640,
+          "sentence_count": 51,
+          "text_sha256": "ce652b1001dd03359a00620fa4621278a5f38754673a38c3436b45c0e61cf326",
+          "body_excerpt": "We have long manufacturing lead times and build finished products and maintain inventory in advance of anticipated demand. In periods of shortages impacting the semiconductor industry and/or limited supply or capacity in our supply chain, the lead times for certain supply may be extended. We have previously experienced and may continue to experience extended lead times of more than 12 months. To secure future supply and capacity, we have paid premiums, provided deposits, and entered into long-te"
+        },
+        "current": {
+          "order": 9,
+          "category": "Risk Factors",
+          "heading": "Long manufacturing lead times and uncertain supply and capacity availability, combined with a failure to estimate customer demand accurately, has led and could lead to mismatches between supply and demand.",
+          "word_count": 1865,
+          "sentence_count": 62,
+          "text_sha256": "038e3c4b976551f512eadec75657c774c46122bb66158925557ccf50bbd598b8",
+          "body_excerpt": "We have long manufacturing lead times and build finished products and maintain inventory in advance of anticipated demand. In periods of shortages impacting the semiconductor industry and/or limited supply or capacity in our supply chain, the lead times for certain supply may be extended. We have previously experienced and may continue to experience extended lead times of more than 12 months. To secure future supply and capacity, we have paid premiums, provided deposits, and entered into long-te"
+        },
+        "similarity": {
+          "heading": 0.963,
+          "body_token_cosine": 0.9853,
+          "match_score": 0.9742,
+          "match_basis": "score_threshold"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 225,
+          "relative_word_count_delta": 0.1372
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 10,
+          "category": "Risk Factors",
+          "heading": "Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and quality, manufacturing yields, and product delivery schedules and could harm our business.",
+          "word_count": 441,
+          "sentence_count": 5,
+          "text_sha256": "f2526143dcd535d27ba59005f7fe11f373b7bd2c83938dcef5c81f1686bb2d9c",
+          "body_excerpt": "We depend on foundries to manufacture our semiconductor wafers using their fabrication equipment and techniques. We do not assemble, test, or package our products, but instead contract with independent subcontractors. These subcontractors assist with procuring components used in our systems, boards, and products. We face risks which have adversely affected or could adversely affect our ability to meet customer demand and scale our supply chain, negatively impact longer-term demand for our produc"
+        },
+        "current": {
+          "order": 10,
+          "category": "Risk Factors",
+          "heading": "Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and quality, manufacturing yields, and product delivery schedules and could harm our business.",
+          "word_count": 440,
+          "sentence_count": 5,
+          "text_sha256": "43fc0e38966ee3bea3e11134f96777c3ace19d76613ba35df04833e3a3230425",
+          "body_excerpt": "We depend on foundries to manufacture our semiconductor wafers using their fabrication equipment and techniques. We do not assemble, test, or package our products, but instead contract with independent subcontractors. These subcontractors assist with procuring components used in our systems, boards, and products. We face risks which have adversely affected or could adversely affect our ability to meet customer demand and scale our supply chain, negatively impact longer-term demand for our produc"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9974,
+          "match_score": 0.9987,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.0023
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 11,
+          "category": "Risk Factors",
+          "heading": "Defects in our products have caused and could cause us to incur significant expenses to remediate, which can damage our reputation and cause us to lose market share.",
+          "word_count": 656,
+          "sentence_count": 20,
+          "text_sha256": "c6fc4bb962f5932b11ff63e5b59c8d3418c6123c59307a7bef58d418930e8194",
+          "body_excerpt": "Our hardware and software product and service offerings are complex. They have in the past and may in the future contain defects, security vulnerabilities, experience failures, or unsatisfactory performance due to issues in design, fabrication, packaging, materials, bugs and/or use within a system. These risks may also increase when our products are introduced into new devices, markets, technologies and applications, or new versions are released, and when we rely on partners to supply and manufa"
+        },
+        "current": {
+          "order": 11,
+          "category": "Risk Factors",
+          "heading": "Defects in our products have caused and could cause us to incur significant expenses to remediate, which can damage our reputation and cause us to lose market share.",
+          "word_count": 581,
+          "sentence_count": 15,
+          "text_sha256": "2ae4ce77d2f39ac54d6c85f3c745e8aba91e7e2a3dbb6bcd8f97e671b0d535c5",
+          "body_excerpt": "Our hardware and software product and service offerings are complex. They have in the past and may in the future contain defects, security vulnerabilities, experience failures, or unsatisfactory performance due to issues in design, fabrication, packaging, materials, bugs and/or use within a system. These risks may also increase when our products are introduced into new devices, markets, technologies and applications, or new versions are released, and when we rely on partners to supply and manufa"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9577,
+          "match_score": 0.9788,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -75,
+          "relative_word_count_delta": -0.1143
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 12,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Our Global Operating Business",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "56e388221a95266b2bdcf8bd68e845cfdbaebc959ff66f46deeb8ebe281f2dca",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 12,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Our Global Operating Business",
+          "word_count": 7,
+          "sentence_count": 1,
+          "text_sha256": "56e388221a95266b2bdcf8bd68e845cfdbaebc959ff66f46deeb8ebe281f2dca",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 13,
+          "category": "Risk Factors",
+          "heading": "Adverse economic conditions may harm our business.",
+          "word_count": 498,
+          "sentence_count": 8,
+          "text_sha256": "87ed9768b4395c5f268d99edc67e1caaad21472c74371085c0a2d0fe3f856f4a",
+          "body_excerpt": "Economic and industry uncertainty or changes, including recession or slowing growth, inflation, changes or uncertainty in fiscal, monetary, or trade policy, disruptions to capital markets and the banking system, currency fluctuations, higher interest rates, tighter credit, lower capital expenditures by businesses, including on IT infrastructure, increases in unemployment, labor shortages, and lower consumer confidence and spending, global supply chain constraints, and global economic and geopoli"
+        },
+        "current": {
+          "order": 13,
+          "category": "Risk Factors",
+          "heading": "Adverse economic conditions may harm our business.",
+          "word_count": 504,
+          "sentence_count": 8,
+          "text_sha256": "aea12ca0fef936d7d4adcaae660d81275f0726e265e3f58fa129272b18fcf786",
+          "body_excerpt": "Economic and industry uncertainty or changes, including recession or slowing growth, inflation, changes or uncertainty in fiscal, monetary, or trade policy, disruptions to capital markets and the banking system, currency fluctuations, higher interest rates, tighter credit, lower capital expenditures by businesses, including on IT infrastructure, increases in unemployment, labor shortages, and lower consumer confidence and spending, global supply chain constraints, and global economic and geopoli"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9948,
+          "match_score": 0.9974,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 6,
+          "relative_word_count_delta": 0.012
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 14,
+          "category": "Risk Factors",
+          "heading": "International sales and operations are a significant part of our business, which exposes us to risks that could harm our business.",
+          "word_count": 226,
+          "sentence_count": 6,
+          "text_sha256": "1ff1a39505aaee7a9d20fff1dbff655693d5ceb011fa488997739c7b49705df7",
+          "body_excerpt": "We sell our products internationally, and we also have operations and conduct business internationally. Our semiconductor wafers are manufactured, assembled, tested and packaged by third parties located outside of the United States, and we generated 53% of our revenue in fiscal year 2025 from sales outside the United States. The market in China, where our offerings are limited by export controls, is highly competitive and we expect it to remain competitive going forward. The global nature of our"
+        },
+        "current": {
+          "order": 14,
+          "category": "Risk Factors",
+          "heading": "International sales and operations are a significant part of our business, which exposes us to risks that could harm our business.",
+          "word_count": 226,
+          "sentence_count": 6,
+          "text_sha256": "3b7043244bccef14f464bcec368a2bf2bad5cf08d7f6501abd79b88cd15d7e2a",
+          "body_excerpt": "We sell our products internationally, and we also have operations and conduct business internationally. Our semiconductor wafers are manufactured, assembled, tested and packaged by third parties located outside of the United States, and we generated 31% of our revenue in fiscal year 2026 from sales outside the United States. The market in China, where our offerings are limited by export controls, is highly competitive and we expect it to remain competitive going forward. The global nature of our"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9931,
+          "match_score": 0.9965,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 15,
+          "category": "Risk Factors",
+          "heading": "Product, system security, and data protection incidents or breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation.",
+          "word_count": 1178,
+          "sentence_count": 31,
+          "text_sha256": "5a87b9800b3213286049c4ea9531388818c76eac4e1aeadd6d38802e3d131986",
+          "body_excerpt": "Security breaches, computer malware, social-engineering attacks, denial-of-service attacks, software bugs, server malfunctions, software or hardware failures, loss of data or other information technology assets, and other cyber-attacks are becoming increasingly sophisticated, making it more difficult to successfully detect, defend against them or implement adequate preventative measures.\nCyber-attacks, including ransomware attacks by organized criminal threat actors, nation-states, and nation-st"
+        },
+        "current": {
+          "order": 15,
+          "category": "Risk Factors",
+          "heading": "Product, system security, and data protection incidents or breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation.",
+          "word_count": 1178,
+          "sentence_count": 31,
+          "text_sha256": "208d26522f065a33aa00c96598d6c4f9783e4362d7890e6bb400f2f4f459749d",
+          "body_excerpt": "Security breaches, computer malware, social-engineering attacks, denial-of-service attacks, software bugs, server malfunctions, software or hardware failures, loss of data or other information technology assets, and other cyber-attacks are becoming increasingly sophisticated, making it more difficult to successfully detect, defend against them or implement adequate preventative measures.\nCyber-attacks, including ransomware attacks by organized criminal threat actors, nation-states, and nation-st"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 16,
+          "category": "Risk Factors",
+          "heading": "Business disruptions could harm our operations, lead to a decline in revenue and increase our costs.",
+          "word_count": 708,
+          "sentence_count": 20,
+          "text_sha256": "cd2a7f14c6e317a5ffc6b061404369a93c5f0b1f30559f6cc5d3dbb9b491ea85",
+          "body_excerpt": "Factors that have caused and/or could in the future cause disruptions to our worldwide operations include: natural disasters, extreme weather conditions, power or water shortages, critical infrastructure failures, telecommunications failures, supplier disruptions, terrorist attacks, acts of violence, political and/or civil unrest, acts of war or other military actions, epidemics or pandemics, abrupt regulatory changes, and other natural or man-made disasters and catastrophic events. Our corporat"
+        },
+        "current": {
+          "order": 16,
+          "category": "Risk Factors",
+          "heading": "Business disruptions could harm our operations, lead to a decline in revenue and increase our costs.",
+          "word_count": 707,
+          "sentence_count": 20,
+          "text_sha256": "f4006962a05de876ee869d532324af8a4cf0d0f87c8bd7e9484a4d5a48d3f415",
+          "body_excerpt": "Factors that have caused and/or could in the future cause disruptions to our worldwide operations include: natural disasters, extreme weather conditions, power or water shortages, critical infrastructure failures, telecommunications failures, supplier disruptions, terrorist attacks, acts of violence, political and/or civil unrest, acts of war or other military\nactions, epidemics or pandemics, abrupt regulatory changes, and other natural or man-made disasters and catastrophic events. Our corporat"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9953,
+          "match_score": 0.9977,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.0014
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 17,
+          "category": "Risk Factors",
+          "heading": "Climate change may have a long-term impact on our business.",
+          "word_count": 473,
+          "sentence_count": 16,
+          "text_sha256": "4db71fa8978014c2d1942c101ed509041caffb22b7cbfb7db356686fe86cc5f4",
+          "body_excerpt": "Climate change may have an increasingly adverse impact on our business and on our customers, partners and vendors. Water and energy availability and reliability in the regions where we conduct business is critical, and certain of our facilities may be vulnerable to the impacts of extreme weather events. Extreme heat and wind coupled with dry conditions in Northern California may lead to power safety shut offs due to wildfire risk, which can have adverse implications for our Santa Clara, Californ"
+        },
+        "current": {
+          "order": 17,
+          "category": "Risk Factors",
+          "heading": "Climate change may have a long-term impact on our business.",
+          "word_count": 471,
+          "sentence_count": 16,
+          "text_sha256": "0b5a1e620b81bce9aac2e6340cb951a55b5577ebdb1f7ff4bb7df3a1ff6a0e06",
+          "body_excerpt": "Climate change may have an increasingly adverse impact on our business and on our customers, partners and vendors. Water and energy availability and reliability in the regions where we conduct business is critical, and certain of our facilities may be vulnerable to the impacts of extreme weather events. Extreme heat and wind coupled with dry conditions in Northern California may lead to power safety shut offs due to wildfire risk, which can have adverse implications for our Santa Clara, Californ"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9974,
+          "match_score": 0.9987,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -2,
+          "relative_word_count_delta": -0.0042
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 18,
+          "category": "Risk Factors",
+          "heading": "We may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products.",
+          "word_count": 730,
+          "sentence_count": 17,
+          "text_sha256": "ff9d9d6df52ac892205e4985d9b7260ef29e517e481bf4bde9873ea704735e70",
+          "body_excerpt": "We acquire and invest in businesses that offer products, services and technologies that we believe will help expand or enhance our strategic objectives. Acquisitions or investments involve significant challenges and risks and could impair our ability to grow our business, develop new products or sell our products and ultimately could have a negative impact on our financial results. If we pursue a particular transaction, we may limit our ability to enter into other transactions that could help us"
+        },
+        "current": {
+          "order": 18,
+          "category": "Risk Factors",
+          "heading": "We may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products.",
+          "word_count": 810,
+          "sentence_count": 22,
+          "text_sha256": "2839d2079d15fd56ddd67b9ba8506dbf57713da6ebdd5ab466cdb21f04694d62",
+          "body_excerpt": "We acquire and invest in businesses that offer products, services and technologies that we believe will help expand or enhance our strategic objectives. Acquisitions or investments involve significant challenges and risks and could impair our ability to grow our business, develop new products or sell our products and ultimately could have a negative impact on our financial results. If we pursue a particular transaction, we may limit our ability to enter into other transactions that could help us"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9696,
+          "match_score": 0.9848,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 80,
+          "relative_word_count_delta": 0.1096
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 19,
+          "category": "Risk Factors",
+          "heading": "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us, and our revenue could be adversely affected if we lose or are prevented from selling to any of these customers.",
+          "word_count": 477,
+          "sentence_count": 15,
+          "text_sha256": "50a6cf13dbd02403ed8211cec6031eb1864358525b8334b55a866394bbd5cf8a",
+          "body_excerpt": "We have experienced periods where we receive a significant amount of our revenue from a limited number of customers, and this trend may continue. Sales to direct Customers A, B and C represented 12%, 11% and 11% of total revenue, respectively, for fiscal year 2025, all of which were primarily attributable to the Compute & Networking segment. With\nseveral of these partners, we are selling multiple products and systems in our portfolio through their channels. Our operating results depend on sales "
+        },
+        "current": {
+          "order": 19,
+          "category": "Risk Factors",
+          "heading": "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us, and our revenue could be adversely affected if we lose or are prevented from selling to any of these customers.",
+          "word_count": 470,
+          "sentence_count": 15,
+          "text_sha256": "aefea82a5c781367d05a79e6cadae28fd58bdd5c12165941cab54909a966eae5",
+          "body_excerpt": "We have experienced periods where we receive a significant amount of our revenue from a limited number of customers, and this trend may continue. For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. With several of these partners, we are selling multiple products and systems in our portfolio through their channels. Our"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9696,
+          "match_score": 0.9848,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": -7,
+          "relative_word_count_delta": -0.0147
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 20,
+          "category": "Risk Factors",
+          "heading": "If we are unable to attract, retain and motivate our executives and key employees, our business may be harmed.",
+          "word_count": 180,
+          "sentence_count": 8,
+          "text_sha256": "511b5b6906d8186a28df393f4481dbc58d92cfe8f7dce7f15730f998dbe62c38",
+          "body_excerpt": "To remain competitive and successfully execute our business strategy, we must attract, retain, and motivate our executives and key employees, as well as recruit and develop exceptional and diverse talent. However, labor is subject to external factors that are beyond our control, including our industry’s highly competitive market for skilled workers and leaders, and workforce participation rates. Changes in immigration and work permit regulations, or in their administration or interpretation, cou"
+        },
+        "current": {
+          "order": 21,
+          "category": "Risk Factors",
+          "heading": "If we are unable to attract, retain and motivate our executives and key employees, our business may be harmed.",
+          "word_count": 180,
+          "sentence_count": 8,
+          "text_sha256": "9b9e341adcf3fae36a1527cbd28a865185b59d4c65e0f7c2ad47f1ef948d39e0",
+          "body_excerpt": "To remain competitive and successfully execute our business strategy, we must attract, retain, and motivate our executives and key employees, as well as recruit and develop exceptional talent. However, labor is subject to external factors that are beyond our control, including our industry’s increasingly highly competitive market for skilled workers and leaders, and workforce participation rates. Changes in immigration and work permit regulations, or in their administration or interpretation, co"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9886,
+          "match_score": 0.9943,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 21,
+          "category": "Risk Factors",
+          "heading": "Our business is dependent upon the proper functioning of our business processes and information systems and modification or interruption of such systems may disrupt our business and internal controls.",
+          "word_count": 287,
+          "sentence_count": 9,
+          "text_sha256": "46938f3a930c2d2b915de41b635cc206576329c31944d53012572db6fc07230e",
+          "body_excerpt": "We rely upon internal processes and information systems to support key business functions, including our assessment of internal controls over financial reporting as required by Section 404 of the Sarbanes-Oxley Act. The efficient operation and scalability of these processes and systems is critical to support our growth. We continue to design and implement updated accounting functionality related to a new enterprise resource planning, or ERP, system. Any ERP system implementation may introduce pr"
+        },
+        "current": {
+          "order": 22,
+          "category": "Risk Factors",
+          "heading": "Our business is dependent upon the proper functioning of our business processes and information systems and modification or interruption of such systems may disrupt our business and internal controls.",
+          "word_count": 287,
+          "sentence_count": 9,
+          "text_sha256": "46938f3a930c2d2b915de41b635cc206576329c31944d53012572db6fc07230e",
+          "body_excerpt": "We rely upon internal processes and information systems to support key business functions, including our assessment of internal controls over financial reporting as required by Section 404 of the Sarbanes-Oxley Act. The efficient operation and scalability of these processes and systems is critical to support our growth. We continue to design and implement updated accounting functionality related to a new enterprise resource planning, or ERP, system. Any ERP system implementation may introduce pr"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 22,
+          "category": "Risk Factors",
+          "heading": "Our operating results have in the past fluctuated and may in the future fluctuate, and if our operating results are below the expectations of securities analysts or investors, our stock price could decline.",
+          "word_count": 301,
+          "sentence_count": 10,
+          "text_sha256": "79a538d4ef803a159a9a20594f619a4c3afbfb52782f832784a51bcf925d8007",
+          "body_excerpt": "Our operating results have in the past fluctuated and may continue to fluctuate due to a number of factors. Therefore, investors should not rely on our past results of operations as an indication of our future performance. Factors that could affect our results of operations include, but are not limited to:\n•our ability to adjust spending due to the multi-year development cycle for some of our products and services;\n•our ability to comply with our contractual obligations to customers;\n•our extend"
+        },
+        "current": {
+          "order": 23,
+          "category": "Risk Factors",
+          "heading": "Our operating results have in the past fluctuated and may in the future fluctuate, and if our operating results are below the expectations of securities analysts or investors, our stock price could decline.",
+          "word_count": 301,
+          "sentence_count": 10,
+          "text_sha256": "79a538d4ef803a159a9a20594f619a4c3afbfb52782f832784a51bcf925d8007",
+          "body_excerpt": "Our operating results have in the past fluctuated and may continue to fluctuate due to a number of factors. Therefore, investors should not rely on our past results of operations as an indication of our future performance. Factors that could affect our results of operations include, but are not limited to:\n•our ability to adjust spending due to the multi-year development cycle for some of our products and services;\n•our ability to comply with our contractual obligations to customers;\n•our extend"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 23,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Regulatory, Legal, Our Stock and Other Matters",
+          "word_count": 10,
+          "sentence_count": 1,
+          "text_sha256": "b6a8d3095ca4f48a9f24975e3d6ae4deeef7a2e998d5cbaa19e2bda11bd3743e",
+          "body_excerpt": ""
+        },
+        "current": {
+          "order": 24,
+          "category": "Risk Factors",
+          "heading": "Risks Related to Regulatory, Legal, Our Stock and Other Matters",
+          "word_count": 10,
+          "sentence_count": 1,
+          "text_sha256": "b6a8d3095ca4f48a9f24975e3d6ae4deeef7a2e998d5cbaa19e2bda11bd3743e",
+          "body_excerpt": ""
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.0,
+          "match_score": 0.5,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "incremental",
+        "classification": {
+          "change_type": "incremental",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "limited_change_with_high_match_confidence"
+          ],
+          "signals": [
+            "quantitative_detail_changed"
+          ]
+        },
+        "prior": {
+          "order": 24,
+          "category": "Risk Factors",
+          "heading": "We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.",
+          "word_count": 3986,
+          "sentence_count": 110,
+          "text_sha256": "46950aad0b776e2d03f8e3a2165c4492b0cba8640f9e6abfb8afc8b6dc3d6031",
+          "body_excerpt": "We are subject to laws and regulations domestically and worldwide, affecting our operations in areas including, but not limited to, IP ownership and infringement; taxes; import and export requirements and tariffs; anti-corruption, including the Foreign Corrupt Practices Act; business acquisitions; foreign exchange controls and cash repatriation restrictions; foreign ownership and investment; data privacy requirements; competition and antitrust; advertising; employment; product regulations; cyber"
+        },
+        "current": {
+          "order": 25,
+          "category": "Risk Factors",
+          "heading": "We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.",
+          "word_count": 4054,
+          "sentence_count": 111,
+          "text_sha256": "dfdebabde5031b88f533d42b2aa4250ec1a1be7bbc51cca55c9b3c2ffd1c52aa",
+          "body_excerpt": "We are subject to laws and regulations domestically and worldwide, affecting our operations in areas including, but not limited to, IP ownership and infringement; taxes; import and export requirements and tariffs; anti-corruption, including the Foreign Corrupt Practices Act; business acquisitions; foreign exchange controls and cash repatriation restrictions; foreign ownership and investment; data privacy requirements; competition and antitrust; advertising; employment; product regulations; cyber"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9571,
+          "match_score": 0.9786,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 68,
+          "relative_word_count_delta": 0.0171
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 25,
+          "category": "Risk Factors",
+          "heading": "Increased scrutiny from shareholders, regulators and others regarding our corporate sustainability practices could result in additional costs or risks and adversely impact our reputation and willingness of customers and suppliers to do business with us.",
+          "word_count": 210,
+          "sentence_count": 7,
+          "text_sha256": "4b503735fa58f8015ab203649b767795256818b3aefae510453d41a5a3d61ff4",
+          "body_excerpt": "Certain shareholder advocacy groups, investment funds, shareholders and other market participants, customers and government regulators have focused on corporate sustainability practices and disclosures, including those associated with climate change and human rights. Stakeholders may not be satisfied with our corporate sustainability practices and goals or the speed of their adoption. Further, there are state-level initiatives in the U.S. that may differ from other regulatory requirements or our"
+        },
+        "current": {
+          "order": 26,
+          "category": "Risk Factors",
+          "heading": "Scrutiny from shareholders, regulators and others regarding our corporate sustainability practices could result in additional costs or risks and adversely impact our reputation and willingness of customers and suppliers to do business with us.",
+          "word_count": 209,
+          "sentence_count": 7,
+          "text_sha256": "50a4ba8d8686fdf9abcf6bc6f70982c54aa4bc31e8f52090674650d08102c4eb",
+          "body_excerpt": "Certain shareholder advocacy groups, investment funds, shareholders and other market participants, customers and government regulators have focused on corporate sustainability practices and disclosures, including those associated with climate change and human rights. Stakeholders may not be satisfied with our corporate sustainability practices and goals or the speed of their adoption. Further, there are state-level initiatives in the U.S. that may differ from other\nregulatory requirements or our"
+        },
+        "similarity": {
+          "heading": 0.9797,
+          "body_token_cosine": 1.0,
+          "match_score": 0.9898,
+          "match_basis": "exact_body"
+        },
+        "changes": {
+          "heading_changed": true,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": -1,
+          "relative_word_count_delta": -0.0048
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 26,
+          "category": "Risk Factors",
+          "heading": "Issues relating to the responsible use of our technologies, including AI in our offerings, may result in reputational or financial harm and liability.",
+          "word_count": 407,
+          "sentence_count": 11,
+          "text_sha256": "12ad5ce2d3f5ab771a3b7a80ae5f8f4b287ab7603cce555925bbc1195bb12e0b",
+          "body_excerpt": "Concerns relating to the responsible use of new and evolving technologies, such as AI, in our products and services may result in reputational or financial harm and liability and may cause us to incur costs to resolve such issues. We are increasingly building AI capabilities and protections into many of our products and services, and we also offer stand-alone AI applications. AI poses emerging legal, social, and ethical issues and presents risks and challenges that could affect its adoption, and"
+        },
+        "current": {
+          "order": 27,
+          "category": "Risk Factors",
+          "heading": "Issues relating to the responsible use of our technologies, including AI in our offerings, may result in reputational or financial harm and liability.",
+          "word_count": 407,
+          "sentence_count": 11,
+          "text_sha256": "f7ba9e3843bfe7006f05c15c91e141ecc3dda501b967e7e78473d6de4521252d",
+          "body_excerpt": "Concerns relating to the responsible use of new and evolving technologies, such as AI, in our products and services may result in reputational or financial harm and liability and may cause us to incur costs to resolve such issues. We are increasingly building AI capabilities and protections into many of our products and services, and we also offer stand-alone AI applications. AI poses emerging legal, social, and ethical issues and presents risks and challenges that could affect its adoption, and"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9973,
+          "match_score": 0.9986,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 27,
+          "category": "Risk Factors",
+          "heading": "Actions to adequately protect our IP rights could result in substantial costs to us and our ability to compete could be harmed if we are unsuccessful or if we are prohibited from making or selling our products.",
+          "word_count": 452,
+          "sentence_count": 17,
+          "text_sha256": "74f00e4f27d197cb3720695122322335d47a4212e6fb3e0043f3e204c11cbb66",
+          "body_excerpt": "From time to time, we are involved in lawsuits or other legal proceedings alleging patent infringement or other IP rights violations by us, our employees or parties that we have agreed to indemnify. An unfavorable ruling could include significant damages, invalidation of one or more patents, indemnification of third parties, payment of lost profits, or injunctive relief. Claims that our products or processes infringe the IP rights of others, regardless of their merit, could\ncause us to incur sig"
+        },
+        "current": {
+          "order": 28,
+          "category": "Risk Factors",
+          "heading": "Actions to adequately protect our IP rights could result in substantial costs to us and our ability to compete could be harmed if we are unsuccessful or if we are prohibited from making or selling our products.",
+          "word_count": 452,
+          "sentence_count": 17,
+          "text_sha256": "b3575c0e24d41365981b0ad47c6bd4a145f49e19b7f41e123cd8c5fb5e2def22",
+          "body_excerpt": "From time to time, we are involved in lawsuits or other legal proceedings alleging patent infringement or other IP rights violations by us, our employees or parties that we have agreed to indemnify. An unfavorable ruling could include significant damages, invalidation of one or more patents, indemnification of third parties, payment of lost profits, or injunctive relief. Claims that our products or processes infringe the IP rights of others, regardless of their merit, could cause us to incur sig"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 28,
+          "category": "Risk Factors",
+          "heading": "We are subject to stringent and changing data privacy and security laws, rules, regulations and other obligations. These areas could damage our reputation, deter current and potential customers, affect our product design, or result in legal or regulatory proceedings and liability.",
+          "word_count": 1348,
+          "sentence_count": 44,
+          "text_sha256": "cbbae83ef0606db8aeb6e7a6d0209879d02b5df0349438cc6ca385f9fe586171",
+          "body_excerpt": "We process sensitive, confidential or personal data or information that is subject to privacy and security laws, regulations, industry standards, external and internal policies, contracts and other obligations that govern the processing of such data by us and on our behalf. Concerns about our practices or the ultimate use of our products and services with regard to the collection, use, retention, security or disclosure of personal information or other privacy-related matters, including for use i"
+        },
+        "current": {
+          "order": 29,
+          "category": "Risk Factors",
+          "heading": "We are subject to stringent and changing data privacy and security laws, rules, regulations and other obligations. These areas could damage our reputation, deter current and potential customers, affect our product design, or result in legal or regulatory proceedings and liability.",
+          "word_count": 1348,
+          "sentence_count": 44,
+          "text_sha256": "ca08beda50f86cd6d84100ae95e642b5fba8375a7fe78bf8efd788116957b7f0",
+          "body_excerpt": "We process sensitive, confidential or personal data or information that is subject to privacy and security laws, regulations, industry standards, external and internal policies, contracts and other obligations that govern the processing of such data by us and on our behalf. Concerns about our practices or the ultimate use of our products and services with regard to the collection, use, retention, security or disclosure of personal information or other privacy-related matters, including for use i"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 29,
+          "category": "Risk Factors",
+          "heading": "We may have exposure to additional tax liabilities and our operating results may be adversely impacted by changes in tax laws, higher than expected tax rates and other tax-related factors.",
+          "word_count": 525,
+          "sentence_count": 14,
+          "text_sha256": "3a378e12078716f8e9ee93d8495698a293c3377da7661d1d567586dce6c7cdd8",
+          "body_excerpt": "We are subject to complex income tax laws and regulations, as well as non-income-based taxes, in various jurisdictions. Significant judgment is required in determining our worldwide provision for income taxes and other tax liabilities. We are regularly under audit by tax authorities in different jurisdictions. Although we believe our tax estimates are reasonable, any adverse outcome could increase our worldwide effective tax rate, increase the amount of non-income taxes imposed on our business, "
+        },
+        "current": {
+          "order": 30,
+          "category": "Risk Factors",
+          "heading": "We may have exposure to additional tax liabilities and our operating results may be adversely impacted by changes in tax laws, higher than expected tax rates and other tax-related factors.",
+          "word_count": 548,
+          "sentence_count": 14,
+          "text_sha256": "e53c0ca7a61130f3ee254b26bae649b279fbd125c9b47e2080d5bc83ffb8276d",
+          "body_excerpt": "We are subject to complex income tax laws and regulations, as well as non-income-based taxes, in various jurisdictions. Significant judgment is required in determining our worldwide provision for income taxes and other tax liabilities. We are regularly under audit by tax authorities in different jurisdictions. Although we believe our tax estimates are reasonable, any adverse outcome could increase our worldwide effective tax rate, increase the amount of non-income taxes imposed on our business, "
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9858,
+          "match_score": 0.9929,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 23,
+          "relative_word_count_delta": 0.0438
+        }
+      },
+      {
+        "change_type": "editorial",
+        "classification": {
+          "change_type": "editorial",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "very_high_lexical_similarity_and_minimal_length_change"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 30,
+          "category": "Risk Factors",
+          "heading": "Our business is exposed to the burden and risks associated with litigation, investigations and regulatory proceedings.",
+          "word_count": 157,
+          "sentence_count": 6,
+          "text_sha256": "90f0b0c024f764febd623eb35ec708a2fc6a989526d77ad9dfe6b3df89980145",
+          "body_excerpt": "We currently and will likely continue to face legal, administrative and regulatory proceedings, claims, demands and/or investigations involving shareholder, consumer, competition and/or other issues relating to our business. For example, we are defending a securities class action lawsuit from multiple shareholders asserting claims that we and certain of our officers made false and/or misleading statements related to channel inventory and the impact of cryptocurrency mining on GPU demand in 2017 "
+        },
+        "current": {
+          "order": 31,
+          "category": "Risk Factors",
+          "heading": "Our business is exposed to the burden and risks associated with litigation, investigations and regulatory proceedings.",
+          "word_count": 159,
+          "sentence_count": 6,
+          "text_sha256": "0cfb53f760f50258e9b89e2a5f5a29e8bc4a5a32b56332ef8830091806f60c0f",
+          "body_excerpt": "We currently and will likely continue to face legal, administrative and regulatory proceedings, claims, demands and/or investigations involving shareholder, consumer, competition, intellectual property and/or other issues relating to our business. For example, we are defending a securities class action lawsuit from multiple shareholders asserting claims that we and certain of our officers made false and/or misleading statements related to channel inventory and the impact of cryptocurrency mining"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 0.9903,
+          "match_score": 0.9952,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": true,
+          "category_changed": false,
+          "word_count_delta": 2,
+          "relative_word_count_delta": 0.0127
+        }
+      },
+      {
+        "change_type": "unchanged",
+        "classification": {
+          "change_type": "unchanged",
+          "review_status": "candidate",
+          "requires_human_review": false,
+          "reasons": [
+            "normalized_heading_body_and_category_are_identical"
+          ],
+          "signals": []
+        },
+        "prior": {
+          "order": 31,
+          "category": "Risk Factors",
+          "heading": "Delaware law and our certificate of incorporation, bylaws and agreement with Microsoft could delay or prevent a change in control.",
+          "word_count": 205,
+          "sentence_count": 6,
+          "text_sha256": "dee2120dd7575c550060f0e959cf8ba69938f9c40398642d7d0ed552450168b9",
+          "body_excerpt": "The anti-takeover provisions of the Delaware General Corporation Law may discourage, delay, or prevent a change in control. Provisions in our certificate of incorporation and bylaws could make it more difficult for a third party to acquire a majority of our outstanding stock. These provisions include the ability of our Board of Directors to create and issue preferred stock, change the number of directors, and to make, amend or repeal our bylaws without prior shareholder approval; the inability o"
+        },
+        "current": {
+          "order": 32,
+          "category": "Risk Factors",
+          "heading": "Delaware law and our certificate of incorporation, bylaws and agreement with Microsoft could delay or prevent a change in control.",
+          "word_count": 205,
+          "sentence_count": 6,
+          "text_sha256": "dee2120dd7575c550060f0e959cf8ba69938f9c40398642d7d0ed552450168b9",
+          "body_excerpt": "The anti-takeover provisions of the Delaware General Corporation Law may discourage, delay, or prevent a change in control. Provisions in our certificate of incorporation and bylaws could make it more difficult for a third party to acquire a majority of our outstanding stock. These provisions include the ability of our Board of Directors to create and issue preferred stock, change the number of directors, and to make, amend or repeal our bylaws without prior shareholder approval; the inability o"
+        },
+        "similarity": {
+          "heading": 1.0,
+          "body_token_cosine": 1.0,
+          "match_score": 1.0,
+          "match_basis": "exact_heading"
+        },
+        "changes": {
+          "heading_changed": false,
+          "body_changed": false,
+          "category_changed": false,
+          "word_count_delta": 0,
+          "relative_word_count_delta": 0.0
+        }
+      }
+    ],
+    "added": [
+      {
+        "change_type": "added",
+        "classification": {
+          "change_type": "added",
+          "review_status": "candidate",
+          "requires_human_review": true,
+          "reasons": [
+            "no_prior_year_factor_was_matched"
+          ],
+          "signals": [
+            "factor_added"
+          ]
+        },
+        "factor": {
+          "order": 20,
+          "category": "Risk Factors",
+          "heading": "Commercial arrangements expose us to counterparty risks.",
+          "word_count": 134,
+          "sentence_count": 5,
+          "text_sha256": "6d982d481d2e4ba42781fa402e5de3a0cf13378cbe52a18f4b134e12a1b6c606",
+          "body_excerpt": "We have entered and may in the future enter into commercial arrangements, including long-term capacity purchase obligations and financial guarantees, and have been asked to offer financing arrangements to support our customers’ and partners’ buildout of datacenter infrastructure. We have not entered into any financing arrangements. Commercial arrangements expose us to counterparty risk, including customers' or partners' inability to fulfill their financial commitments and secure necessary financ"
+        }
+      }
+    ],
+    "removed": []
+  },
+  "limitations": [
+    "Lexical matching is not semantic equivalence.",
+    "Automatic change labels are hidden candidates, not ground truth.",
+    "One-to-one matching does not represent split or merged factors."
+  ]
+}

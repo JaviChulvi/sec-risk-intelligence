@@ -26,6 +26,7 @@ input, textarea { caret-color: var(--accent); }
 header { padding: 10px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; align-items: center; background: white; }
 .heading { display: flex; align-items: baseline; gap: 16px; }
 .actions { display: flex; gap: 12px; align-items: center; }
+.view-link { white-space: nowrap; }
 .reviewer-label, .sample-label { display: flex; align-items: center; gap: 8px; }
 .reviewer-label select, .sample-label select { margin: 0; width: auto; max-width: 100%; }
 .sample-label { display: block; min-width: 0; }
@@ -75,10 +76,37 @@ input[type=radio], input[type=checkbox] { accent-color: var(--accent); margin: 0
 .error, #notice { padding: 12px 14px; margin: 0 0 16px; background: #faeae3; color: var(--error); border: 1px solid #ddb2a3; border-radius: 5px; }
 .error { margin-top: 14px; }
 #notice.success { background: var(--wash); color: var(--ink); border-color: var(--line); }
+.transition-main { max-width: 1800px; }
+.transition-review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 390px); gap: 28px; align-items: start; }
+.transition-evidence { min-width: 0; }
+.transition-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--muted); }
+.transition-meta strong { background: var(--accent); color: white; padding: 8px 12px; border-radius: 4px; font-size: 1.05rem; }
+.scope-badge { border: 1px solid var(--line); background: var(--wash); color: var(--ink); border-radius: 999px; padding: 5px 9px; font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+#transition-title { margin: 14px 0 18px; line-height: 1.35; overflow-wrap: anywhere; }
+#transition-title:focus { outline: none; }
+.factor-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.factor-card { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: white; padding: 16px; }
+.factor-card-header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.factor-card h3 { font-size: 1rem; }
+.factor-category { color: var(--accent); font-weight: 700; font-size: .83rem; margin-top: 12px; }
+.factor-heading { font-size: 1.05rem; line-height: 1.45; margin: 8px 0 12px; overflow-wrap: anywhere; }
+.factor-heading.missing-factor { color: var(--muted); font-style: italic; }
+.factor-body { white-space: pre-wrap; line-height: 1.62; max-height: 58vh; min-height: 160px; overflow: auto; padding-right: 8px; }
+.document-path { margin-top: 14px; overflow-wrap: anywhere; }
+.factor-index { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; background: white; padding: 4px 14px 14px; }
+.factor-index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 12px; }
+.factor-index-grid h3 { font-size: .95rem; margin-bottom: 8px; }
+.factor-index-grid ol { margin: 0; padding-left: 24px; max-height: 360px; overflow: auto; }
+.factor-index-grid li { margin-bottom: 7px; line-height: 1.35; }
+.transition-form { position: sticky; top: 16px; border-left: 1px solid var(--line); padding-left: 28px; }
+.transition-form #scope-help { margin: 6px 0 12px; }
 @media (max-width: 950px) {
   .heading { flex-direction: column; gap: 5px; }
   .review-grid { grid-template-columns: minmax(0,1fr) minmax(320px,1fr); gap: 20px; }
   form { padding-left: 20px; }
+  .transition-review-grid { grid-template-columns: minmax(0, 1fr) minmax(310px, 350px); gap: 20px; }
+  .factor-comparison { grid-template-columns: 1fr; }
+  .factor-body { max-height: 44vh; }
 }
 @media (max-width: 680px) {
   header { padding: 10px 16px; flex-direction: column; align-items: stretch; gap: 8px; }
@@ -90,6 +118,9 @@ input[type=radio], input[type=checkbox] { accent-color: var(--accent); margin: 0
   main { padding: 16px; }
   .review-grid { grid-template-columns: 1fr; gap: 24px; }
   form { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; position: static; }
+  .transition-review-grid { grid-template-columns: 1fr; }
+  .transition-form { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; position: static; }
+  .factor-index-grid { grid-template-columns: 1fr; }
   #article-frame { height: 55vh; min-height: 320px; }
   .navigation > button { font-size: .85rem; padding-inline: 8px; }
 }

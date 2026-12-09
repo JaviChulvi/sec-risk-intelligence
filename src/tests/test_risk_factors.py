@@ -55,6 +55,66 @@ def test_bold_detector_treats_short_unpunctuated_runs_as_categories() -> None:
     assert detector.is_heading("Changes in interest rates can adversely affect our earnings.", "")
 
 
+def test_long_related_risks_heading_is_a_category() -> None:
+    line = "Risks Related to Regulatory, Legal, Our Stock, and Other Matters"
+    detector = BoldHeadingDetector([line])
+
+    assert detector.is_category(line)
+    assert not detector.is_heading(line, "A body paragraph")
+
+
+def test_segmenter_removes_company_page_header_without_splitting_body() -> None:
+    heading = "Our advertising business faces changing market conditions."
+    text = "\n".join(
+        [heading, "We seek more effective", "10.", "Alphabet Inc.", "monetization than alternatives."]
+    )
+    segmenter = RiskFactorSegmenter(
+        BoldHeadingDetector([heading, "Alphabet Inc."]), company_name="Alphabet Inc."
+    )
+
+    factors = segmenter.segment(text)
+
+    assert len(factors) == 1
+    assert factors[0].body == "We seek more effective\nmonetization than alternatives."
+
+
+def test_segmenter_skips_bulleted_risk_summary_before_full_factors() -> None:
+    category = "Risks Related to Our Industry and Markets"
+    heading = "Competition could adversely impact our results."
+    text = "\n".join(
+        [
+            "Risk Factors Summary", category, "•Competition could adversely impact our results.",
+            "Risk Factors", category, heading, "The full body of the factor.",
+        ]
+    )
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([category, heading]))
+
+    factors = segmenter.segment(text)
+
+    assert len(factors) == 1
+    assert factors[0].category == category
+    assert factors[0].heading == heading
+
+
+def test_segmenter_splits_inline_bold_heading_and_keeps_subhead_in_body() -> None:
+    heading = "Adverse economic or market conditions could harm our business."
+    subheading = "Competition among platform-based ecosystems"
+    detector = BoldHeadingDetector([heading, subheading])
+    segmenter = RiskFactorSegmenter(detector)
+
+    factors = segmenter.segment(
+        f"{heading} Worsening conditions can reduce demand.\n"
+        f"{subheading}\nOur competitors range in size."
+    )
+
+    assert len(factors) == 1
+    assert factors[0].heading == heading
+    assert factors[0].body == (
+        "Worsening conditions can reduce demand.\n"
+        "Competition among platform-based ecosystems\nOur competitors range in size."
+    )
+
+
 def test_bold_detector_ignores_page_furniture() -> None:
     detector = BoldHeadingDetector(["Part I", "Item 1A. Risk Factors", "Summary"])
 
