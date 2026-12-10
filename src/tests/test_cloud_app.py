@@ -66,6 +66,7 @@ def test_pages_and_samples_after_login(app):
     cookies = login(app, "Hugo")
     page = call(app, "GET", "/transitions", cookies=cookies)
     assert page["statusCode"] == 200 and "Cerrar sesión" in page["text"]
+    assert "position:fixed" not in page["text"]  # the bar must never cover page controls
     assert call(app, "GET", "/calibration-core.js", cookies=cookies)["statusCode"] == 200
     news = json.loads(call(app, "GET", "/api/samples", cookies=cookies)["text"])
     assert news == {"samples": [NEWS], "reviewers": ["Hugo"]}

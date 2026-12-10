@@ -337,10 +337,12 @@ p{{color:#a3261c;font-size:14px;margin:12px 0 0}}
 </form></html>"""
 
 SESSION_BAR = (
-    '<form method="post" action="/logout" style="position:fixed;right:12px;bottom:8px;'
-    'font:13px system-ui,sans-serif;opacity:.85">Sesión: <b>{reviewer}</b> · '
-    '<button style="font:inherit;border:0;background:none;color:#16405b;'
-    'text-decoration:underline;cursor:pointer;padding:0">Cerrar sesión</button></form>'
+    '<div style="display:flex;justify-content:flex-end;padding:3px 24px;background:#f4f6f4;'
+    'border-bottom:1px solid #dfe5df;font:13px system-ui,sans-serif">'
+    '<form method="post" action="/logout" style="position:static;border:0;padding:0;margin:0">'
+    'Sesión: <b>{reviewer}</b> · <button style="font:inherit;font-weight:400;border:0;'
+    'background:none;color:#16405b;text-decoration:underline;cursor:pointer;padding:0;'
+    'min-height:0">Cerrar sesión</button></form></div>'
 )
 
 
@@ -478,7 +480,7 @@ class App:
                 raw = asset.read_bytes()
                 if asset.suffix == ".html":
                     bar = SESSION_BAR.format(reviewer=escape(reviewer)).encode()
-                    raw = raw.replace(b"</body>", bar + b"</body>")
+                    raw = raw.replace(b"<body>", b"<body>" + bar, 1)
                 return response(200, raw, MIME[asset.suffix] + "; charset=utf-8")
             return json_response(404, {"error": "Ruta no disponible."})
         except PermissionError as error:
