@@ -354,7 +354,7 @@ async function refreshSamples(selected) {
     ? $("reviewer").value
     : result.reviewers.includes(last.reviewer)
       ? last.reviewer
-      : "Javi";
+      : result.reviewers[0];
   $("reviewer").replaceChildren(...result.reviewers.map(name => new Option(name, name)));
   $("reviewer").value = reviewer;
   $("samples").replaceChildren(...result.samples.map(name => new Option(name, name)));
