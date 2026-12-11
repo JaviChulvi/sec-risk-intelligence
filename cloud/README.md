@@ -58,6 +58,13 @@ transitions/                  muestra y copias por revisor (v2)
 auth/                         cuentas y secreto de sesión
 ```
 
+## Ampliación en curso
+
+Diseño del paso 1 (ingesta de todas las transiciones 10-K y anotación por ítem):
+[`docs/diseno_paso1_ingesta_transiciones.pdf`](docs/diseno_paso1_ingesta_transiciones.pdf).
+La fuente es el `.md` de la misma carpeta; el PDF se regenera con
+`uv run python scripts/markdown_report_pdf.py cloud/docs/diseno_paso1_ingesta_transiciones.md cloud/docs/diseno_paso1_ingesta_transiciones.pdf --footer "TFM · Diseño del paso 1 · Ingesta de transiciones 10-K"`.
+
 ## Borrar todo
 
 ```sh
