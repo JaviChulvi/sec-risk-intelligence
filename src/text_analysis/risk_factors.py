@@ -27,7 +27,7 @@ from typing import Any, Iterable, Protocol
 from src.text_analysis.sentences import count_sentences
 
 # Page furniture and section titles that are bold but carry no risk content.
-_FURNITURE = re.compile(r"^(part\s+[ivx]+|item\s+\d+[a-z]?\.?(\s|$)|summary$|other$)", re.IGNORECASE)
+_FURNITURE = re.compile(r"^(part\s+[ivx]+|item\s+\d+[a-z]?(\.|\s|$)|summary$|other$)", re.IGNORECASE)
 _BULLET_PREFIXES = ("•", "▪", "·", "-", "*", "•")
 _WHITESPACE = re.compile(r"\s+")
 
@@ -60,6 +60,20 @@ _WINDOWS_1252_CONTROLS = {
 _CATEGORY_MAX_CHARS = 40
 _RELATED_RISKS_CATEGORY = re.compile(r"^risks related to\b", re.IGNORECASE)
 _PAGE_NUMBER = re.compile(r"^\d{1,3}\.$")
+
+# Some filers (AMZN) write every factor heading in title case and without a
+# terminal period, so length and punctuation cannot tell it from a category or
+# a subheading. Title case plus body text right below it can.
+_WORD = re.compile(r"[^\W\d_][\w'’-]*")
+_TITLE_CASE_MINOR_WORDS = frozenset(
+    {
+        "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into",
+        "nor", "of", "on", "onto", "or", "per", "than", "the", "to", "upon",
+        "via", "with",
+    }
+)
+_TITLE_CASE_MIN_WORDS = 4
+_TITLE_CASE_MIN_SHARE = 0.8
 
 
 def normalize(text: str) -> str:
@@ -334,6 +348,10 @@ class RiskFactorSegmenter:
             next_line = lines[index + 1] if index + 1 < len(lines) else ""
             following_line = lines[index + 2] if index + 2 < len(lines) else ""
             next_is_heading = self.detector.split_heading(next_line, following_line) is not None
+            if self._is_title_case_heading(line, next_line, next_is_heading):
+                flush()
+                heading, body = line, []
+                continue
             if self.detector.is_category(line) and (
                 heading is None
                 or next_is_heading
@@ -355,6 +373,23 @@ class RiskFactorSegmenter:
                 body.append(line)
         flush()
         return factors
+
+    def _is_title_case_heading(self, line: str, next_line: str, next_is_heading: bool) -> bool:
+        """A bold title-case line directly above body text opens a factor.
+
+        It takes precedence over the category and subheading rules: a category
+        is followed by a heading, not by prose, and real subheadings are written
+        in sentence case (MSFT "Competition among platform-based ecosystems").
+        """
+        if not next_line or next_is_heading or self.detector.is_category(next_line):
+            return False
+        if not (self.detector.is_category(line) or self.detector.is_heading(line, next_line)):
+            return False
+        # "Risks Related to ..." is a category by its wording, even when an
+        # introduction or a summary list follows it (TSLA 2011, META 2020+).
+        if _RELATED_RISKS_CATEGORY.match(line):
+            return False
+        return _is_title_case(line)
 
     @staticmethod
     def _stays_in_body(split: tuple[str, str], heading: str, body: list[str]) -> bool:
@@ -391,6 +426,21 @@ class RiskFactorSegmenter:
                 if 0 <= neighbor < len(lines) and _PAGE_NUMBER.fullmatch(lines[neighbor]):
                     remove.add(neighbor)
         return [line for index, line in enumerate(lines) if index not in remove]
+
+
+def _is_title_case(line: str) -> bool:
+    """Most words capitalised, as in "We Face Intense Competition".
+
+    All-caps lines are excluded: they are category banners, not headings.
+    """
+    if line.isupper():
+        return False
+    words = _WORD.findall(line)
+    if len(words) < _TITLE_CASE_MIN_WORDS:
+        return False
+    major = [word for word in words if word.lower() not in _TITLE_CASE_MINOR_WORDS]
+    capitalised = sum(1 for word in major if word[0].isupper())
+    return bool(major) and capitalised / len(major) >= _TITLE_CASE_MIN_SHARE
 
 
 def _is_bullet(line: str) -> bool:
