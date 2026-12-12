@@ -128,11 +128,11 @@ def test_inventory_keeps_original_10k_with_item_1a_from_every_cik() -> None:
 
 def test_quality_gate_accepts_clean_pair_and_reports_each_failed_check() -> None:
     gate = TransitionQualityGate()
-    clean = loaded(factors(8))
-    assert gate.check_pair(clean, loaded(factors(9))) == []
+    clean = loaded(factors(12))
+    assert gate.check_pair(clean, loaded(factors(13))) == []
 
-    merged = factors(3, body_words=3_100)
-    issues = gate.check_pair(loaded(factors(8)), loaded(merged, item_words=20_000))
+    merged = factors(3, body_words=6_100)
+    issues = gate.check_pair(loaded(factors(12)), loaded(merged, item_words=40_000))
     checks = {(issue.side, issue.check) for issue in issues}
 
     assert checks == {
@@ -144,8 +144,8 @@ def test_quality_gate_accepts_clean_pair_and_reports_each_failed_check() -> None
 
 
 def test_quality_gate_flags_empty_or_overlong_headings() -> None:
-    items = factors(6)
-    items[2] = RiskFactor(order=3, heading="x" * 401, body="body text here")
+    items = factors(12)
+    items[2] = RiskFactor(order=3, heading="x" * 1_001, body="body text here")
     issues = TransitionQualityGate().check_snapshot(loaded(items), "prior")
     assert [(issue.check, issue.detail.endswith("3")) for issue in issues] == [("heading_length", True)]
 
@@ -159,9 +159,9 @@ def test_dry_run_builds_pairs_quarantines_and_reports_failed_filings(tmp_path) -
     ]})
     loader = FakeLoader(
         {
-            "f-2021": factors(8),
-            "f-2022": factors(8),
-            "f-2023": factors(20),  # +150 % factors: quarantined against 2022
+            "f-2021": factors(12),
+            "f-2022": factors(12),
+            "f-2023": factors(30),  # +150 % factors: quarantined against 2022
         },
         failing={"f-2024"},
     )
@@ -177,16 +177,20 @@ def test_dry_run_builds_pairs_quarantines_and_reports_failed_filings(tmp_path) -
     assert payload["dry_run"] is True and payload["uploaded_to_storage"] is False
     assert [pair["status"] for pair in payload["pairs"]] == ["accepted", "quarantined", "failed"]
     assert payload["pairs"][0]["pair_id"] == "EX_f-2021_f-2022"
-    assert payload["pairs"][0]["item_count"] == 8
+    assert payload["pairs"][0]["item_count"] == 12
     assert payload["pairs"][1]["issues"][0]["check"] == "max_factor_count_change"
     assert payload["pairs"][2]["issues"] == [{"side": "current", "check": "load", "detail": "no se pudo segmentar"}]
     summary = payload["summary"]
     assert summary["filings"] == 4 and summary["filings_failed"] == 1
-    assert summary["accepted_items"] == 8
+    assert summary["accepted_items"] == 12
     assert summary["by_split"]["validation"] == {
-        "pairs": 3, "accepted": 1, "quarantined": 1, "failed": 1, "accepted_items": 8,
+        "pairs": 3, "accepted": 1, "quarantined": 1, "failed": 1, "accepted_items": 12,
     }
     assert summary["quarantine_checks"] == {"max_factor_count_change": 1}
+    first = payload["companies"][0]["filings"][0]
+    # Per-filing metrics allow recalibrating thresholds without re-segmenting.
+    assert first["max_heading_chars"] == len("Our risk number 10 could harm the business.")
+    assert first["max_factor_words"] == 8 + 20
     failed = payload["companies"][0]["filings"][3]
     assert failed["status"] == "failed" and failed["error"].startswith("ValueError")
     # The SEC metadata reaches the loader for filings without inline XBRL.

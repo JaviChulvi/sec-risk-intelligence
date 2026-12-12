@@ -32,6 +32,8 @@ from src.features.transition_quality_gate import (
     QualityThresholds,
     TransitionQualityGate,
     factor_coverage,
+    longest_factor,
+    longest_heading_chars,
 )
 
 
@@ -160,10 +162,13 @@ class FilingRecord:
             "status": "loaded" if self.loaded else "failed",
         }
         if self.loaded:
+            longest = longest_factor(self.loaded)
             record |= {
                 "item_1a_word_count": self.loaded.item_1a_word_count,
                 "segmented_factor_count": len(self.loaded.snapshot.factors),
                 "factor_coverage": round(factor_coverage(self.loaded), 4),
+                "max_heading_chars": longest_heading_chars(self.loaded),
+                "max_factor_words": longest.word_count if longest else 0,
             }
         else:
             record["error"] = self.error
