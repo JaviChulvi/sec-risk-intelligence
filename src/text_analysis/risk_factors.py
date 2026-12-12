@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Iterable, Protocol
+from typing import Any, Iterable, Protocol
 
 from src.text_analysis.sentences import count_sentences
 
@@ -33,8 +33,19 @@ _WHITESPACE = re.compile(r"\s+")
 
 # ``font-weight:700`` (JPM, BAC) and ``font-weight:bold`` (older filers) both
 # mark headings; anything at 600+ is bold in practice.
-_BOLD_STYLE = re.compile(r"font-weight\s*:\s*(bold|[6-9]00)", re.IGNORECASE)
-_BOLD_TAGS = ("b", "strong")
+_FONT_WEIGHT = re.compile(r"font-weight\s*:\s*([a-z0-9]+)", re.IGNORECASE)
+_BOLD_WEIGHTS = frozenset({"bold", "bolder"})
+_BOLD_TAGS = frozenset({"b", "strong"})
+# A bold run never spans two of these: each renders as its own line of text.
+_BLOCK_TAGS = frozenset(
+    {
+        "address", "article", "blockquote", "body", "center", "dd", "div", "dl",
+        "dt", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "html",
+        "li", "ol", "p", "pre", "section", "table", "tbody", "td", "tfoot", "th",
+        "thead", "tr", "ul",
+    }
+)
+_INVISIBLE_TAGS = frozenset({"head", "script", "style", "title"})
 
 # A bold run this short with no terminal period is a category header, not a
 # risk factor (e.g. "Regulatory", "Business Operations").
@@ -80,6 +91,108 @@ class HeadingDetector(Protocol):
     def split_heading(self, line: str, next_line: str) -> tuple[str, str] | None: ...
 
 
+class BoldRunExtractor:
+    """Collect the text a browser would render bold, one run per contiguous stretch.
+
+    Boldness is decided per text node, as CSS does: the nearest ancestor that
+    declares ``font-weight`` wins, and ``<b>``/``<strong>`` count as bold when
+    no closer declaration overrides them. That covers ``<font>``, ``<div>`` and
+    ``<p>`` styles, styles inherited from a container, and containers whose
+    body switches back to ``font-weight:normal`` (MSFT 2017–2019, where only
+    the leading sentence of the paragraph is bold).
+
+    Consecutive bold text inside the same block element forms one run; a block
+    boundary, a ``<br>`` or any non-blank normal-weight text ends it.
+    """
+
+    def extract(self, html: str) -> list[str]:
+        from bs4 import BeautifulSoup
+        from bs4.element import NavigableString, PreformattedString, Tag
+
+        soup = BeautifulSoup(html, "lxml")
+        weights: dict[int, bool] = {}
+        runs: list[str] = []
+        pieces: list[str] = []
+        block: Tag | None = None
+
+        def close() -> None:
+            text = _WHITESPACE.sub(" ", "".join(pieces)).strip()
+            if text:
+                runs.append(text)
+            pieces.clear()
+
+        for node in soup.descendants:
+            if isinstance(node, Tag):
+                if node.name == "br" or node.name in _BLOCK_TAGS:
+                    close()
+                continue
+            # Comments, doctypes and processing instructions are never rendered.
+            if not isinstance(node, NavigableString) or isinstance(node, PreformattedString):
+                continue
+            parent = node.parent
+            if parent is None or self._is_invisible(parent):
+                continue
+            text = str(node)
+            node_block = self._block_of(parent)
+            if node_block is not block:
+                close()
+                block = node_block
+            if self._is_bold(parent, weights):
+                pieces.append(text)
+            elif text.strip():
+                close()
+            elif pieces:
+                pieces.append(text)
+        close()
+        return runs
+
+    @staticmethod
+    def _block_of(element: Any) -> Any:
+        while element is not None and element.name not in _BLOCK_TAGS:
+            element = element.parent
+        return element
+
+    @staticmethod
+    def _is_invisible(element: Any) -> bool:
+        while element is not None:
+            if element.name in _INVISIBLE_TAGS:
+                return True
+            element = element.parent
+        return False
+
+    @staticmethod
+    def _is_bold(element: Any, weights: dict[int, bool]) -> bool:
+        """Effective weight of ``element``, memoised by identity in ``weights``."""
+        chain = []
+        bold = False
+        while element is not None and element.name != "[document]":
+            known = weights.get(id(element))
+            if known is not None:
+                bold = known
+                break
+            chain.append(element)
+            declared = _declared_bold(element)
+            if declared is not None:
+                bold = declared
+                break
+            element = element.parent
+        # Every element visited before the deciding one inherits its weight.
+        for visited in chain:
+            weights[id(visited)] = bold
+        return bold
+
+
+def _declared_bold(element: Any) -> bool | None:
+    """``True``/``False`` if ``element`` itself sets the weight, else ``None``."""
+    declarations = _FONT_WEIGHT.findall(element.get("style") or "")
+    if declarations:
+        value = declarations[-1].lower()
+        return value in _BOLD_WEIGHTS or (value.isdigit() and int(value) >= 600)
+    if element.name in _BOLD_TAGS:
+        return True
+    return None
+
+
 class BoldHeadingDetector:
     """Headings recovered from the bold runs of the original filing HTML."""
 
@@ -95,17 +208,7 @@ class BoldHeadingDetector:
         lookup set, so there is no need to locate Item 1A here — the caller
         already holds the extracted section text.
         """
-        from bs4 import BeautifulSoup
-
-        soup = BeautifulSoup(html, "lxml")
-        runs = []
-        for element in soup.find_all(["span", "b", "strong"]):
-            style = element.get("style") or ""
-            if element.name in _BOLD_TAGS or _BOLD_STYLE.search(style):
-                text = element.get_text(" ", strip=True)
-                if text:
-                    runs.append(text)
-        return cls(runs)
+        return cls(BoldRunExtractor().extract(html))
 
     def is_heading(self, line: str, next_line: str) -> bool:
         if not self._is_bold(line) or _is_furniture(line):

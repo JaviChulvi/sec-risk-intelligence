@@ -1,5 +1,6 @@
 from src.text_analysis.risk_factors import (
     BoldHeadingDetector,
+    BoldRunExtractor,
     HeuristicHeadingDetector,
     RiskFactorSegmenter,
     normalize,
@@ -141,6 +142,71 @@ def test_bold_detector_from_html_reads_font_weight_and_tags() -> None:
     assert detector.is_category("Regulatory")
     assert detector.is_heading("Bold tag heading.", "X" * 400)
     assert not detector.is_heading("body text", "X" * 400)
+
+
+def test_bold_runs_read_font_div_and_p_styles() -> None:
+    html = (
+        '<div><font style="font-family:inherit;font-weight:bold">Font heading.</font></div>'
+        '<div style="font-weight:bold">Div heading.</div>'
+        '<p style="font-weight:600">Paragraph heading.</p>'
+        '<p style="font-weight:normal">Body paragraph.</p>'
+    )
+
+    runs = BoldRunExtractor().extract(html)
+
+    assert runs == ["Font heading.", "Div heading.", "Paragraph heading."]
+
+
+def test_bold_runs_inherit_weight_from_the_nearest_declaration() -> None:
+    html = (
+        '<div style="font-weight:bold"><font style="font-size:10pt">Inherited heading.</font></div>'
+        '<div style="font-weight:bold"><b style="font-weight:normal">Overridden tag.</b></div>'
+        '<div style="font-weight:normal"><span><b>Tag beats ancestor.</b></span></div>'
+    )
+
+    runs = BoldRunExtractor().extract(html)
+
+    assert runs == ["Inherited heading.", "Tag beats ancestor."]
+
+
+def test_bold_container_with_normal_body_yields_only_the_bold_lead() -> None:
+    heading = "Our increasing focus on services presents execution and competitive risks."
+    html = (
+        f'<p style="font-weight:bold">{heading}'
+        '<font style="font-weight:normal"> A growing part of our business involves '
+        + "cloud-based services. " * 40
+        + "</font></p>"
+    )
+
+    detector = BoldHeadingDetector.from_html(html)
+    factors = RiskFactorSegmenter(detector).segment(
+        heading + " A growing part of our business involves " + "cloud-based services. " * 40
+    )
+
+    assert BoldRunExtractor().extract(html) == [heading]
+    assert len(factors) == 1
+    assert factors[0].heading == heading
+    assert factors[0].body.startswith("A growing part of our business")
+
+
+def test_bold_runs_join_inline_pieces_and_split_at_blocks_and_breaks() -> None:
+    html = (
+        '<p><font style="font-weight:bold">Risks </font>'
+        '<font style="font-weight:700">Related to Our Business</font></p>'
+        '<p><b>First line</b><br><b>Second line</b></p>'
+        "<p><b>Before</b> plain <b>After</b></p>"
+        "<script>var x = '<b>no</b>';</script><!-- <b>comment</b> -->"
+    )
+
+    runs = BoldRunExtractor().extract(html)
+
+    assert runs == [
+        "Risks Related to Our Business",
+        "First line",
+        "Second line",
+        "Before",
+        "After",
+    ]
 
 
 def test_heuristic_detector_accepts_short_line_before_long_body() -> None:

@@ -2,6 +2,7 @@
 
 from src.text_analysis.risk_factors import (
     BoldHeadingDetector,
+    BoldRunExtractor,
     HeadingDetector,
     HeuristicHeadingDetector,
     RiskFactor,
@@ -15,6 +16,7 @@ from src.text_analysis.sentences import (
 
 __all__ = [
     "BoldHeadingDetector",
+    "BoldRunExtractor",
     "HeadingDetector",
     "HeuristicHeadingDetector",
     "RiskFactor",
