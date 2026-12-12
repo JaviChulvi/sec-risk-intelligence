@@ -78,6 +78,7 @@ _TITLE_CASE_MIN_SHARE = 0.8
 
 # A bold line printed this often in one Item 1A is a running page header.
 _RUNNING_HEADER_MIN_REPEATS = 3
+_PAGE_BREAK = re.compile(r"page", re.IGNORECASE)
 
 
 def normalize(text: str) -> str:
@@ -439,6 +440,9 @@ class RiskFactorSegmenter:
 
     def _is_page_header(self, line: str, repeats: int) -> bool:
         if self.company_name is not None and normalize(line) == self.company_name:
+            return True
+        # Older filings keep the SGML page-break marker as a "PAGE" line.
+        if _PAGE_BREAK.fullmatch(line):
             return True
         return (
             repeats >= _RUNNING_HEADER_MIN_REPEATS

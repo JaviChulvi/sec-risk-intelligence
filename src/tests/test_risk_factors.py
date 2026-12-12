@@ -103,6 +103,21 @@ def test_segmenter_removes_repeated_bold_running_header_inside_paragraphs() -> N
     )
 
 
+def test_segmenter_drops_page_break_marker_instead_of_closing_the_factor() -> None:
+    heading = "Challenges to our business model may reduce our revenues and operating margins."
+    next_heading = "Third parties may claim we infringe their intellectual property rights."
+    # "PAGE" is bold and short: before, it became a category and cut the factor.
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading, next_heading, "PAGE"]))
+
+    factors = segmenter.segment(
+        "\n".join([heading, "Our business model has been", "PAGE", "challenged.", next_heading, "Claims."])
+    )
+
+    assert [factor.heading for factor in factors] == [heading, next_heading]
+    assert factors[0].body == "Our business model has been\nchallenged."
+    assert factors[0].category is None
+
+
 def test_segmenter_keeps_bold_lines_repeated_fewer_than_three_times() -> None:
     heading = "We are highly dependent on the services of our Chief Executive Officer."
     segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading]))
