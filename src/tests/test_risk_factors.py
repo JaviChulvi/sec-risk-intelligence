@@ -103,6 +103,21 @@ def test_segmenter_removes_repeated_bold_running_header_inside_paragraphs() -> N
     )
 
 
+def test_segmenter_drops_page_break_marker_instead_of_closing_the_factor() -> None:
+    heading = "Challenges to our business model may reduce our revenues and operating margins."
+    next_heading = "Third parties may claim we infringe their intellectual property rights."
+    # "PAGE" is bold and short: before, it became a category and cut the factor.
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading, next_heading, "PAGE"]))
+
+    factors = segmenter.segment(
+        "\n".join([heading, "Our business model has been", "PAGE", "challenged.", next_heading, "Claims."])
+    )
+
+    assert [factor.heading for factor in factors] == [heading, next_heading]
+    assert factors[0].body == "Our business model has been\nchallenged."
+    assert factors[0].category is None
+
+
 def test_segmenter_keeps_bold_lines_repeated_fewer_than_three_times() -> None:
     heading = "We are highly dependent on the services of our Chief Executive Officer."
     segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading]))
@@ -215,6 +230,27 @@ def test_sentence_case_subheading_stays_in_the_body() -> None:
 
     assert len(factors) == 1
     assert subheading in factors[0].body
+
+
+def test_short_bold_sentence_opening_a_line_is_an_inline_heading() -> None:
+    previous = "Challenges to our business model may reduce our revenues and operating margins."
+    short = "We face intense competition."
+    detector = BoldHeadingDetector([previous, short, "as of December 31,"])
+    segmenter = RiskFactorSegmenter(detector)
+
+    factors = segmenter.segment(
+        "\n".join(
+            [
+                f"{previous} Our business model has been challenged.",
+                f"{short} We continue to experience intense competition.",
+                "as of December 31, 2024 we had many competitors.",
+            ]
+        )
+    )
+
+    assert [factor.heading for factor in factors] == [previous, short]
+    # A short bold phrase that is not a sentence does not open a factor.
+    assert factors[1].body.endswith("as of December 31, 2024 we had many competitors.")
 
 
 def test_bold_detector_ignores_page_furniture() -> None:

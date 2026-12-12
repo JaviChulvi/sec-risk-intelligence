@@ -56,7 +56,7 @@ Propuesta inicial de presupuesto, para discutir:
 
 | Lote | Diseño | Ítems aprox. | Doble anotación | Anotaciones |
 |---|---|---|---|---|
-| train-1 | Estratificado (incluye las 24 del piloto) | 300 | 20 % | 360 |
+| train-1 | Estratificado (incluye 23 de las 24 del piloto; ver 4.6) | 300 | 20 % | 360 |
 | validation-1 | 6 pares completos de AMZN | 150 | 20 % | 180 |
 | test-1 | 12 pares completos (6 META, 6 TSLA) | 300 | 100 % | 600 |
 | **Total** | | **750** | | **1.140** |
@@ -101,6 +101,7 @@ Un par que no las pasa queda en **cuarentena** con su informe y no se puede anot
 - `transition_id` se mantiene tal como está (`art-` más un hash de la empresa, los números de acceso, el alcance y el texto de los dos factores). Es determinista: volver a ingerir no duplica nada.
 - Cada ingesta queda marcada con `extraction_version`, un hash de la configuración del segmentador y del commit. Si cambia el segmentador, los factores cuyo texto cambie generan ítems nuevos. Los ítems antiguos y sus anotaciones nunca se borran: el par registra `superseded_by`.
 - Todas las escrituras son condicionales (`IfNoneMatch` al crear e `IfMatch` al actualizar), con el mismo mecanismo que hoy.
+- **El piloto de 24 es una foto fija.** Sus CSV (`risk-transition-calibration/v2/`) llevan el texto que vieron los anotadores, así que sus anotaciones siguen siendo válidas para ese texto aunque el segmentador mejore. Decisión del 12 de diciembre de 2026: al corregir los encabezados cortos que terminan en punto, el factor 12 de MSFT 2026 se divide en dos («We may be unable to develop and expand adequate infrastructure.» y «We may experience supply problems.»). Por eso la transición 13 del piloto (`art-31a98fb5480b18d05dc4`) no existe en el corpus con ese identificador. Las otras 23 sí, con el mismo `transition_id`.
 
 ### 4.7 Anclaje en la propuesta léxica: alineación a ciegas en test
 
@@ -138,7 +139,7 @@ transitions/
     quarantine/<pair_id>.json       pares que no pasan el control de calidad
   batches/<batch_id>/manifest.json  diseño muestral, semilla, modo, ítems y política de doble anotación
   annotations/<transition_id>/<reviewer>.json
-  legacy/                           CSV del piloto de 24, sin cambios
+  legacy/                           CSV del piloto de 24, sin cambios (foto fija, ver 4.6)
 ```
 
 Aquí `pair_id` es `<ticker>_<prior_accession>_<current_accession>`. Las anotaciones se identifican solo por `transition_id`, que no depende de la versión de extracción: una anotación sigue siendo válida mientras el texto de los dos factores no cambie.

@@ -62,6 +62,12 @@ _CATEGORY_MAX_CHARS = 40
 _RELATED_RISKS_CATEGORY = re.compile(r"^risks related to\b", re.IGNORECASE)
 _PAGE_NUMBER = re.compile(r"^\d{1,3}\.$")
 
+# A bold run that opens a longer line is its inline heading only if it is long
+# enough not to be a stray bold phrase ("as of December 31,", "Mark Zuckerberg"),
+# or a complete short sentence ("We face intense competition.", MSFT 2006-2011).
+_MIN_INLINE_HEADING_CHARS = 35
+_MIN_INLINE_SENTENCE_CHARS = 15
+
 # Some filers (AMZN) write every factor heading in title case and without a
 # terminal period, so length and punctuation cannot tell it from a category or
 # a subheading. Title case plus body text right below it can.
@@ -78,6 +84,7 @@ _TITLE_CASE_MIN_SHARE = 0.8
 
 # A bold line printed this often in one Item 1A is a running page header.
 _RUNNING_HEADER_MIN_REPEATS = 3
+_PAGE_BREAK = re.compile(r"page", re.IGNORECASE)
 
 
 def normalize(text: str) -> str:
@@ -258,7 +265,7 @@ class BoldHeadingDetector:
             return line, ""
         normalized = normalize(line)
         for prefix in self._prefixes:
-            if len(prefix) < 35 or not normalized.startswith(prefix):
+            if not _is_heading_prefix(prefix) or not normalized.startswith(prefix):
                 continue
             if len(normalized) == len(prefix) or normalized[len(prefix)].isalnum():
                 continue
@@ -440,12 +447,21 @@ class RiskFactorSegmenter:
     def _is_page_header(self, line: str, repeats: int) -> bool:
         if self.company_name is not None and normalize(line) == self.company_name:
             return True
+        # Older filings keep the SGML page-break marker as a "PAGE" line.
+        if _PAGE_BREAK.fullmatch(line):
+            return True
         return (
             repeats >= _RUNNING_HEADER_MIN_REPEATS
             and not _is_bullet(line)
             and len(_WORD.findall(line)) >= 2
             and (self.detector.is_heading(line, "") or self.detector.is_category(line))
         )
+
+
+def _is_heading_prefix(prefix: str) -> bool:
+    if len(prefix) >= _MIN_INLINE_HEADING_CHARS:
+        return True
+    return len(prefix) >= _MIN_INLINE_SENTENCE_CHARS and prefix.endswith(".")
 
 
 def _is_title_case(line: str) -> bool:
