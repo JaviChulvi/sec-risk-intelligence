@@ -38,6 +38,9 @@ class LocalAnnualFilingInput:
     filing_date: str
     accession_number: str | None = None
     report_date: str | None = None
+    # Filings before inline XBRL (about 2019) carry no dei tags: pass SEC metadata.
+    cik: str | None = None
+    company: str | None = None
 
 
 @dataclass(frozen=True)
@@ -123,9 +126,16 @@ class LocalAnnualRiskSnapshotLoader:
         form = _dei_value(soup, "dei:DocumentType") or "10-K"
         if form.upper() != "10-K":
             raise ValueError(f"Local filing must be a 10-K, got {form!r}")
-        company = _dei_value(soup, "dei:EntityRegistrantName") or ticker or "Unknown company"
-        cik = _dei_value(soup, "dei:EntityCentralIndexKey") or _cik_from_filename(
-            filing.html_path
+        company = (
+            _dei_value(soup, "dei:EntityRegistrantName")
+            or filing.company
+            or ticker
+            or "Unknown company"
+        )
+        cik = (
+            _dei_value(soup, "dei:EntityCentralIndexKey")
+            or filing.cik
+            or _cik_from_filename(filing.html_path)
         )
         if not cik:
             raise ValueError(
