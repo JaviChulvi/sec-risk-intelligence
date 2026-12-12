@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-12T17:27:34.495019+00:00",
+  "generated_at_utc": "2026-12-12T17:36:29.851769+00:00",
   "purpose": "annual_risk_transition_corpus_dry_run",
   "dry_run": true,
   "uploaded_to_storage": false,
-  "extraction_version": "38b92001d181",
+  "extraction_version": "b80af62d6785",
   "item_1a_required_from": "2005-12-01",
   "quality_thresholds": {
     "min_factors": 10,
@@ -20,13 +20,13 @@
     "pairs_accepted": 115,
     "pairs_quarantined": 0,
     "pairs_failed": 13,
-    "accepted_items": 3927,
+    "accepted_items": 3935,
     "accepted_items_by_automatic_category": {
-      "added": 203,
-      "editorial": 655,
-      "incremental": 1184,
-      "removed": 257,
-      "substantive": 483,
+      "added": 204,
+      "editorial": 657,
+      "incremental": 1188,
+      "removed": 259,
+      "substantive": 482,
       "unchanged": 676,
       "unclear": 469
     },
@@ -37,7 +37,7 @@
         "accepted": 67,
         "quarantined": 0,
         "failed": 13,
-        "accepted_items": 1959
+        "accepted_items": 1967
       },
       "validation": {
         "pairs": 20,
@@ -67,7 +67,7 @@
         "accepted": 20,
         "quarantined": 0,
         "failed": 0,
-        "accepted_items": 477
+        "accepted_items": 485
       },
       "GOOGL": {
         "pairs": 20,
@@ -396,7 +396,7 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 4138,
-          "segmented_factor_count": 21,
+          "segmented_factor_count": 23,
           "factor_coverage": 0.9976,
           "max_heading_chars": 181,
           "max_factor_words": 853
@@ -410,7 +410,7 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 3546,
-          "segmented_factor_count": 19,
+          "segmented_factor_count": 20,
           "factor_coverage": 0.9879,
           "max_heading_chars": 127,
           "max_factor_words": 747
@@ -424,10 +424,10 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 3581,
-          "segmented_factor_count": 20,
+          "segmented_factor_count": 21,
           "factor_coverage": 0.9874,
           "max_heading_chars": 127,
-          "max_factor_words": 595
+          "max_factor_words": 583
         },
         {
           "accession_number": "0001193125-09-158735",
@@ -438,10 +438,10 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 3850,
-          "segmented_factor_count": 19,
+          "segmented_factor_count": 20,
           "factor_coverage": 0.9883,
           "max_heading_chars": 127,
-          "max_factor_words": 622
+          "max_factor_words": 593
         },
         {
           "accession_number": "0001193125-10-171791",
@@ -452,7 +452,7 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 4245,
-          "segmented_factor_count": 20,
+          "segmented_factor_count": 21,
           "factor_coverage": 0.9903,
           "max_heading_chars": 137,
           "max_factor_words": 616
@@ -466,7 +466,7 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 4736,
-          "segmented_factor_count": 20,
+          "segmented_factor_count": 21,
           "factor_coverage": 0.9913,
           "max_heading_chars": 137,
           "max_factor_words": 610
@@ -676,7 +676,7 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 11715,
-          "segmented_factor_count": 25,
+          "segmented_factor_count": 26,
           "factor_coverage": 0.9917,
           "max_heading_chars": 274,
           "max_factor_words": 2255
@@ -2514,19 +2514,19 @@
       "current_accession_number": "0001193125-07-170817",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 21,
-      "current_factor_count": 19,
-      "item_count": 23,
+      "prior_factor_count": 23,
+      "current_factor_count": 20,
+      "item_count": 25,
       "automatic_counts": {
         "unchanged": 1,
-        "editorial": 4,
-        "incremental": 7,
-        "substantive": 1,
+        "editorial": 5,
+        "incremental": 8,
+        "substantive": 0,
         "unclear": 4,
         "added": 2,
-        "removed": 4
+        "removed": 5
       },
-      "mean_match_score": 0.9282
+      "mean_match_score": 0.9435
     },
     {
       "pair_id": "MSFT_0001193125-07-170817_0001193125-08-162768",
@@ -2538,19 +2538,19 @@
       "current_accession_number": "0001193125-08-162768",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 19,
-      "current_factor_count": 20,
-      "item_count": 20,
+      "prior_factor_count": 20,
+      "current_factor_count": 21,
+      "item_count": 21,
       "automatic_counts": {
         "unchanged": 3,
         "editorial": 8,
-        "incremental": 6,
+        "incremental": 7,
         "substantive": 1,
         "unclear": 1,
         "added": 1,
         "removed": 0
       },
-      "mean_match_score": 0.9759
+      "mean_match_score": 0.9753
     },
     {
       "pair_id": "MSFT_0001193125-08-162768_0001193125-09-158735",
@@ -2562,19 +2562,19 @@
       "current_accession_number": "0001193125-09-158735",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 20,
-      "current_factor_count": 19,
-      "item_count": 20,
+      "prior_factor_count": 21,
+      "current_factor_count": 20,
+      "item_count": 21,
       "automatic_counts": {
         "unchanged": 7,
         "editorial": 6,
-        "incremental": 2,
+        "incremental": 3,
         "substantive": 3,
         "unclear": 1,
         "added": 0,
         "removed": 1
       },
-      "mean_match_score": 0.9737
+      "mean_match_score": 0.9748
     },
     {
       "pair_id": "MSFT_0001193125-09-158735_0001193125-10-171791",
@@ -2586,19 +2586,19 @@
       "current_accession_number": "0001193125-10-171791",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 19,
-      "current_factor_count": 20,
-      "item_count": 20,
+      "prior_factor_count": 20,
+      "current_factor_count": 21,
+      "item_count": 21,
       "automatic_counts": {
         "unchanged": 4,
         "editorial": 4,
-        "incremental": 7,
+        "incremental": 8,
         "substantive": 4,
         "unclear": 0,
         "added": 1,
         "removed": 0
       },
-      "mean_match_score": 0.9735
+      "mean_match_score": 0.9732
     },
     {
       "pair_id": "MSFT_0001193125-10-171791_0001193125-11-200680",
@@ -2610,19 +2610,19 @@
       "current_accession_number": "0001193125-11-200680",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 20,
-      "current_factor_count": 20,
-      "item_count": 20,
+      "prior_factor_count": 21,
+      "current_factor_count": 21,
+      "item_count": 21,
       "automatic_counts": {
         "unchanged": 4,
-        "editorial": 4,
+        "editorial": 5,
         "incremental": 6,
         "substantive": 4,
         "unclear": 2,
         "added": 0,
         "removed": 0
       },
-      "mean_match_score": 0.9668
+      "mean_match_score": 0.9676
     },
     {
       "pair_id": "MSFT_0001193125-11-200680_0001193125-12-316848",
@@ -2634,9 +2634,9 @@
       "current_accession_number": "0001193125-12-316848",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 20,
+      "prior_factor_count": 21,
       "current_factor_count": 21,
-      "item_count": 21,
+      "item_count": 22,
       "automatic_counts": {
         "unchanged": 4,
         "editorial": 3,
@@ -2644,9 +2644,9 @@
         "substantive": 6,
         "unclear": 1,
         "added": 1,
-        "removed": 0
+        "removed": 1
       },
-      "mean_match_score": 0.9424
+      "mean_match_score": 0.9414
     },
     {
       "pair_id": "MSFT_0001193125-12-316848_0001193125-13-310206",
@@ -2971,15 +2971,15 @@
       "status": "accepted",
       "issues": [],
       "prior_factor_count": 23,
-      "current_factor_count": 25,
-      "item_count": 26,
+      "current_factor_count": 26,
+      "item_count": 27,
       "automatic_counts": {
         "unchanged": 2,
         "editorial": 7,
         "incremental": 6,
         "substantive": 5,
         "unclear": 2,
-        "added": 3,
+        "added": 4,
         "removed": 1
       },
       "mean_match_score": 0.9577
