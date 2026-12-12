@@ -46,6 +46,14 @@ _BLOCK_TAGS = frozenset(
     }
 )
 _INVISIBLE_TAGS = frozenset({"head", "script", "style", "title"})
+# lxml decodes ``&#146;`` and its neighbours as C1 control characters, while
+# edgar-crawler renders them as HTML5 does, through windows-1252 (``’``, ``“``,
+# ``—``). Without this, pre-2016 headings with an apostrophe never match.
+_WINDOWS_1252_CONTROLS = {
+    code: bytes([code]).decode("cp1252")
+    for code in range(0x80, 0xA0)
+    if code not in (0x81, 0x8D, 0x8F, 0x90, 0x9D)
+}
 
 # A bold run this short with no terminal period is a category header, not a
 # risk factor (e.g. "Regulatory", "Business Operations").
@@ -117,6 +125,7 @@ class BoldRunExtractor:
 
         def close() -> None:
             text = _WHITESPACE.sub(" ", "".join(pieces)).strip()
+            text = text.translate(_WINDOWS_1252_CONTROLS)
             if text:
                 runs.append(text)
             pieces.clear()

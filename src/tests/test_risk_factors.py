@@ -231,6 +231,14 @@ def test_bold_runs_join_inline_pieces_and_split_at_blocks_and_breaks() -> None:
     ]
 
 
+def test_bold_runs_decode_windows_1252_entities_like_html5() -> None:
+    html = "<p><b>The Company&#146;s stock price is subject to volatility.</b></p>"
+
+    detector = BoldHeadingDetector.from_html(html)
+
+    assert detector.is_heading("The Company\u2019s stock price is subject to volatility.", "X" * 400)
+
+
 def test_heuristic_detector_accepts_short_line_before_long_body() -> None:
     detector = HeuristicHeadingDetector()
 
