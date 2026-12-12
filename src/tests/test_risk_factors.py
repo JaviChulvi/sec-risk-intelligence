@@ -136,13 +136,64 @@ def test_segmenter_keeps_heading_repeated_at_start_of_body_in_the_same_factor() 
     assert factors[0].body == f"{heading} He also leads other companies."
 
 
+def test_title_case_heading_above_body_is_a_factor_not_a_category_or_subheading() -> None:
+    # AMZN: short title-case headings without a terminal period.
+    short = "We Face Intense Competition"
+    medium = "Our International Operations Expose Us to a Number of Risks"
+    risk_named = "We Have Foreign Exchange Risk"
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([short, medium, risk_named]))
+
+    factors = segmenter.segment(
+        "\n".join([short, "A" * 400, medium, "B" * 400, risk_named, "C" * 400])
+    )
+
+    assert [factor.heading for factor in factors] == [short, medium, risk_named]
+    assert [factor.category for factor in factors] == [None, None, None]
+
+
+def test_title_case_category_above_a_heading_stays_a_category() -> None:
+    category = "Legal and Regulatory Risks"
+    heading = "Government Regulation Is Evolving and Unfavorable Changes Could Harm Our Business"
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([category, heading]))
+
+    factors = segmenter.segment("\n".join([category, heading, "A" * 400]))
+
+    assert [(factor.category, factor.heading) for factor in factors] == [(category, heading)]
+
+
+def test_related_risks_category_followed_by_introduction_stays_a_category() -> None:
+    category = "Risks Related to Our Business and Industry"
+    heading = "We may be unable to increase production of our vehicles."
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([category, heading]))
+
+    factors = segmenter.segment(
+        "\n".join([category, "You should consider these risks carefully.", heading, "A" * 400])
+    )
+
+    assert [(factor.category, factor.heading) for factor in factors] == [(category, heading)]
+
+
+def test_sentence_case_subheading_stays_in_the_body() -> None:
+    heading = "We face intense competition across all markets for our products and services."
+    subheading = "Competition among platform-based ecosystems"
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading, subheading]))
+
+    factors = segmenter.segment("\n".join([heading, "A" * 400, subheading, "B" * 400]))
+
+    assert len(factors) == 1
+    assert subheading in factors[0].body
+
+
 def test_bold_detector_ignores_page_furniture() -> None:
-    detector = BoldHeadingDetector(["Part I", "Item 1A. Risk Factors", "Summary", "ITEM 1A."])
+    detector = BoldHeadingDetector(
+        ["Part I", "Item 1A. Risk Factors", "Summary", "ITEM 1A.", "Item 1A.Risk Factors"]
+    )
 
     assert not detector.is_heading("Part I", "X" * 400)
     assert not detector.is_heading("Item 1A. Risk Factors", "X" * 400)
     # Item number alone on its line, with the title on the next one.
     assert not detector.is_heading("ITEM 1A.", "RISK FACTORS")
+    assert not detector.is_heading("Item 1A.Risk Factors", "X" * 400)
     assert not detector.is_category("Summary")
 
 
