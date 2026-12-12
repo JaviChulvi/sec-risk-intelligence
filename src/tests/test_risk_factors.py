@@ -79,6 +79,39 @@ def test_segmenter_removes_company_page_header_without_splitting_body() -> None:
     assert factors[0].body == "We seek more effective\nmonetization than alternatives."
 
 
+def test_segmenter_removes_repeated_bold_running_header_inside_paragraphs() -> None:
+    header = "Alphabet Inc. and Google Inc."
+    first = "Our ongoing investment in new businesses is inherently risky."
+    second = "We are subject to increased regulatory scrutiny."
+    segmenter = RiskFactorSegmenter(
+        BoldHeadingDetector([header, first, second, "Summary"]), company_name="Alphabet Inc."
+    )
+
+    factors = segmenter.segment(
+        "\n".join(
+            [
+                first, "We invest in new businesses because", header, "they may grow.",
+                header, "More body text.", second, "Regulators review", header, "our products.",
+            ]
+        )
+    )
+
+    assert [factor.heading for factor in factors] == [first, second]
+    assert header not in factors[0].body and header not in factors[1].body
+    assert factors[0].body == (
+        "We invest in new businesses because\nthey may grow.\nMore body text."
+    )
+
+
+def test_segmenter_keeps_bold_lines_repeated_fewer_than_three_times() -> None:
+    heading = "We are highly dependent on the services of our Chief Executive Officer."
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading]))
+
+    factors = segmenter.segment("\n".join([heading, f"{heading} He leads other companies."]))
+
+    assert [factor.heading for factor in factors] == [heading]
+
+
 def test_segmenter_skips_bulleted_risk_summary_before_full_factors() -> None:
     category = "Risks Related to Our Industry and Markets"
     heading = "Competition could adversely impact our results."
