@@ -27,7 +27,7 @@ from typing import Any, Iterable, Protocol
 from src.text_analysis.sentences import count_sentences
 
 # Page furniture and section titles that are bold but carry no risk content.
-_FURNITURE = re.compile(r"^(part\s+[ivx]+|item\s+\d+[a-z]?\.?\s|summary$|other$)", re.IGNORECASE)
+_FURNITURE = re.compile(r"^(part\s+[ivx]+|item\s+\d+[a-z]?\.?(\s|$)|summary$|other$)", re.IGNORECASE)
 _BULLET_PREFIXES = ("•", "▪", "·", "-", "*", "•")
 _WHITESPACE = re.compile(r"\s+")
 
@@ -336,12 +336,7 @@ class RiskFactorSegmenter:
                 continue
             split = self.detector.split_heading(line, next_line)
             if split is not None:
-                if (
-                    heading is not None
-                    and not split[1]
-                    and len(split[0]) < 80
-                    and not split[0].endswith((".", "!", "?"))
-                ):
+                if heading is not None and self._stays_in_body(split, heading, body):
                     body.append(line)
                     continue
                 flush()
@@ -351,6 +346,21 @@ class RiskFactorSegmenter:
                 body.append(line)
         flush()
         return factors
+
+    @staticmethod
+    def _stays_in_body(split: tuple[str, str], heading: str, body: list[str]) -> bool:
+        """Whether a bold-looking line belongs to the current factor's body."""
+        split_heading, inline_body = split
+        # A short unpunctuated bold line on its own is a subheading of the body.
+        if (
+            not inline_body
+            and len(split_heading) < 80
+            and not split_heading.endswith((".", "!", "?"))
+        ):
+            return True
+        # Some filers repeat the heading as the first sentence of its body
+        # (META 2012-2014, TSLA 2021-2025): it is not a new factor.
+        return not body and normalize(split_heading) == normalize(heading)
 
     @staticmethod
     def _is_explicit_category(line: str) -> bool:

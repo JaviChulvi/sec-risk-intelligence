@@ -116,11 +116,33 @@ def test_segmenter_splits_inline_bold_heading_and_keeps_subhead_in_body() -> Non
     )
 
 
+def test_segmenter_keeps_heading_repeated_at_start_of_body_in_the_same_factor() -> None:
+    heading = "We are highly dependent on the services of our Chief Executive Officer."
+    following = "Our insurance strategy may not protect us from all business risks."
+    segmenter = RiskFactorSegmenter(BoldHeadingDetector([heading, following]))
+
+    factors = segmenter.segment(
+        "\n".join(
+            [
+                heading,
+                f"{heading} He also leads other companies.",
+                following,
+                "We self-insure some risks.",
+            ]
+        )
+    )
+
+    assert [factor.heading for factor in factors] == [heading, following]
+    assert factors[0].body == f"{heading} He also leads other companies."
+
+
 def test_bold_detector_ignores_page_furniture() -> None:
-    detector = BoldHeadingDetector(["Part I", "Item 1A. Risk Factors", "Summary"])
+    detector = BoldHeadingDetector(["Part I", "Item 1A. Risk Factors", "Summary", "ITEM 1A."])
 
     assert not detector.is_heading("Part I", "X" * 400)
     assert not detector.is_heading("Item 1A. Risk Factors", "X" * 400)
+    # Item number alone on its line, with the title on the next one.
+    assert not detector.is_heading("ITEM 1A.", "RISK FACTORS")
     assert not detector.is_category("Summary")
 
 
