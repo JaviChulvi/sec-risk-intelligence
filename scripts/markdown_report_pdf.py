@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle
@@ -229,10 +230,7 @@ class MarkdownReportPdf(RiskNewsAnnotationGuidePdf):
         ]
         columns = max(len(row) for row in rows)
         rows = [row + [""] * (columns - len(row)) for row in rows]
-        weights = [
-            min(max(len(row[column]) for row in rows), 60) + 6 for column in range(columns)
-        ]
-        widths = [CONTENT_WIDTH * weight / sum(weights) for weight in weights]
+        widths = self._column_widths(rows, columns)
         cells = [
             [
                 self._p(
@@ -244,6 +242,28 @@ class MarkdownReportPdf(RiskNewsAnnotationGuidePdf):
             for number, row in enumerate(rows)
         ]
         return self._table(cells, widths)
+
+    def _column_widths(self, rows: list[list[str]], columns: int) -> list[float]:
+        """Give every column room for its longest unbreakable word, then share the rest."""
+        size = self.styles["report_table_cell"].fontSize
+        padding = 12
+
+        def word_width(word: str) -> float:
+            font = "Courier" if word.startswith("`") or word.endswith("`") else "Helvetica-Bold"
+            return stringWidth(word.strip("`*(),;:."), font, size)
+
+        minimum = [
+            max((word_width(word) for row in rows for word in row[column].split()), default=0) + padding
+            for column in range(columns)
+        ]
+        # Very long identifiers may still wrap: no column claims more than 40 %, and
+        # the minimums shrink together if they would not fit on the page.
+        minimum = [min(low, CONTENT_WIDTH * 0.4) for low in minimum]
+        if sum(minimum) > CONTENT_WIDTH * 0.85:
+            minimum = [low * CONTENT_WIDTH * 0.85 / sum(minimum) for low in minimum]
+        weights = [min(max(len(row[column]) for row in rows), 60) + 6 for column in range(columns)]
+        spare = CONTENT_WIDTH - sum(minimum)
+        return [low + spare * weight / sum(weights) for low, weight in zip(minimum, weights)]
 
     # --- Page and build ----------------------------------------------------
 
