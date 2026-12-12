@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-12T16:59:29.693953+00:00",
+  "generated_at_utc": "2026-12-12T17:11:11.464167+00:00",
   "purpose": "annual_risk_transition_corpus_dry_run",
   "dry_run": true,
   "uploaded_to_storage": false,
-  "extraction_version": "26c8f35a6b24",
+  "extraction_version": "c262de57e015",
   "item_1a_required_from": "2005-12-01",
   "quality_thresholds": {
     "min_factors": 10,
@@ -20,15 +20,15 @@
     "pairs_accepted": 113,
     "pairs_quarantined": 2,
     "pairs_failed": 13,
-    "accepted_items": 3909,
+    "accepted_items": 3887,
     "accepted_items_by_automatic_category": {
-      "added": 213,
-      "editorial": 640,
-      "incremental": 1177,
-      "removed": 267,
-      "substantive": 483,
-      "unchanged": 662,
-      "unclear": 467
+      "added": 202,
+      "editorial": 642,
+      "incremental": 1178,
+      "removed": 256,
+      "substantive": 476,
+      "unchanged": 665,
+      "unclear": 468
     },
     "quarantine_checks": {
       "min_coverage": 2
@@ -39,7 +39,7 @@
         "accepted": 65,
         "quarantined": 2,
         "failed": 13,
-        "accepted_items": 1941
+        "accepted_items": 1919
       },
       "validation": {
         "pairs": 20,
@@ -76,7 +76,7 @@
         "accepted": 15,
         "quarantined": 0,
         "failed": 5,
-        "accepted_items": 542
+        "accepted_items": 520
       },
       "NVDA": {
         "pairs": 20,
@@ -834,8 +834,8 @@
           "was_cached": true,
           "status": "loaded",
           "item_1a_word_count": 9414,
-          "segmented_factor_count": 43,
-          "factor_coverage": 0.9932,
+          "segmented_factor_count": 32,
+          "factor_coverage": 0.9874,
           "max_heading_chars": 355,
           "max_factor_words": 629
         },
@@ -3215,18 +3215,18 @@
       "status": "accepted",
       "issues": [],
       "prior_factor_count": 29,
-      "current_factor_count": 43,
-      "item_count": 43,
+      "current_factor_count": 32,
+      "item_count": 32,
       "automatic_counts": {
         "unchanged": 0,
-        "editorial": 0,
+        "editorial": 1,
         "incremental": 1,
-        "substantive": 3,
+        "substantive": 2,
         "unclear": 25,
-        "added": 14,
+        "added": 3,
         "removed": 0
       },
-      "mean_match_score": 0.9494
+      "mean_match_score": 0.9786
     },
     {
       "pair_id": "GOOGL_0001652044-16-000012_0001652044-17-000008",
@@ -3238,19 +3238,19 @@
       "current_accession_number": "0001652044-17-000008",
       "status": "accepted",
       "issues": [],
-      "prior_factor_count": 43,
+      "prior_factor_count": 32,
       "current_factor_count": 32,
-      "item_count": 44,
+      "item_count": 33,
       "automatic_counts": {
-        "unchanged": 3,
-        "editorial": 6,
-        "incremental": 9,
-        "substantive": 10,
-        "unclear": 3,
+        "unchanged": 6,
+        "editorial": 7,
+        "incremental": 10,
+        "substantive": 4,
+        "unclear": 4,
         "added": 1,
-        "removed": 12
+        "removed": 1
       },
-      "mean_match_score": 0.9264
+      "mean_match_score": 0.9538
     },
     {
       "pair_id": "GOOGL_0001652044-17-000008_0001652044-18-000007",
