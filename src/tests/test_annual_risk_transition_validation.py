@@ -23,8 +23,8 @@ def inline_xbrl(*, year: int, company: str, cik: str, marker: str) -> str:
         <ix:nonNumeric name="dei:DocumentPeriodEndDate">December 31 , {year}</ix:nonNumeric>
         <ix:nonNumeric name="dei:EntityCentralIndexKey">{cik}</ix:nonNumeric>
         <ix:nonNumeric name="dei:EntityRegistrantName">{company}</ix:nonNumeric>
-        <strong>Operational</strong>
-        <strong>Cyber incidents may disrupt our services.</strong>
+        <p><strong>Operational</strong></p>
+        <p><strong>Cyber incidents may disrupt our services.</strong></p>
         <p>{marker}</p>
       </body>
     </html>
