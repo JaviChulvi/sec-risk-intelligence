@@ -4,6 +4,7 @@
     python3 cloud/admin.py --bucket NAME pull          # download cloud annotations into the repo
     python3 cloud/admin.py --bucket NAME users-init    # create missing accounts, print passwords once
     python3 cloud/admin.py --bucket NAME user-reset Hugo
+    python3 cloud/admin.py ingest --dry-run [--companies AAPL]   # local only, no bucket needed
 """
 from __future__ import annotations
 
@@ -76,13 +77,26 @@ def set_users(store: S3Store, reviewers: list[str], *, only_missing: bool) -> No
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--bucket", required=True)
+    parser.add_argument("--bucket", help="Required by every command except ingest --dry-run")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("seed")
     sub.add_parser("pull")
     sub.add_parser("users-init")
     sub.add_parser("user-reset").add_argument("reviewer", choices=REVIEWERS)
-    args = parser.parse_args()
+    sub.add_parser("ingest", help="Build all 10-K transitions and check segmentation (--dry-run)")
+    args, extra = parser.parse_known_args()
+    if extra and args.command != "ingest":
+        parser.error(f"Argumentos no reconocidos: {' '.join(extra)}")
+    if args.command == "ingest":
+        # Imported only here: the corpus builder needs pandas and the SEC crawler,
+        # which the deploy shell does not install. It refuses to run without
+        # --dry-run and never creates an S3 client.
+        from src.features.annual_risk_transition_corpus import main as corpus_main
+
+        corpus_main(extra)
+        sys.exit(0)
+    if not args.bucket:
+        parser.error("--bucket es obligatorio para este comando.")
     store = S3Store(args.bucket)
     if args.command == "seed":
         seed(store)

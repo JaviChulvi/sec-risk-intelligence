@@ -45,6 +45,19 @@ python3 cloud/admin.py --bucket NOMBRE seed              # sube muestras nuevas 
 python3 cloud/admin.py --bucket NOMBRE user-reset Hugo   # nueva contraseña
 ```
 
+### Ingesta de transiciones 10-K (en pruebas)
+
+```sh
+uv run python cloud/admin.py ingest --dry-run                    # las siete empresas
+uv run python cloud/admin.py ingest --dry-run --companies AAPL   # solo algunas
+```
+
+Inventaría los 10-K con *Item 1A* (ejercicios desde el 1 de diciembre de 2005),
+los descarga a `data/mag7_10k/` (ignorado por git), los segmenta, construye cada
+par de años consecutivos y aplica el control de calidad. Escribe el informe en
+`output/annual_risk_transitions/corpus/<extraction_version>/dry_run_report.json`.
+**No sube nada ni necesita credenciales de AWS**; sin `--dry-run` se niega a ejecutarse.
+
 `pull` deja los CSV en sus carpetas habituales (`news-calibration/annotations/` y
 `risk-transition-calibration/v2/`), de modo que los scripts de comparación y consenso
 del repositorio funcionan sin cambios y el resultado se versiona con un commit normal.

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
 
+from src.data_extraction.filing_cache import SecFilingCache
 from src.data_extraction.sec_filings import (
     FilingMetadata,
     SecCompanyClient,
@@ -44,6 +45,7 @@ class Mag7AnnualRiskTransitionPilotBuilder:
     ) -> None:
         self.client = client
         self.raw_dir = Path(raw_dir)
+        self.cache = SecFilingCache(client=client, root=self.raw_dir, min_interval_seconds=0)
         self.transition_dir = Path(transition_dir)
         self.loader = LocalAnnualRiskSnapshotLoader(work_dir=work_dir)
         self.transition_builder = AnnualRiskTransitionBuilder()
@@ -78,10 +80,8 @@ class Mag7AnnualRiskTransitionPilotBuilder:
             filings,
             key=lambda filing: (filing.filing_date, filing.accession_number),
         )
-        prior_path = self._filing_path(ticker, prior)
-        current_path = self._filing_path(ticker, current)
-        prior_was_cached = self._cache_document(prior, prior_path, refresh=refresh)
-        current_was_cached = self._cache_document(current, current_path, refresh=refresh)
+        prior_path, prior_was_cached = self.cache.ensure(ticker, prior, refresh=refresh)
+        current_path, current_was_cached = self.cache.ensure(ticker, current, refresh=refresh)
 
         prior_loaded = self.loader.load(
             LocalAnnualFilingInput(
@@ -193,24 +193,6 @@ class Mag7AnnualRiskTransitionPilotBuilder:
                 },
             )
         return filings
-
-    def _cache_document(
-        self, filing: FilingMetadata, path: Path, *, refresh: bool
-    ) -> bool:
-        if path.exists() and path.stat().st_size and not refresh:
-            return True
-        document = self.client.get_text(filing.document_url)
-        if not document.strip():
-            raise ValueError(f"SEC returned an empty filing: {filing.document_url}")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(path.suffix + ".part")
-        temporary.write_text(document, encoding="utf-8")
-        temporary.replace(path)
-        return False
-
-    def _filing_path(self, ticker: str, filing: FilingMetadata) -> Path:
-        suffix = Path(filing.primary_document).suffix or ".htm"
-        return self.raw_dir / ticker / filing.accession_number / f"original{suffix}"
 
     @staticmethod
     def _train_companies(path: Path) -> list[str]:
