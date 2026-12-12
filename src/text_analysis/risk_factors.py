@@ -21,6 +21,7 @@ Two detectors reconstruct it:
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Iterable, Protocol
 
@@ -74,6 +75,9 @@ _TITLE_CASE_MINOR_WORDS = frozenset(
 )
 _TITLE_CASE_MIN_WORDS = 4
 _TITLE_CASE_MIN_SHARE = 0.8
+
+# A bold line printed this often in one Item 1A is a running page header.
+_RUNNING_HEADER_MIN_REPEATS = 3
 
 
 def normalize(text: str) -> str:
@@ -415,17 +419,33 @@ class RiskFactorSegmenter:
         )
 
     def _remove_page_headers(self, lines: list[str]) -> list[str]:
-        if self.company_name is None:
-            return lines
+        """Drop running page headers, and the page numbers printed next to them.
+
+        A header is either the company name or a bold line repeated at least
+        ``_RUNNING_HEADER_MIN_REPEATS`` times: a factor heading never appears
+        more than twice (GOOGL 2015 prints "Alphabet Inc. and Google Inc." at
+        every page break, while its SEC name is "Alphabet Inc.").
+        """
+        repeats = Counter(normalize(line) for line in lines)
         remove: set[int] = set()
         for index, line in enumerate(lines):
-            if normalize(line) != self.company_name:
+            if not self._is_page_header(line, repeats[normalize(line)]):
                 continue
             remove.add(index)
             for neighbor in (index - 1, index + 1):
                 if 0 <= neighbor < len(lines) and _PAGE_NUMBER.fullmatch(lines[neighbor]):
                     remove.add(neighbor)
         return [line for index, line in enumerate(lines) if index not in remove]
+
+    def _is_page_header(self, line: str, repeats: int) -> bool:
+        if self.company_name is not None and normalize(line) == self.company_name:
+            return True
+        return (
+            repeats >= _RUNNING_HEADER_MIN_REPEATS
+            and not _is_bullet(line)
+            and len(_WORD.findall(line)) >= 2
+            and (self.detector.is_heading(line, "") or self.detector.is_category(line))
+        )
 
 
 def _is_title_case(line: str) -> bool:
