@@ -232,6 +232,27 @@ def test_sentence_case_subheading_stays_in_the_body() -> None:
     assert subheading in factors[0].body
 
 
+def test_short_bold_sentence_opening_a_line_is_an_inline_heading() -> None:
+    previous = "Challenges to our business model may reduce our revenues and operating margins."
+    short = "We face intense competition."
+    detector = BoldHeadingDetector([previous, short, "as of December 31,"])
+    segmenter = RiskFactorSegmenter(detector)
+
+    factors = segmenter.segment(
+        "\n".join(
+            [
+                f"{previous} Our business model has been challenged.",
+                f"{short} We continue to experience intense competition.",
+                "as of December 31, 2024 we had many competitors.",
+            ]
+        )
+    )
+
+    assert [factor.heading for factor in factors] == [previous, short]
+    # A short bold phrase that is not a sentence does not open a factor.
+    assert factors[1].body.endswith("as of December 31, 2024 we had many competitors.")
+
+
 def test_bold_detector_ignores_page_furniture() -> None:
     detector = BoldHeadingDetector(
         ["Part I", "Item 1A. Risk Factors", "Summary", "ITEM 1A.", "Item 1A.Risk Factors"]
