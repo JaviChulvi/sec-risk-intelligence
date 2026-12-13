@@ -1,14 +1,10 @@
 # Agent Instructions
 
-## Eval Expected Content
+## Shared Context
 
-When creating or revising expected eval content from an SEC `10-K` `Item 1A. Risk Factors` section, use the project skills as analysis guides:
+This repository keeps modular, teammate-shared context under `docs/context/` so agents load only what they need:
 
-- Use `$sec-risk-factor-identification` from `.codex/skills/sec-risk-factor-identification/` to produce explicit risk-factor heading content for `expected_result_by_llm.risk_factors` in `eval.json`.
-- Use `$sec-hidden-risk-identification` from `.codex/skills/sec-hidden-risk-identification/` to produce evidence-backed `expected_hidden_risks` candidates for hidden-risk fixtures.
-
-These skills are for reading the Risk Factors text and drafting fixture-ready expected content. Do not execute code, tests, eval runners, notebooks, or shell commands for this task unless the user explicitly asks for execution or validation.
-
-For hidden-risk expected content, analyze one annual `Item 1A` section at a time, use only evidence from that section, and mark new expected findings as `review_status: candidate`.
-
-Keep generated fixture content portable for teammates. Do not include personal absolute filesystem paths in committed files, notebooks, or documentation.
+- Start by reading `docs/context/INDEX.md`, then open **only** the relevant `docs/context/tracks/<track>.md` (and `docs/context/decisions.md` if needed). Do not load unrelated tracks.
+- To save context from a session or PR without Git conflicts, write a new file `docs/context/sessions/YYYY-MM-DD-<name>-<topic>.md` following `docs/context/sessions/README.md`.
+- When a PR changes a track's state, update its `docs/context/tracks/<track>.md` (keep it under ~60 lines) and remove obsolete session notes in the same PR.
+- Keep all committed files, notebooks, and documentation portable for teammates: relative repo paths only, no personal absolute filesystem paths, no secrets, and no raw licensed news text.
