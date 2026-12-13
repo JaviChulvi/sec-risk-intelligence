@@ -22,7 +22,7 @@ from reportlab.platypus import (
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_PATH = PROJECT_ROOT / "modelo_datos_tfm_10k.pdf"
+OUTPUT_PATH = PROJECT_ROOT / "docs" / "tfm" / "modelo_datos_tfm_10k.pdf"
 
 
 @dataclass(frozen=True)
