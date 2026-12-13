@@ -82,6 +82,9 @@ input[type=radio], input[type=checkbox] { accent-color: var(--accent); margin: 0
 .transition-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--muted); }
 .transition-meta strong { background: var(--accent); color: white; padding: 8px 12px; border-radius: 4px; font-size: 1.05rem; }
 .scope-badge { border: 1px solid var(--line); background: var(--wash); color: var(--ink); border-radius: 999px; padding: 5px 9px; font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.diff-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--ink); cursor: pointer; user-select: none; }
+.diff-del { background: #fde8e8; color: #9b1c1c; text-decoration: line-through; border-radius: 2px; padding: 0 1px; }
+.diff-ins { background: #def7ec; color: #03543f; text-decoration: none; border-radius: 2px; padding: 0 1px; }
 #transition-title { margin: 14px 0 18px; line-height: 1.35; overflow-wrap: anywhere; }
 #transition-title:focus { outline: none; }
 .factor-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
