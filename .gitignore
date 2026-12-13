@@ -77,3 +77,4 @@ data/processed/eodhd_mag7/
 
 # Archivos temporales locales
 /tmp/
+outputs/
