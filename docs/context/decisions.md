@@ -1,0 +1,20 @@
+# Decisiones cerradas del equipo
+
+Registro corto de decisiones ya tomadas. No revertir sin acuerdo del grupo.
+
+| Fecha / PR | Decisión | Referencia |
+|---|---|---|
+| 2026-11 / `#5`–`#6` | **EODHD** es la fuente principal de noticias (descartado FNSPID). | `reports/eodhd_pilot_report.md` |
+| 2026-11 | **Split fijo por empresa** (compartido en noticias y 10-K): `train` = AAPL, MSFT, GOOGL, NVDA; `validation` = AMZN; `test` = META, TSLA. Nunca afinar reglas, prompts ni umbrales mirando `test`. | `config/eodhd_dataset_split.json` |
+| 2026-11 | **Concentración de clientes** excluida provisionalmente del dataset principal de noticias (foco en `cybersecurity` y `critical_suppliers`); sigue válida en 10-K. | `reports/eodhd_customer_concentration_exclusion.md` |
+| 2026-12 / `#16` | El piloto de **24 transiciones v2** es una foto fija; sus CSV llevan el texto exacto anotado. | `cloud/docs/diseno_paso1_ingesta_transiciones.md` (§4.6) |
+| 2026-12 / `#18` | La app de calibración corre en **AWS Lambda + S3 versionado** (sin DynamoDB mientras <10.000 ítems). | `cloud/README.md` |
+| 2026-12 / `#21`, `#23` | El emparejador léxico y el clasificador heurístico son la **línea base**; los LLM/ML solo la sustituyen si mejoran en validación y se confirma en test. | `cloud/docs/diseno_paso1_ingesta_transiciones.md` (§1) |
+| 2026-12 / `#25`–`#28` | Los **12 10-K antiguos con encabezados en cursiva** (AAPL 2006–2013, GOOGL 2009–2012, solo `train`) quedan fuera por ahora para no introducir falsos encabezados. | `reports/arreglo_segmentador_negrita_2026-12-12.md` (§5.5) |
+| 2026-12 / `#28` | Al corregir encabezados cortos con punto final en MSFT, el factor 12 de MSFT 2026 se divide en dos; la transición 13 del piloto (`art-31a98fb5480b18d05dc4`) no existe con ese ID en el corpus nuevo (las otras 23 sí). | `cloud/docs/diseno_paso1_ingesta_transiciones.md` (§4.6) |
+
+## Pendientes de decisión en grupo
+
+- **Alineación a ciegas en test** (`blind_alignment` en test y posible 50/50 en validación para medir sesgo de anclaje): `cloud/docs/diseno_paso1_ingesta_transiciones.md` (§4.7).
+- **Presupuesto final de anotación** (propuesta inicial: 750 ítems / 1.140 anotaciones, ~20–30 h/persona + 3–7 h si hay alineación a ciegas).
+- **Ubicación de datasets congelados** (`datasets/transitions/vN/` en Git vs. solo S3; `datasets/` está en `.gitignore`).
