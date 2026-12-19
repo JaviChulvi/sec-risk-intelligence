@@ -1,6 +1,6 @@
 # Definición de pérdida de información entre 10-K consecutivos
 
-**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · No congelado**
+**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (punto A cerrado) · No congelado**
 
 ## 1. Propósito
 
@@ -14,7 +14,7 @@ La etiqueta es **documental**: se decide solo con el texto de los dos 10-K. No j
 
 La unidad de anotación es **cada factor de riesgo del año t-1**. La pregunta es siempre la misma: ¿conserva el 10-K del año *t* la información de este factor? Los factores nuevos del año *t* no se anotan para esta etiqueta, porque una adición no puede ser pérdida.
 
-**Ámbito de búsqueda en *t*:** todo el `Item 1A` (no solo el factor emparejado) y, para ejercicios 2023 y posteriores, el `Item 1C` de ciberseguridad. El resto del 10-K (MD&A, notas, `Legal Proceedings`) queda fuera; ver el punto abierto A en la sección 8.
+**Ámbito de búsqueda en *t*:** todo el `Item 1A` (no solo el factor emparejado) y, para ejercicios 2023 y posteriores, el `Item 1C` de ciberseguridad. El resto del 10-K (MD&A, notas, `Legal Proceedings`) queda fuera. **Decidido por el equipo el 19 de diciembre de 2026** (punto A de la sección 8).
 
 ## 3. Elementos informativos
 
@@ -81,7 +81,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 ## 8. Puntos abiertos para decidir en grupo
 
-**A. Ámbito de búsqueda.** ¿Basta con `Item 1A` + `Item 1C`, o hay que buscar en todo el 10-K? Recomendación: `1A` + `1C`. Buscar en todo el 10-K es inviable para anotar a mano y el TFM trata la divulgación de riesgos. Coste: un riesgo materializado que pasa a `Legal Proceedings` contará como pérdida en `1A`. Hay que decirlo en las limitaciones.
+**A. Ámbito de búsqueda. Cerrado (19/12/2026): `Item 1A` + `Item 1C`.** No se busca en el resto del 10-K: sería inviable anotar a mano y el TFM trata la divulgación de riesgos. Consecuencia que debe figurar en las limitaciones: un riesgo materializado que pasa a `Legal Proceedings`, o contenido trasladado al MD&A, cuenta como pérdida en `1A`.
 
 **B. Calificativos sin contenido de riesgo.** ¿Es pérdida quitar "diverse" o "sustainable"? Recomendación: no, salvo que el calificativo defina la exposición (por ejemplo, "renewable energy suppliers"). Así se evita que la etiqueta mida cambios de estilo corporativo.
 
@@ -91,7 +91,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 ## 9. Cómo cerrar la definición
 
-1. Discutir y cerrar los puntos A-D.
+1. Discutir y cerrar los puntos B-D (el A ya está cerrado).
 2. Construir un **conjunto de desarrollo de 20-30 factores de `train`** con más probabilidad de pérdida: factores `removed`, factores con contracción del cuerpo superior al 20 % y factores en los que desaparecen cifras o entidades nombradas. Añadir unos 10 factores sin cambios aparentes como control.
 3. Anotarlo los tres por separado con este borrador, medir el acuerdo en `loss_label` y discutir los desacuerdos.
 4. Ajustar la redacción **una sola vez**, congelar como v1 (fecha y commit) y excluir esos factores de la evaluación.
