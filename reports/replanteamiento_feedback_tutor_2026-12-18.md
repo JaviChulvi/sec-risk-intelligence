@@ -53,6 +53,8 @@ El LLM actúa como **filtro de candidatos**, no como etiqueta que se confirma.
 
 ## 5. Noticias: congelar y pasar a anexo
 
+**Decidido por el grupo el 19/12/2026.**
+
 Con 7 empresas y 2 familias de riesgo hay muy pocos episodios para cualquier contraste estadístico entre alertas documentales y noticias posteriores, y construir esas etiquetas no es trivial. El trabajo realizado (comparativa EODHD/FNSPID, calibración de 40 noticias con 77,5 % de acuerdo, filtro léxico) se documenta como anexo o trabajo futuro y no se invierte más esfuerzo en él. Tampoco se usarán casos ilustrativos elegidos a mano, para no introducir el sesgo que el tutor señala.
 
 ## Orden propuesto
