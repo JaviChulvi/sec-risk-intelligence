@@ -15,7 +15,7 @@ Fecha: 2026-12-19 | Autor: Higinio | Rama/PR: `feat/perdida-informacion-definici
 - El piloto de 24 no sirve para afinar la definición: casi todo son adiciones (2-3 candidatos de pérdida).
 - Los estratos por fila no se guardan (anotación a ciegas); se recuperan re-ejecutando con la misma semilla.
 - Hay 4 factores de COVID en el conjunto; vigilar si sesgan la discusión.
-- Puntos A-D del borrador aprobados por el grupo y registrados en `docs/context/decisions.md`. Split por empresa reabierto (registrado en `decisions.md`); falta diseñar el nuevo. Noticias aparcadas (anexo o trabajo futuro), registrado en `decisions.md` y en el track de noticias.
+- Puntos A-D del borrador aprobados por el grupo y registrados en `docs/context/decisions.md`. Split por empresa reabierto (registrado en `decisions.md`); AAPL, MSFT, GOOGL y NVDA siguen en `train`; falta asignar el resto. Noticias aparcadas (anexo o trabajo futuro), registrado en `decisions.md` y en el track de noticias.
 
 ## Siguiente paso
 1. Puntos A-D cerrados: A (ámbito `Item 1A` + `Item 1C`), B (calificativos sin contenido de riesgo no son pérdida, salvo los que delimitan la exposición), C (atenuar la modalidad no es pérdida; perder un hecho ocurrido sí) y D (sin escala de importancia).
