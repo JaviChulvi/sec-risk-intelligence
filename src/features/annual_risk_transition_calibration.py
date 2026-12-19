@@ -87,6 +87,9 @@ class AnnualRiskTransitionCalibrationSampler:
     """Select a category-diverse sample without exposing machine labels to reviewers."""
 
     ALGORITHM_VERSION = "category_company_balanced_seeded_v1"
+    # Subclasses with another annotation schema override these two attributes.
+    annotation_fields: tuple[str, ...] = ANNOTATION_FIELDS
+    editable_fields: tuple[str, ...] = ANNOTATION_EDITABLE_FIELDS
 
     def __init__(
         self,
@@ -514,16 +517,16 @@ class AnnualRiskTransitionCalibrationSampler:
     def _file_sha256(path: Path) -> str:
         return file_sha256(path)
 
-    @staticmethod
-    def _write_csv(path: Path, rows: Iterable[dict[str, object]]) -> None:
-        write_csv(path, list(ANNOTATION_FIELDS), rows)
+    @classmethod
+    def _write_csv(cls, path: Path, rows: Iterable[dict[str, object]]) -> None:
+        write_csv(path, list(cls.annotation_fields), rows)
 
     @staticmethod
     def _write_json(path: Path, payload: dict[str, object]) -> None:
         write_json(path, payload)
 
-    @staticmethod
-    def _protect_output(path: Path, *, expected_reviewer: str) -> None:
+    @classmethod
+    def _protect_output(cls, path: Path, *, expected_reviewer: str) -> None:
         if not path.exists():
             return
         with path.open(newline="", encoding="utf-8") as stream:
@@ -534,7 +537,7 @@ class AnnualRiskTransitionCalibrationSampler:
                 raise FileExistsError(f"Refusing to overwrite annotated file: {path}")
             if any(
                 str(row.get(field, "")).strip()
-                for field in ANNOTATION_EDITABLE_FIELDS
+                for field in cls.editable_fields
                 if field not in {"review_status", "reviewer"}
             ):
                 raise FileExistsError(f"Refusing to overwrite annotated file: {path}")
