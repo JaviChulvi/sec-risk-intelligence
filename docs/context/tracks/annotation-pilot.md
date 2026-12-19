@@ -1,6 +1,11 @@
 # Track: Piloto de Anotación 10-K y Guía v2
 
-Actualizado: 2026-12-13 | Último PR: `#22` (`25a9150`)
+Actualizado: 2026-12-19 | Último PR: `#22` (`25a9150`)
+
+## Propuesta en discusión (feedback del tutor, 2026-12-19)
+- Etiqueta principal propuesta: **pérdida de información** (borrador v0, no congelado): `reports/definicion_perdida_informacion_borrador_2026-12-18.md`.
+- Conjunto de desarrollo de 30 factores `train` para afinarla: `risk-transition-calibration/information-loss-dev-v0/` (generador: `src/features/information_loss_dev_set.py`).
+- Pendiente de acuerdo del grupo; si se aprueba, la adjudicación de tipos de cambio de abajo pasa a segundo plano. Contexto: `docs/context/sessions/2026-12-19-higinio-perdida-informacion.md`.
 
 ## Estado actual (bloqueante principal)
 Muestra piloto v2 de **24 transiciones** (solo `train`: AAPL, MSFT, GOOGL, NVDA) en `risk-transition-calibration/v2/`:

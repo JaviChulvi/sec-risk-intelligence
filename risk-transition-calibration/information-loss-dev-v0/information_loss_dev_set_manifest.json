@@ -1,0 +1,273 @@
+{
+  "created_at_utc": "2026-12-18T07:55:50.912146+00:00",
+  "purpose": "information_loss_definition_development",
+  "definition_draft": "reports/definicion_perdida_informacion_borrador_2026-12-18.md",
+  "algorithm": "information_loss_enriched_seeded_v0",
+  "seed": "information-loss-definition-dev-v0",
+  "extraction_version": "b80af62d6785",
+  "sample_size": 30,
+  "blind_annotation": {
+    "automatic_change_type_in_annotation_csv": false,
+    "selection_stratum_in_annotation_csv": false,
+    "automatic_similarity_scores_in_annotation_csv": false,
+    "news_evidence_allowed": false
+  },
+  "split_policy": {
+    "included_splits": [
+      "train"
+    ],
+    "excluded_from_final_evaluation": true
+  },
+  "selection_design": {
+    "unit": "prior-year (t-1) risk factor",
+    "pairs": "accepted train pairs with prior fiscal year ending on or after 2019-01-01",
+    "pilot_24_prior_factors_excluded": 21,
+    "target_by_stratum": {
+      "removed_factor": 7,
+      "occurred_fact_dropped": 4,
+      "body_contraction": 6,
+      "specifics_dropped": 5,
+      "control_unchanged": 8
+    },
+    "stratum_rules": {
+      "removed_factor": "prior factor without lexical counterpart",
+      "occurred_fact_dropped": "classifier signal experiential_language_removed",
+      "body_contraction": "relative word-count delta <= -0.2",
+      "specifics_dropped": ">= 3 figures or capitalised words of t-1 absent from the matched t factor",
+      "control_unchanged": "automatic change type unchanged or editorial"
+    },
+    "balancing": "within each stratum, prefer the least represented company and pair, then a seeded SHA-256 rank",
+    "final_order": "seeded SHA-256 rank independent of stratum"
+  },
+  "counts": {
+    "candidates_by_stratum": {
+      "body_contraction": 39,
+      "control_unchanged": 206,
+      "occurred_fact_dropped": 13,
+      "removed_factor": 26,
+      "specifics_dropped": 60
+    },
+    "by_selection_stratum": {
+      "body_contraction": 6,
+      "control_unchanged": 8,
+      "occurred_fact_dropped": 4,
+      "removed_factor": 7,
+      "specifics_dropped": 5
+    },
+    "by_company": {
+      "AAPL": 8,
+      "GOOGL": 7,
+      "MSFT": 8,
+      "NVDA": 7
+    },
+    "by_comparison_scope": {
+      "both_years": 23,
+      "prior_only": 7
+    },
+    "distinct_pairs": 27
+  },
+  "artifacts": {
+    "base": {
+      "path": "risk-transition-calibration/information-loss-dev-v0/information_loss_dev_set.csv",
+      "sha256": "e594e050668607cf32f6bdcc79ed9edeafdc5e93005869206afbd99eea7c0336"
+    },
+    "annotators": {
+      "higinio": {
+        "reviewer": "Higinio",
+        "path": "risk-transition-calibration/information-loss-dev-v0/information_loss_dev_set_higinio.csv",
+        "sha256": "d1fb537ff0196a087d90148e272654b26292c97124e9e2ceab4c915ad9bdb147"
+      },
+      "hugo": {
+        "reviewer": "Hugo",
+        "path": "risk-transition-calibration/information-loss-dev-v0/information_loss_dev_set_hugo.csv",
+        "sha256": "ef86db2e297a73a9bcc4f88d3dff0c64a04ede64f96f058847ce9f177e8314c8"
+      },
+      "javi": {
+        "reviewer": "Javi",
+        "path": "risk-transition-calibration/information-loss-dev-v0/information_loss_dev_set_javi.csv",
+        "sha256": "a51aa2dbf6e62ccb5d5da6c7fa35574fb7623a4454673a5541be2f4e88b5f64e"
+      }
+    },
+    "current_item_1a_files": [
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2019_2020.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2020_2021.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2021_2022.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2022_2023.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2023_2024.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2024_2025.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/AAPL_2025_2026.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2019_2020.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2020_2021.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2021_2022.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2022_2023.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2023_2024.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/GOOGL_2024_2025.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2019_2020.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2020_2021.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2021_2022.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2022_2023.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2023_2024.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2024_2025.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/MSFT_2025_2026.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2019_2020.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2020_2021.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2021_2022.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2022_2023.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2023_2024.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2024_2025.md",
+      "risk-transition-calibration/information-loss-dev-v0/current_item_1a/NVDA_2025_2026.md"
+    ]
+  },
+  "rows": [
+    {
+      "review_order": 1,
+      "transition_id": "art-5ff8f29a7914e54780c0",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 2,
+      "transition_id": "art-b83d180f3bed29259b34",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 3,
+      "transition_id": "art-d0777053a01b2ddb2710",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 4,
+      "transition_id": "art-d8604115e39cecd8d811",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 5,
+      "transition_id": "art-3ba8e4e052d5b4a38e58",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 6,
+      "transition_id": "art-a1400ae09d0107167ff6",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 7,
+      "transition_id": "art-ce57ea0f98cce92d9120",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 8,
+      "transition_id": "art-0e44108b3be4ba6839cd",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 9,
+      "transition_id": "art-b6345d8113a069190939",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 10,
+      "transition_id": "art-64aa471d650a3c6bb735",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 11,
+      "transition_id": "art-e1266b24641ecf2c51e2",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 12,
+      "transition_id": "art-839a5fe7a8333de312e1",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 13,
+      "transition_id": "art-ecf715bf4c22e599a969",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 14,
+      "transition_id": "art-b7bf4e7e89185b19d5d8",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 15,
+      "transition_id": "art-d0dc79fe1d4485f069d3",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 16,
+      "transition_id": "art-22d0af2f32748d4ffeb4",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 17,
+      "transition_id": "art-f9c79b92db85f41122ef",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 18,
+      "transition_id": "art-160fa8a1b9938ee104e1",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 19,
+      "transition_id": "art-e70b3f3c2e385c58791e",
+      "company": "GOOGL"
+    },
+    {
+      "review_order": 20,
+      "transition_id": "art-47160fd3f7b98692d57d",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 21,
+      "transition_id": "art-95441a0f8fb23efa72d8",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 22,
+      "transition_id": "art-1065c97231b141d3c50c",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 23,
+      "transition_id": "art-74fcf544770fecf233ea",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 24,
+      "transition_id": "art-2a1acacf22f50ca1b7be",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 25,
+      "transition_id": "art-12f527f9a4e4c160b7b0",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 26,
+      "transition_id": "art-e156f78c813a80d81d41",
+      "company": "MSFT"
+    },
+    {
+      "review_order": 27,
+      "transition_id": "art-a0370d5a78f79b92701b",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 28,
+      "transition_id": "art-8aa5b6884e8e96cc7d39",
+      "company": "NVDA"
+    },
+    {
+      "review_order": 29,
+      "transition_id": "art-78f06c159e472fef211c",
+      "company": "AAPL"
+    },
+    {
+      "review_order": 30,
+      "transition_id": "art-02aa227a86ce9ac188d5",
+      "company": "GOOGL"
+    }
+  ]
+}
