@@ -15,6 +15,7 @@ Registro corto de decisiones ya tomadas. No revertir sin acuerdo del grupo.
 | 2026-12-19 / `#32` | **Pérdida de información:** el ámbito de búsqueda en el año *t* es `Item 1A` + `Item 1C` (desde 2023). Lo que pase a otras secciones del 10-K cuenta como pérdida y se declara como limitación. | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§2, §8) |
 | 2026-12-19 / `#32` | **Pérdida de información:** quitar calificativos sin contenido de riesgo ("diverse", "sustainable") **no es pérdida**. Excepción: si el calificativo delimita la exposición ("renewable energy suppliers"), se evalúa como elemento de exposición. | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§3, §8) |
 | 2026-12-19 / `#32` | **Pérdida de información:** atenuar la modalidad ("will" a "may") sin perder ningún hecho **no es pérdida**. Pasar de "we have experienced" a "we may experience" sí lo es (`occurred_fact`). | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§3, §8) |
+| 2026-12-19 / `#32` | **Pérdida de información:** **sin escala de importancia** en v1; la etiqueta es `none` / `partial` / `total` con sus tipos. | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§4, §8) |
 
 ## Pendientes de decisión en grupo
 

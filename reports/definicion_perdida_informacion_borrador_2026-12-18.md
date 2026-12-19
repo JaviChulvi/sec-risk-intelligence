@@ -1,6 +1,6 @@
 # Definición de pérdida de información entre 10-K consecutivos
 
-**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (puntos A, B y C cerrados) · No congelado**
+**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (puntos A-D cerrados) · No congelado**
 
 ## 1. Propósito
 
@@ -87,11 +87,11 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 **C. Atenuación de la modalidad. Cerrado (19/12/2026): no es pérdida.** Pasar de "will" a "may" (u otra atenuación de certeza) sin perder ningún hecho no se anota como pérdida; se comenta en `notes`. **No confundir con la pérdida de un hecho ocurrido:** pasar de "we have experienced" a "we may experience" sí es pérdida (`occurred_fact`), porque desaparece un elemento informativo de la sección 3, no solo la modalidad.
 
-**D. Materialidad.** ¿Hace falta una escala de importancia de la pérdida? Recomendación: no en v1. La lista cerrada de tipos de elemento ya actúa como umbral y una escala subjetiva bajaría el acuerdo entre anotadores, como pasó con `incremental` y `substantive`.
+**D. Materialidad. Cerrado (19/12/2026): no hay escala de importancia.** La etiqueta se queda en `none`, `partial` y `total` con sus tipos. La lista cerrada de tipos de elemento ya actúa como umbral y una escala subjetiva bajaría el acuerdo entre anotadores, como pasó con `incremental` y `substantive`.
 
 ## 9. Cómo cerrar la definición
 
-1. Discutir y cerrar el punto D (A, B y C ya están cerrados).
+1. Puntos A-D de la sección 8 cerrados el 19/12/2026.
 2. Construir un **conjunto de desarrollo de 20-30 factores de `train`** con más probabilidad de pérdida: factores `removed`, factores con contracción del cuerpo superior al 20 % y factores en los que desaparecen cifras o entidades nombradas. Añadir unos 10 factores sin cambios aparentes como control.
 3. Anotarlo los tres por separado con este borrador, medir el acuerdo en `loss_label` y discutir los desacuerdos.
 4. Ajustar la redacción **una sola vez**, congelar como v1 (fecha y commit) y excluir esos factores de la evaluación.
