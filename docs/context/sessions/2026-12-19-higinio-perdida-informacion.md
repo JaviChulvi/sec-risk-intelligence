@@ -15,10 +15,10 @@ Fecha: 2026-12-19 | Autor: Higinio | Rama/PR: `feat/perdida-informacion-definici
 - El piloto de 24 no sirve para afinar la definición: casi todo son adiciones (2-3 candidatos de pérdida).
 - Los estratos por fila no se guardan (anotación a ciegas); se recuperan re-ejecutando con la misma semilla.
 - Hay 4 factores de COVID en el conjunto; vigilar si sesgan la discusión.
-- Nada de esto cambia `docs/context/decisions.md` hasta que el grupo lo apruebe (split, noticias, ámbito 1A+1C).
+- Ámbito de búsqueda `Item 1A` + `Item 1C` aprobado por el grupo y registrado en `docs/context/decisions.md`. Split y noticias siguen pendientes.
 
 ## Siguiente paso
-1. Cerrar en grupo los puntos A-D del borrador (sección 8).
+1. Cerrar en grupo los puntos B-D del borrador (sección 8). El A (ámbito `Item 1A` + `Item 1C`) ya está decidido.
 2. Anotar los tres el conjunto de desarrollo por separado; medir acuerdo en `loss_label`.
 3. Ajustar una vez y congelar la definición v1.
 
