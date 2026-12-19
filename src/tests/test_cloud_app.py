@@ -68,6 +68,9 @@ def test_pages_and_samples_after_login(app):
     assert page["statusCode"] == 200 and "Cerrar sesión" in page["text"]
     assert "position:fixed" not in page["text"]  # the bar must never cover page controls
     assert call(app, "GET", "/calibration-core.js", cookies=cookies)["statusCode"] == 200
+    # transitions.js imports these shared modules; a missing route breaks the hosted view.
+    for module in ("/factor-cards.js", "/review-page.js"):
+        assert call(app, "GET", module, cookies=cookies)["statusCode"] == 200
     news = json.loads(call(app, "GET", "/api/samples", cookies=cookies)["text"])
     assert news == {"samples": [NEWS], "reviewers": ["Hugo"]}
     transitions = json.loads(call(app, "GET", "/api/transitions/samples", cookies=cookies)["text"])

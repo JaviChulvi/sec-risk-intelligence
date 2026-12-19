@@ -85,8 +85,8 @@ input[type=radio], input[type=checkbox] { accent-color: var(--accent); margin: 0
 .diff-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--ink); cursor: pointer; user-select: none; }
 .diff-del { background: #fde8e8; color: #9b1c1c; text-decoration: line-through; border-radius: 2px; padding: 0 1px; }
 .diff-ins { background: #def7ec; color: #03543f; text-decoration: none; border-radius: 2px; padding: 0 1px; }
-#transition-title { margin: 14px 0 18px; line-height: 1.35; overflow-wrap: anywhere; }
-#transition-title:focus { outline: none; }
+#transition-title, #loss-title { margin: 14px 0 18px; line-height: 1.35; overflow-wrap: anywhere; }
+#transition-title:focus, #loss-title:focus { outline: none; }
 .factor-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .factor-card { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: white; padding: 16px; }
 .factor-card-header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
@@ -103,6 +103,21 @@ input[type=radio], input[type=checkbox] { accent-color: var(--accent); margin: 0
 .factor-index-grid li { margin-bottom: 7px; line-height: 1.35; }
 .transition-form { position: sticky; top: 16px; border-left: 1px solid var(--line); padding-left: 28px; }
 .transition-form #scope-help { margin: 6px 0 12px; }
+#loss-title { margin-bottom: 6px; }
+.scope-help { margin: 0 0 14px; }
+.item-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.item-search input[type=text] { flex: 1 1 260px; width: auto; margin: 0; }
+.item-1a { max-height: 62vh; overflow: auto; margin-top: 10px; padding-right: 8px; line-height: 1.6; }
+.item-1a h3 { font-size: 1rem; margin: 18px 0 6px; }
+.item-1a h4 { font-size: .95rem; margin: 16px 0 4px; overflow-wrap: anywhere; }
+.item-1a p { margin: 0 0 8px; }
+.item-1a .factor-category { margin: 0 0 4px; }
+mark { background: #fff1a8; color: inherit; border-radius: 2px; }
+mark.current-match { background: #f2b84b; outline: 2px solid #bd6d32; }
+#loss-types label { display: block; padding: 5px 0; line-height: 1.4; }
+.rules { margin-top: 16px; font-size: .9rem; }
+.rules ul { margin: 6px 0 0; padding-left: 20px; }
+.rules li { margin-bottom: 6px; line-height: 1.45; }
 @media (max-width: 950px) {
   .heading { flex-direction: column; gap: 5px; }
   .review-grid { grid-template-columns: minmax(0,1fr) minmax(320px,1fr); gap: 20px; }

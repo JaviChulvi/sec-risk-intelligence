@@ -78,6 +78,9 @@ STATIC = {
     "/transitions": "transitions.html",
     "/transitions.html": "transitions.html",
     "/transitions.js": "transitions.js",
+    # Modules imported by transitions.js (shared with the local information-loss view).
+    "/factor-cards.js": "factor-cards.js",
+    "/review-page.js": "review-page.js",
     "/style.css": "style.css",
 }
 MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
