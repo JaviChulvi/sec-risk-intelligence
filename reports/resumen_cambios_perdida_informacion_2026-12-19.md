@@ -26,9 +26,9 @@ Documento: `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (PDF 
 - **No es pérdida:** reubicación, división, fusión sin pérdida, actualización temporal y reestructuración por la reforma de la SEC de 2020 o el `Item 1C`. **Sí lo es** que un riesgo deje de mencionarse porque ya no aplica: la etiqueta es documental.
 - **Comprobado en el piloto:** lo eliminado en MSFT `#3` y `#23` y AAPL `#18` sigue en otro factor o reescrito (no es pérdida). La frase de NVIDIA `#4` sobre el peso de Taiwán y China en los ingresos no aparece en 2026: mejor candidato a pérdida parcial.
 
-> **Decidido en grupo** A) ámbito de búsqueda: `Item 1A` + `Item 1C` (19/12/2026). Lo que pasa a otras secciones del 10-K cuenta como pérdida y se recoge en las limitaciones.
+> **Decidido en grupo** A) ámbito de búsqueda: `Item 1A` + `Item 1C` (19/12/2026). Lo que pasa a otras secciones del 10-K cuenta como pérdida y se recoge en las limitaciones. B) quitar calificativos sin contenido de riesgo ("diverse", "sustainable") no es pérdida (19/12/2026).
 
->! **Pendiente de decidir en grupo** B) si quitar calificativos como "diverse" es pérdida; C) si pasar de "will" a "may" es pérdida; D) si hace falta escala de importancia. El borrador incluye una recomendación para cada uno.
+>! **Pendiente de decidir en grupo** C) si pasar de "will" a "may" es pérdida; D) si hace falta escala de importancia. El borrador incluye una recomendación para cada uno.
 
 ## 3. Conjunto de desarrollo para afinar la definición
 
@@ -60,7 +60,7 @@ El piloto de 24 no sirve para afinar la definición: se diseñó para tipos de c
 
 ## 5. Próximos pasos
 
-1. Discutir la propuesta de replanteamiento y cerrar los puntos B-D de la definición (el A ya está cerrado).
+1. Discutir la propuesta de replanteamiento y cerrar los puntos C y D de la definición (A y B ya están cerrados).
 2. Anotar los tres, por separado, los 30 factores con el borrador.
 3. Medir el acuerdo en `loss_label`, discutir desacuerdos, ajustar la definición una sola vez y congelarla como v1.
 4. Hacer commit y PR de todo, con nota de sesión en `docs/context/sessions/` y actualización de `decisions.md` cuando el grupo decida.

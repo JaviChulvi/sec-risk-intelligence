@@ -1,6 +1,6 @@
 # Definición de pérdida de información entre 10-K consecutivos
 
-**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (punto A cerrado) · No congelado**
+**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (puntos A y B cerrados) · No congelado**
 
 ## 1. Propósito
 
@@ -30,7 +30,7 @@ Un elemento informativo es un dato que un lector puede usar para valorar el ries
 | Consecuencia | Qué daño concreto podría producirse | "suspension or revocation of business licenses" |
 | Mitigación | Medidas que la empresa dice tener o no tener | "business continuity and disaster recovery planning" |
 
-**No son elementos informativos:** conectores y fórmulas ("For example,", "among others"), reordenaciones, sinónimos sin cambio de alcance ("impact" por "affect"), repeticiones de algo que sigue dicho en otra frase, y fórmulas legales genéricas ("could harm our business, financial condition and results of operations").
+**No son elementos informativos:** conectores y fórmulas ("For example,", "among others"), reordenaciones, sinónimos sin cambio de alcance ("impact" por "affect"), repeticiones de algo que sigue dicho en otra frase, calificativos sin contenido de riesgo ("diverse", "sustainable"; punto B) y fórmulas legales genéricas ("could harm our business, financial condition and results of operations").
 
 ## 4. Etiquetas
 
@@ -75,7 +75,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 | `#10` GOOGL | Obligaciones de la EU AI Act pasan de futuras a vigentes | `none` / `temporal_update` para ese cambio; el resto de frases eliminadas del factor está pendiente de revisar |
 | `#4` NVDA | Desaparece "Taiwan and China, which comprise a significant portion of our revenue"; en 2026 solo quedan tensiones geopolíticas en esas regiones, sin el peso en ingresos | candidato `partial` / `exposure` (pendiente de confirmar que no está en otro factor con otra redacción) |
 | `#17` GOOGL | Desaparece el factor general de volatilidad bursátil; en 2025 solo queda una mención dentro del factor de recompras y dividendos | candidato `partial` o `total` / `causal_channel` (según qué causas sobrevivan) |
-| `#22` NVDA | Se elimina "and diverse" al describir la plantilla buscada | caso abierto (punto B de la sección 8) |
+| `#22` NVDA | Se elimina "and diverse" al describir la plantilla buscada | `none` / `rewritten` (punto B) |
 
 >! **Limitación** El piloto se diseñó para tipos de cambio, no para pérdidas: casi todos sus cambios son adiciones y solo hay 2-3 candidatos reales de pérdida. No basta para afinar esta definición (ver sección 9).
 
@@ -83,7 +83,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 **A. Ámbito de búsqueda. Cerrado (19/12/2026): `Item 1A` + `Item 1C`.** No se busca en el resto del 10-K: sería inviable anotar a mano y el TFM trata la divulgación de riesgos. Consecuencia que debe figurar en las limitaciones: un riesgo materializado que pasa a `Legal Proceedings`, o contenido trasladado al MD&A, cuenta como pérdida en `1A`.
 
-**B. Calificativos sin contenido de riesgo.** ¿Es pérdida quitar "diverse" o "sustainable"? Recomendación: no, salvo que el calificativo defina la exposición (por ejemplo, "renewable energy suppliers"). Así se evita que la etiqueta mida cambios de estilo corporativo.
+**B. Calificativos sin contenido de riesgo. Cerrado (19/12/2026): no es pérdida.** Quitar calificativos como "diverse" o "sustainable" no se anota como pérdida, para que la etiqueta no mida cambios de estilo corporativo. Si la eliminación parece relevante, se comenta en `notes`.
 
 **C. Atenuación de la modalidad.** ¿Es pérdida pasar de "will" a "may" sin perder ningún hecho? Recomendación: no como pérdida, sino registrarlo en `notes`. Pasar de "we have experienced" a "we may experience" sí es pérdida (`occurred_fact`).
 
@@ -91,7 +91,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 ## 9. Cómo cerrar la definición
 
-1. Discutir y cerrar los puntos B-D (el A ya está cerrado).
+1. Discutir y cerrar los puntos C y D (A y B ya están cerrados).
 2. Construir un **conjunto de desarrollo de 20-30 factores de `train`** con más probabilidad de pérdida: factores `removed`, factores con contracción del cuerpo superior al 20 % y factores en los que desaparecen cifras o entidades nombradas. Añadir unos 10 factores sin cambios aparentes como control.
 3. Anotarlo los tres por separado con este borrador, medir el acuerdo en `loss_label` y discutir los desacuerdos.
 4. Ajustar la redacción **una sola vez**, congelar como v1 (fecha y commit) y excluir esos factores de la evaluación.
