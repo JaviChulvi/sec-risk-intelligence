@@ -17,6 +17,7 @@ Registro corto de decisiones ya tomadas. No revertir sin acuerdo del grupo.
 | 2026-12-19 / `#32` | **Pérdida de información:** atenuar la modalidad ("will" a "may") sin perder ningún hecho **no es pérdida**. Pasar de "we have experienced" a "we may experience" sí lo es (`occurred_fact`). | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§3, §8) |
 | 2026-12-19 / `#32` | **Pérdida de información:** **sin escala de importancia** en v1; la etiqueta es `none` / `partial` / `total` con sus tipos. | `reports/definicion_perdida_informacion_borrador_2026-12-18.md` (§4, §8) |
 | 2026-12-19 / `#32` | **Se reabre el split por empresa** para el dataset ampliado (más empresas y sectores). Mientras no se defina el nuevo, se mantiene la asignación actual y `config/eodhd_dataset_split.json` no se modifica. La regla de no afinar nada mirando `test` sigue en vigor. | `reports/replanteamiento_feedback_tutor_2026-12-18.md` (§3) |
+| 2026-12-19 / `#32` | **Noticias aparcadas.** No se invierte más esfuerzo en el dataset de noticias ni en el contraste 10-K ↔ noticias; lo hecho (EODHD vs. FNSPID, calibración de 40 noticias, filtro léxico) pasa a anexo o trabajo futuro. Tampoco se usarán casos ilustrativos elegidos a mano. | `reports/replanteamiento_feedback_tutor_2026-12-18.md` (§5) |
 
 ## Pendientes de decisión en grupo
 
