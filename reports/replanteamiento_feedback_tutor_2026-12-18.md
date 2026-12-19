@@ -38,7 +38,7 @@ Propuesta:
 - **30-40 empresas del S&P 500 de 4-5 sectores**, solo **ejercicios 2019 en adelante**, cuyos HTML son más homogéneos (Inline XBRL, reforma de 2020). Resultado aproximado: 6 transiciones por empresa, unos 200-250 pares.
 - **Mantener las 7 empresas actuales**, sin seguir recuperando años antiguos.
 - **Los pares que no pasen el control de calidad se descartan** y se documenta el posible sesgo de selección; no se adapta el segmentador a cada formato nuevo.
-- **Reabrir el split por empresa (decidido por el grupo el 19/12/2026):** hoy el test son solo META y TSLA. Proponemos estratificar por sector y valorar reservar un sector completo para test. AAPL, MSFT, GOOGL y NVDA deberían quedarse en `train`, porque ya se han leído en el piloto y en el conjunto de desarrollo. El diseño concreto sigue pendiente.
+- **Reabrir el split por empresa (decidido por el grupo el 19/12/2026):** hoy el test son solo META y TSLA. Proponemos estratificar por sector y valorar reservar un sector completo para test. AAPL, MSFT, GOOGL y NVDA se quedan en `train` (decidido el 19/12/2026), porque ya se han leído en el piloto y en el conjunto de desarrollo. El resto del diseño sigue pendiente.
 - **Título del TFM:** "Riesgos en las siete magníficas" dejaría de describir el trabajo; conviene confirmarlo con el tutor.
 
 ## 4. Preanotación con LLM: protocolo
