@@ -18,7 +18,7 @@ Fecha: 2026-12-19 | Autor: Higinio | Rama/PR: `feat/perdida-informacion-definici
 - Ámbito de búsqueda `Item 1A` + `Item 1C` aprobado por el grupo y registrado en `docs/context/decisions.md`. Split y noticias siguen pendientes.
 
 ## Siguiente paso
-1. Cerrar en grupo los puntos C y D del borrador (sección 8). A (ámbito `Item 1A` + `Item 1C`) y B (calificativos sin contenido de riesgo no son pérdida) ya están decididos.
+1. Cerrar en grupo los puntos C y D del borrador (sección 8). A (ámbito `Item 1A` + `Item 1C`) y B (calificativos sin contenido de riesgo no son pérdida, salvo los que delimitan la exposición) ya están decididos.
 2. Anotar los tres el conjunto de desarrollo por separado; medir acuerdo en `loss_label`.
 3. Ajustar una vez y congelar la definición v1.
 

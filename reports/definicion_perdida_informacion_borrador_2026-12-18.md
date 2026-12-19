@@ -30,7 +30,7 @@ Un elemento informativo es un dato que un lector puede usar para valorar el ries
 | Consecuencia | Qué daño concreto podría producirse | "suspension or revocation of business licenses" |
 | Mitigación | Medidas que la empresa dice tener o no tener | "business continuity and disaster recovery planning" |
 
-**No son elementos informativos:** conectores y fórmulas ("For example,", "among others"), reordenaciones, sinónimos sin cambio de alcance ("impact" por "affect"), repeticiones de algo que sigue dicho en otra frase, calificativos sin contenido de riesgo ("diverse", "sustainable"; punto B) y fórmulas legales genéricas ("could harm our business, financial condition and results of operations").
+**No son elementos informativos:** conectores y fórmulas ("For example,", "among others"), reordenaciones, sinónimos sin cambio de alcance ("impact" por "affect"), repeticiones de algo que sigue dicho en otra frase, calificativos sin contenido de riesgo ("diverse", "sustainable"; punto B, salvo que delimiten la exposición) y fórmulas legales genéricas ("could harm our business, financial condition and results of operations").
 
 ## 4. Etiquetas
 
@@ -83,7 +83,7 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 **A. Ámbito de búsqueda. Cerrado (19/12/2026): `Item 1A` + `Item 1C`.** No se busca en el resto del 10-K: sería inviable anotar a mano y el TFM trata la divulgación de riesgos. Consecuencia que debe figurar en las limitaciones: un riesgo materializado que pasa a `Legal Proceedings`, o contenido trasladado al MD&A, cuenta como pérdida en `1A`.
 
-**B. Calificativos sin contenido de riesgo. Cerrado (19/12/2026): no es pérdida.** Quitar calificativos como "diverse" o "sustainable" no se anota como pérdida, para que la etiqueta no mida cambios de estilo corporativo. Si la eliminación parece relevante, se comenta en `notes`.
+**B. Calificativos sin contenido de riesgo. Cerrado (19/12/2026): no es pérdida.** Quitar calificativos como "diverse" o "sustainable" no se anota como pérdida, para que la etiqueta no mida cambios de estilo corporativo. Si la eliminación parece relevante, se comenta en `notes`. **Excepción:** si el calificativo delimita la exposición (por ejemplo, "renewable" en "renewable energy suppliers", que dice de qué proveedores se depende), se evalúa como elemento de exposición: si desaparece, es pérdida `partial` de tipo `exposure` o `generalization`.
 
 **C. Atenuación de la modalidad.** ¿Es pérdida pasar de "will" a "may" sin perder ningún hecho? Recomendación: no como pérdida, sino registrarlo en `notes`. Pasar de "we have experienced" a "we may experience" sí es pérdida (`occurred_fact`).
 
