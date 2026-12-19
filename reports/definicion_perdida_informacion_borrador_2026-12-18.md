@@ -1,6 +1,6 @@
 # Definición de pérdida de información entre 10-K consecutivos
 
-**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (puntos A y B cerrados) · No congelado**
+**Borrador v0 para discusión del equipo · 18 de diciembre de 2026 · Actualizado el 19 de diciembre (puntos A, B y C cerrados) · No congelado**
 
 ## 1. Propósito
 
@@ -85,13 +85,13 @@ Estos casos salen del piloto de 24 transiciones (`train`). Su etiqueta aquí es 
 
 **B. Calificativos sin contenido de riesgo. Cerrado (19/12/2026): no es pérdida.** Quitar calificativos como "diverse" o "sustainable" no se anota como pérdida, para que la etiqueta no mida cambios de estilo corporativo. Si la eliminación parece relevante, se comenta en `notes`. **Excepción:** si el calificativo delimita la exposición (por ejemplo, "renewable" en "renewable energy suppliers", que dice de qué proveedores se depende), se evalúa como elemento de exposición: si desaparece, es pérdida `partial` de tipo `exposure` o `generalization`.
 
-**C. Atenuación de la modalidad.** ¿Es pérdida pasar de "will" a "may" sin perder ningún hecho? Recomendación: no como pérdida, sino registrarlo en `notes`. Pasar de "we have experienced" a "we may experience" sí es pérdida (`occurred_fact`).
+**C. Atenuación de la modalidad. Cerrado (19/12/2026): no es pérdida.** Pasar de "will" a "may" (u otra atenuación de certeza) sin perder ningún hecho no se anota como pérdida; se comenta en `notes`. **No confundir con la pérdida de un hecho ocurrido:** pasar de "we have experienced" a "we may experience" sí es pérdida (`occurred_fact`), porque desaparece un elemento informativo de la sección 3, no solo la modalidad.
 
 **D. Materialidad.** ¿Hace falta una escala de importancia de la pérdida? Recomendación: no en v1. La lista cerrada de tipos de elemento ya actúa como umbral y una escala subjetiva bajaría el acuerdo entre anotadores, como pasó con `incremental` y `substantive`.
 
 ## 9. Cómo cerrar la definición
 
-1. Discutir y cerrar los puntos C y D (A y B ya están cerrados).
+1. Discutir y cerrar el punto D (A, B y C ya están cerrados).
 2. Construir un **conjunto de desarrollo de 20-30 factores de `train`** con más probabilidad de pérdida: factores `removed`, factores con contracción del cuerpo superior al 20 % y factores en los que desaparecen cifras o entidades nombradas. Añadir unos 10 factores sin cambios aparentes como control.
 3. Anotarlo los tres por separado con este borrador, medir el acuerdo en `loss_label` y discutir los desacuerdos.
 4. Ajustar la redacción **una sola vez**, congelar como v1 (fecha y commit) y excluir esos factores de la evaluación.
