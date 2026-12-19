@@ -1,11 +1,12 @@
 # Track: Piloto de Anotación 10-K y Guía v2
 
-Actualizado: 2026-12-19 | Último PR: `#22` (`25a9150`)
+Actualizado: 2026-12-19 | Últimos PRs: `#32`, vista `/losses`
 
-## Propuesta en discusión (feedback del tutor, 2026-12-19)
-- Etiqueta principal propuesta: **pérdida de información** (borrador v0, no congelado): `reports/definicion_perdida_informacion_borrador_2026-12-18.md`.
-- Conjunto de desarrollo de 30 factores `train` para afinarla: `risk-transition-calibration/information-loss-dev-v0/` (generador: `src/features/information_loss_dev_set.py`).
-- Pendiente de acuerdo del grupo; si se aprueba, la adjudicación de tipos de cambio de abajo pasa a segundo plano. Contexto: `docs/context/sessions/2026-12-19-higinio-perdida-informacion.md`.
+## Pérdida de información (etiqueta principal desde 2026-12-19)
+- Definición v0 con los puntos A-D cerrados (ver `docs/context/decisions.md`): `reports/definicion_perdida_informacion_borrador_2026-12-18.md`.
+- Conjunto de desarrollo de 30 factores `train`: `risk-transition-calibration/information-loss-dev-v0/` (generador: `src/features/information_loss_dev_set.py`).
+- Se anota en la app local, vista `/losses` (`python3 news-calibration/server.py`); reglas en `src/features/information_loss_schema.py`.
+- Siguiente paso: anotar los tres por separado, medir acuerdo en `loss_label`, ajustar una vez y congelar v1. La adjudicación de tipos de cambio de abajo pasa a segundo plano.
 
 ## Estado actual (bloqueante principal)
 Muestra piloto v2 de **24 transiciones** (solo `train`: AAPL, MSFT, GOOGL, NVDA) en `risk-transition-calibration/v2/`:

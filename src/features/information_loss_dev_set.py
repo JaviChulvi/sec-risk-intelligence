@@ -35,6 +35,10 @@ from src.features.annual_risk_transition_calibration import (
     AnnualRiskTransitionCalibrationSampler,
     CalibrationTransitionSource,
 )
+from src.features.information_loss_schema import (
+    LOSS_ANNOTATION_FIELDS,
+    LOSS_EDITABLE_FIELDS,
+)
 from src.features.annual_risk_transition_validation import (
     LoadedAnnualRiskSnapshot,
     LocalAnnualFilingInput,
@@ -60,51 +64,6 @@ DEFAULT_STRATUM_TARGETS = {
 }
 CONTRACTION_THRESHOLD = -0.20
 MIN_DROPPED_SPECIFICS = 3
-
-LOSS_ANNOTATION_FIELDS = (
-    "review_order",
-    "transition_id",
-    "split_stage",
-    "company",
-    "ticker",
-    "prior_report_date",
-    "current_report_date",
-    "prior_accession_number",
-    "current_accession_number",
-    "comparison_scope",
-    "prior_factor_order",
-    "prior_category",
-    "prior_heading",
-    "prior_body",
-    "current_factor_order",
-    "current_category",
-    "current_heading",
-    "current_body",
-    "current_item_1a_file",
-    "prior_document",
-    "current_document",
-    "review_status",
-    "loss_label",
-    "loss_types",
-    "not_loss_reason",
-    "evidence_prior",
-    "evidence_current",
-    "confidence",
-    "reviewer",
-    "notes",
-)
-LOSS_EDITABLE_FIELDS = (
-    "review_status",
-    "loss_label",
-    "loss_types",
-    "not_loss_reason",
-    "evidence_prior",
-    "evidence_current",
-    "confidence",
-    "reviewer",
-    "notes",
-)
-
 
 class SpecificTokenExtractor:
     """Figures and capitalised words a reader could use to locate a risk exposure."""

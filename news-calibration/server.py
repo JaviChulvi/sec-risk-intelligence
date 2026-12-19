@@ -28,9 +28,16 @@ from src.features.annual_risk_transition_calibration import (  # noqa: E402
     ANNOTATION_EDITABLE_FIELDS,
     ANNOTATION_FIELDS,
 )
+from src.features.information_loss_schema import (  # noqa: E402
+    LOSS_ANNOTATION_FIELDS,
+    LOSS_COMPARISON_SCOPES,
+    LOSS_EDITABLE_FIELDS,
+    loss_annotation_error,
+)
 
 DATA = ASSETS
 TRANSITION_DATA = PROJECT_ROOT / "risk-transition-calibration" / "v2"
+LOSS_DATA = PROJECT_ROOT / "risk-transition-calibration" / "information-loss-dev-v0"
 REVIEWERS = ("Javi", "Hugo", "Higinio")
 READER_HOSTS = {"finance.yahoo.com", "uk.finance.yahoo.com"}
 
@@ -234,6 +241,57 @@ def reader_page(row: dict) -> bytes:
             f"{body}<small>Texto público disponible en origen · Puede ser parcial</small>"
             f"<p><a href='{escape(row['link'], quote=True)}' target='_blank' rel='noopener noreferrer'>Abrir original ↗</a></p></html>").encode()
 
+class LossAnnotationSchema(CsvAnnotationSchema):
+    """Information-loss label of one prior-year factor (definition v0, points A-D closed)."""
+
+    editable_fields = LOSS_EDITABLE_FIELDS
+    required_fields = frozenset(LOSS_ANNOTATION_FIELDS)
+    empty_sample_error = "El CSV no contiene factores."
+    duplicate_identity_error = "Hay factores duplicados o sin identificador."
+    row_count_error = "La anotación debe conservar todos los factores de la muestra."
+    immutable_error = "No se pueden cambiar los datos originales de los factores."
+
+    def identity(self, row: dict[str, str]) -> tuple[str, ...]:
+        return (row["transition_id"],)
+
+    def validate_base_row(self, row: dict[str, str]) -> None:
+        answered = any(
+            row[field]
+            for field in self.editable_fields
+            if field not in {"review_status", "reviewer"}
+        )
+        if row["review_status"] != "pending" or answered:
+            raise ValueError(
+                "La muestra compartida debe estar pendiente y sin respuestas. "
+                "Conserva las anotaciones en el CSV de cada revisor."
+            )
+        if row["comparison_scope"] not in LOSS_COMPARISON_SCOPES:
+            raise ValueError("Cada fila debe partir de un factor del 10-K anterior.")
+
+    def validate_reviewed_row(self, row: dict[str, str]) -> None:
+        error = loss_annotation_error(row)
+        if error:
+            raise ValueError(error)
+
+
+def loss_current_item_1a(row: dict[str, str], data_root: Path) -> dict:
+    """Full Item 1A (and Item 1C) of year t, looked up by file name in the sample folder.
+
+    Only the name of ``current_item_1a_file`` is used, so a copied sample folder
+    (``--loss-data-dir``) works and no path can leave ``<data_root>/current_item_1a``.
+    """
+    reference = Path(row["current_item_1a_file"])
+    folder = (Path(data_root) / "current_item_1a").resolve()
+    path = (folder / reference.name).resolve()
+    if (
+        reference.parent.name != "current_item_1a"
+        or path.suffix.lower() != ".md"
+        or path.parent != folder
+        or not path.is_file()
+    ):
+        raise ValueError("El Item 1A no pertenece a la muestra de pérdida de información.")
+    return {"path": row["current_item_1a_file"], "markdown": path.read_text(encoding="utf-8")}
+
 
 def transition_factor_index(row: dict[str, str]) -> dict:
     allowed_root = (
@@ -250,6 +308,8 @@ def transition_factor_index(row: dict[str, str]) -> dict:
 
 class Handler(BaseHTTPRequestHandler):
     def calibration_api(self, path: str):
+        if path.startswith("/api/losses/"):
+            return self.server.loss_repository, path.removeprefix("/api/losses")
         if path.startswith("/api/transitions/"):
             return self.server.transition_repository, path.removeprefix(
                 "/api/transitions"
@@ -308,6 +368,13 @@ class Handler(BaseHTTPRequestHandler):
                 if not 0 <= index < len(rows):
                     raise ValueError("Transición no disponible.")
                 self.json(200, transition_factor_index(rows[index]))
+            elif endpoint == "/current-item-1a" and repository is self.server.loss_repository:
+                query = parse_qs(route.query)
+                _, _, rows = repository.read_sample(query.get("name", [""])[0])
+                index = int(query.get("index", ["-1"])[0])
+                if not 0 <= index < len(rows):
+                    raise ValueError("Factor no disponible.")
+                self.json(200, loss_current_item_1a(rows[index], repository.root))
             elif route.path == "/article":
                 query = parse_qs(route.query)
                 _, _, rows = self.server.news_repository.read_sample(
@@ -325,12 +392,17 @@ class Handler(BaseHTTPRequestHandler):
                 "/transitions",
                 "/transitions.html",
                 "/transitions.js",
+                "/losses",
+                "/losses.html",
+                "/losses.js",
+                "/review-page.js",
+                "/factor-cards.js",
                 "/style.css",
             }:
                 if route.path == "/":
                     asset = ASSETS / "index.html"
-                elif route.path == "/transitions":
-                    asset = ASSETS / "transitions.html"
+                elif route.path in {"/transitions", "/losses"}:
+                    asset = ASSETS / (route.path[1:] + ".html")
                 else:
                     asset = ASSETS / route.path[1:]
                 mime = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}[asset.suffix]
@@ -396,6 +468,7 @@ if __name__ == "__main__":
         type=Path,
         default=TRANSITION_DATA,
     )
+    parser.add_argument("--loss-data-dir", type=Path, default=LOSS_DATA)
     args = parser.parse_args()
     root = args.data_dir.resolve()
     news_repository = CsvAnnotationRepository(
@@ -409,15 +482,24 @@ if __name__ == "__main__":
         reviewers=REVIEWERS,
         flat_layout=True,
     )
+    loss_repository = CsvAnnotationRepository(
+        root=args.loss_data_dir.resolve(),
+        schema=LossAnnotationSchema(),
+        reviewers=REVIEWERS,
+        flat_layout=True,
+    )
     news_repository.ensure_directories()
     transition_repository.ensure_directories()
+    loss_repository.ensure_directories()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.news_repository = news_repository
     server.transition_repository = transition_repository
+    server.loss_repository = loss_repository
     server.annotation_lock = Lock()
     print(
         f"Calibración local: http://127.0.0.1:{args.port}/ "
-        f"· transiciones: http://127.0.0.1:{args.port}/transitions",
+        f"· transiciones: http://127.0.0.1:{args.port}/transitions "
+        f"· pérdida de información: http://127.0.0.1:{args.port}/losses",
         flush=True,
     )
     try:

@@ -6,8 +6,9 @@ Desde la raíz del repositorio (Python 3.10 o posterior, sin dependencias adicio
 python3 news-calibration/server.py
 ```
 
-Abre `http://127.0.0.1:8765/` para noticias o
-`http://127.0.0.1:8765/transitions` para las transiciones 10-K. Ambas vistas
+Abre `http://127.0.0.1:8765/` para noticias,
+`http://127.0.0.1:8765/transitions` para las transiciones 10-K o
+`http://127.0.0.1:8765/losses` para la pérdida de información. Las vistas
 comparten sesión, persistencia y control de revisiones, pero mantienen formularios
 y validaciones independientes.
 
@@ -91,3 +92,24 @@ La muestra base y las copias de Javi, Hugo e Higinio conservan sus nombres actua
 la aplicación distingue la base de las copias por revisor sin mover ni duplicar
 archivos. Para usar otra versión, arranca el servidor con
 `--transition-data-dir RUTA`.
+
+## Pérdida de información (`/losses`)
+
+Anota, para cada factor del 10-K anterior (*t-1*), si el 10-K del año *t* conserva
+su información, según `reports/definicion_perdida_informacion_borrador_2026-12-18.md`
+(puntos A-D cerrados). Lee por defecto `risk-transition-calibration/information-loss-dev-v0/`
+(muestra base y copias de Javi, Hugo e Higinio); para otra carpeta usa `--loss-data-dir RUTA`.
+
+- Muestra el factor de *t-1* y el que propone el emparejador léxico en *t*, con el
+  resaltado de diferencias, y un panel con el `Item 1A` completo de *t* (y el `Item 1C`
+  desde 2023) con buscador. El panel lee `current_item_1a/<fichero>.md` dentro de la
+  carpeta de datos; no sirve ficheros de fuera.
+- Campos: `loss_label` (`none`, `partial`, `total`), `loss_types` (varios, separados
+  por `|`), `not_loss_reason` (solo con `none`), `evidence_prior`, `evidence_current`,
+  `confidence` y `notes` (opcional).
+- Al guardar se aplican las reglas de `src/features/information_loss_schema.py`: una
+  pérdida exige tipos y evidencia de ambos años; un motivo de no pérdida exige evidencia
+  del año *t*.
+- `review-page.js` (sesión, navegación y guardado) y `factor-cards.js` (tarjetas de
+  factores con diff) son compartidos con `/transitions`. Por ahora la vista solo existe
+  en local; la app en AWS sirve los dos módulos porque los usa `/transitions`.
