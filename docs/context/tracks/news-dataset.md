@@ -1,6 +1,8 @@
 # Track: Noticias EODHD y Calibración
 
-Actualizado: 2026-12-13 | Últimos PRs: `#8`, `#13`, `#14`, `#15`
+Actualizado: 2026-12-19 | Últimos PRs: `#8`, `#13`, `#14`, `#15`, `#32`
+
+> **Frente aparcado (2026-12-19, `#32`).** El grupo decidió no seguir con las noticias: no hay episodios suficientes para un contraste fiable. Lo hecho pasa a anexo o trabajo futuro. No abrir trabajo nuevo aquí sin una decisión del grupo (ver `docs/context/decisions.md`).
 
 ## Estado actual
 - **Fuente elegida:** EODHD (descartado FNSPID tras comparativa de cobertura).
@@ -11,11 +13,10 @@ Actualizado: 2026-12-13 | Últimos PRs: `#8`, `#13`, `#14`, `#15`
 - **Estado del filtro (`config/eodhd_dataset_split.json`):** `filter_freeze: pending` (afinar y congelar en `train` antes de abrir `validation` y `test`; ventana reservada `2026-01-01` a `2026-09-30`).
 
 ## Papel en el TFM
-Las noticias posteriores se usan como **contraste exploratorio** frente a las alertas de pérdida de información documental entre 10-K, **nunca** para construir la etiqueta documental del 10-K.
+Anexo o trabajo futuro. Antes de aparcarse, el papel previsto era un **contraste exploratorio** frente a las alertas de pérdida de información entre 10-K, **nunca** para construir la etiqueta documental.
 
 ## Próximos pasos
-1. Congelar el filtro de dos familias en `train` y actualizar `filter_freeze` en `config/eodhd_dataset_split.json`.
-2. Cuando las transiciones 10-K tengan definida la etiqueta de pérdida de información, diseñar el contraste exploratorio 10-K ↔ noticias en `cybersecurity` y `critical_suppliers`.
+- Ninguno activo. Solo resumir lo hecho para el anexo de la memoria (comparativa de fuentes, calibración de 40 noticias y filtro léxico). El filtro queda como está (`filter_freeze: pending`).
 
 ## Archivos clave
 - `config/eodhd_dataset_split.json`, `config/eodhd_reference_filter.json`

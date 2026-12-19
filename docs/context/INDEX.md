@@ -10,7 +10,7 @@ Lee **solo** el `track` relevante para tu tarea (no cargues todos a la vez).
 | Piloto de 24 transiciones, Guía v2 o acuerdo entre anotadores | `docs/context/tracks/annotation-pilot.md` |
 | App AWS (`cloud/`), S3, `admin.py`, lotes o cola de anotación | `docs/context/tracks/cloud-pipeline.md` |
 | Línea base, modelos ML/LLM/híbridos o evaluador (`src/evals/`) | `docs/context/tracks/modeling-evals.md` |
-| Noticias EODHD, filtros léxicos o calibración de 40 noticias | `docs/context/tracks/news-dataset.md` |
+| Noticias EODHD, filtros léxicos o calibración de 40 noticias (**aparcado**, solo anexo) | `docs/context/tracks/news-dataset.md` |
 | Decisiones ya cerradas por el equipo (no reabrir sin motivo) | `docs/context/decisions.md` |
 
 ## Notas de sesión (`sessions/`)
