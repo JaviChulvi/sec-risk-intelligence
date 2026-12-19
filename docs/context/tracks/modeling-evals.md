@@ -8,7 +8,7 @@ Actualizado: 2026-12-13
 - **Hueco principal del TFM:** aún no existe el evaluador común de transiciones ni métricas comparativas (reglas vs. ML vs. LLM vs. híbrido) sobre un dataset anotado.
 
 ## Reglas metodológicas estrictas
-- **Splits fijos:** `train` (AAPL, MSFT, GOOGL, NVDA), `validation` (AMZN), `test` (META, TSLA).
+- **Splits por empresa:** `train` (AAPL, MSFT, GOOGL, NVDA), `validation` (AMZN), `test` (META, TSLA). **Reabierto el 2026-12-19 (`#32`)** para el dataset ampliado; esta asignación sigue vigente hasta definir la nueva (ver `docs/context/decisions.md`).
 - **Cero fuga de test:** prompts, umbrales y hiperparámetros se ajustan solo en `train` y se eligen en `validation`.
 - **Arquitectura objetivo probable:** sistema **híbrido** (emparejador léxico propone top-*k* candidatos por factor → LLM/ML elige contraparte y clasifica el cambio). Comparar todos contra todos con un LLM supondría ~80.000 llamadas en los 127 pares.
 
