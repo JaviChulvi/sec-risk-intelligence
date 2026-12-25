@@ -3,7 +3,7 @@
 **Status:** Phases 0–4 executed end-to-end (`12.39` CCUs spent across 3 Colab GPU notebooks; `0` active VMs; zero `validation`/`test` data touched; Phase 5 `D5`/`D6` strictly gated)  
 **Quick Spanish Guide:** [**`RESUMEN_ES.md`**](RESUMEN_ES.md) *(start here for a 5-minute executive overview for the team)*  
 **Branch:** `JaviChulvi/study-dense-retrieval` (branched from `origin/main` @ `043337c`)  
-**Track:** [`docs/context/tracks/modeling-evals.md`](../../context/tracks/modeling-evals.md) & [`docs/context/tracks/segmentation-corpus.md`](../../context/tracks/segmentation-corpus.md)  
+**Track:** [`docs/context/tracks/modeling-evals.md`](../../docs/context/tracks/modeling-evals.md) & [`docs/context/tracks/segmentation-corpus.md`](../../docs/context/tracks/segmentation-corpus.md)  
 **Companion Study:** Study 2 — Open-Weight LLM Benchmarks on Colab GPUs (tracked in separate PR/branch)
 
 ---

@@ -69,7 +69,7 @@ Study 1 tested whether neural dense, learned-sparse, multi-vector, and cross-enc
 
 ### 3.1 Corpus Scale Across 13 Companies & 7 GICS Sectors (`DR-03`, `DR-05`, `DR-16`)
 
-Using dynamic CIK resolution via `SecCompanyClient.company_reference()` in sibling module [corpus_expansion.py](../../../src/features/corpus_expansion.py) (avoiding the hardcoded MAG7 `COMPANY_CIKS` dict and keeping `extraction_version = b80af62d6785` untouched), we assembled **85 consecutive-year 10-K filing pairs** (`2019–2026`) totaling **`2,315` extracted current-year risk factors** (`30,638` clean sentences) with strict quarantine of `AMZN`, `META`, and `TSLA`:
+Using dynamic CIK resolution via `SecCompanyClient.company_reference()` in sibling module [corpus_expansion.py](../../src/features/corpus_expansion.py) (avoiding the hardcoded MAG7 `COMPANY_CIKS` dict and keeping `extraction_version = b80af62d6785` untouched), we assembled **85 consecutive-year 10-K filing pairs** (`2019–2026`) totaling **`2,315` extracted current-year risk factors** (`30,638` clean sentences) with strict quarantine of `AMZN`, `META`, and `TSLA`:
 
 | Split / Issuer | GICS Sector | CIK | Loaded Filings | Current Factors | `>384w` (`~512` tok) | `>1,000w` Tail | Median / Max Words | Eligible `Item 1C` Extracted (Word Range) |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -92,11 +92,11 @@ Using dynamic CIK resolution via `SecCompanyClient.company_reference()` in sibli
 **Three Real-World Cross-Sector Findings (`DR-05`, `DR-16`):**
 1. **`XOM` Ticker Resolution Hazard (`DR-16`):** SEC's live `company_tickers.json` now maps `XOM` to a newly formed holding-company CIK `0002115436` (`ExxonMobil Holdings Corp`, 0 historical 10-Ks) rather than legacy CIK `0000034088`. Any S&P 500 expansion pipeline must track predecessor CIKs across corporate reorganizations.
 2. **`JPM` 24-Word `Item 1C` Cross-Reference (`DR-05`):** JPMorgan Chase's `Item 1C` is a 24-word pointer incorporating cybersecurity disclosures by reference from MD&A (`Item 7`), proving that `Item 1C` word count varies by **`61×`** (`24w` `JPM` to `1,466w` `V`) across sectors and short `Item 1C` sections are genuine filings rather than extraction failures.
-3. **Zero Pre-2023 `Item 1C` Crashes (`DR-05`):** Strict `report_date >= 2023-12-15` pre-gating in [item_1c_scope.py](../../../src/features/item_1c_scope.py) classified all `46` pre-cutoff filings (`15` MAG7 + `31` S&P 500) as `ineligible` without touching `edgar_crawler_adapter` and extracted **`39/39` (`100%`)** post-cutoff `Item 1C` sections cleanly.
+3. **Zero Pre-2023 `Item 1C` Crashes (`DR-05`):** Strict `report_date >= 2023-12-15` pre-gating in [item_1c_scope.py](../../src/features/item_1c_scope.py) classified all `46` pre-cutoff filings (`15` MAG7 + `31` S&P 500) as `ineligible` without touching `edgar_crawler_adapter` and extracted **`39/39` (`100%`)** post-cutoff `Item 1C` sections cleanly.
 
 ### 3.2 Preprocessing Audit (`DR-08`, `DR-09`) & Exact Tokenizer Truncation Audit (`DR-10`)
 
-- **Bullet-list repair (`DR-08`):** [retrieval_units.py](../../../src/features/retrieval_units.py) split **`881`** MAG7 and **`3,047`** S&P 500 semicolon-newline bullets while attaching their introductory `context_stem` and keeping immutable character offsets, reducing merged `>150`-word "sentences" by **`78.8%`** (`52 → 11` MAG7) and **`77.7%`** (`139 → 31` S&P 500).
+- **Bullet-list repair (`DR-08`):** [retrieval_units.py](../../src/features/retrieval_units.py) split **`881`** MAG7 and **`3,047`** S&P 500 semicolon-newline bullets while attaching their introductory `context_stem` and keeping immutable character offsets, reducing merged `>150`-word "sentences" by **`78.8%`** (`52 → 11` MAG7) and **`77.7%`** (`139 → 31` S&P 500).
 - **Running-footer masking (`DR-09`):** Masked **`86`** MAG7 and **`11`** S&P 500 non-bold running footers strictly in `indexed_text` while leaving `raw_text` untouched for verbatim citations.
 - **`pilot-24` PR `#28` reconciliation (`DR-03`):** Reconciled legacy transition `#13` (`art-31a98fb5480b18d05dc4`, MSFT 2026 factor `#12` split under `b80af62d6785`) back to MSFT 2025 prior factor `#11`, yielding `21` valid prior-factor queries (`D1`, excluding `2` `current_only` additions `#5` and `#6` plus `#24` duplicate/non-prior check).
 
@@ -152,7 +152,7 @@ All Phase 1 benchmarks ran deterministically on CPU via the classical retrieval 
 
 ## 5. Phase 2 — Neural Retrieval Screening (Colab GPU Notebook 1, `19` Arms, `3.92` CCUs)
 
-Executed cleanly on Colab `Tesla T4` (`14.6 GB`, `1.32 CCU/hr`) in [study1_01_dense_sparse_multivector_colab_output.ipynb](../../../notebooks/study1_01_dense_sparse_multivector_colab_output.ipynb) using global unique-text deduplication (`45,275 → 8,973` unique sentences = **`5.05×`** compute reduction) and native FP16 Tensor Cores (`4`-bit NF4 for `4B`/`7B`/`8B` models).
+Executed cleanly on Colab `Tesla T4` (`14.6 GB`, `1.32 CCU/hr`) in [01_dense_sparse_multivector_colab.ipynb](notebooks/01_dense_sparse_multivector_colab.ipynb) using global unique-text deduplication (`45,275 → 8,973` unique sentences = **`5.05×`** compute reduction) and native FP16 Tensor Cores (`4`-bit NF4 for `4B`/`7B`/`8B` models).
 
 > **Factual Model Universe Update (`DR-14`):** Live Hugging Face Hub inspection confirmed `FinanceMTEB/FinE5` is a weightless README stub (`cc-by-nc-nd-4.0`) pointing to a commercial API. To preserve an exact open-weight causal finance fine-tuning control, we paired **`BAAI/bge-base-en-v1.5` (`C9`)** against its direct financial fine-tune **`FinLang/finance-embeddings-investopedia` (`D1`)**.
 
@@ -205,7 +205,7 @@ Executed cleanly on Colab `Tesla T4` (`14.6 GB`, `1.32 CCU/hr`) in [study1_01_de
 
 ## 6. Phase 3 — Cross-Encoder Rerankers, Matched-Budget Hybrids (`G1`–`G6`), Exhaustive `F2`/`F3` & Packing (Colab GPU Notebook 2, `4.29` CCUs)
 
-Executed cleanly on Colab `Tesla T4` in [study1_02_rerankers_hybrids_exhaustive_colab_output.ipynb](../../../notebooks/study1_02_rerankers_hybrids_exhaustive_colab_output.ipynb). Note: `jinaai/jina-reranker-v2-base-multilingual` (CC-BY-NC-4.0 comparator) failed to load under Colab's `transformers 5.27.1` due to an upstream `trust_remote_code` `TypeError: attribute name must be string, not 'torch.dtype'`; all three Apache-2.0 open-weight rerankers (`BGE-Reranker-v2-m3`, `Qwen3-Reranker-0.6B`, `Qwen3-Reranker-4B`) completed 100% of queries.
+Executed cleanly on Colab `Tesla T4` in [02_rerankers_hybrids_exhaustive_colab.ipynb](notebooks/02_rerankers_hybrids_exhaustive_colab.ipynb). Note: `jinaai/jina-reranker-v2-base-multilingual` (CC-BY-NC-4.0 comparator) failed to load under Colab's `transformers 5.27.1` due to an upstream `trust_remote_code` `TypeError: attribute name must be string, not 'torch.dtype'`; all three Apache-2.0 open-weight rerankers (`BGE-Reranker-v2-m3`, `Qwen3-Reranker-0.6B`, `Qwen3-Reranker-4B`) completed 100% of queries.
 
 ### 6.1 Matched-Budget Fusion & Reranker Comparison (`DR-12` Equal Deduplicated Pool `k=40`)
 
@@ -246,7 +246,7 @@ Executed cleanly on Colab `Tesla T4` in [study1_02_rerankers_hybrids_exhaustive_
 
 We froze the entire verification stack (Definition v0 A–D prompt, JSON schema, greedy decoding `temperature=0.0`, prior factor presentation) and swapped **ONLY** the current-year evidence packet across 8 controlled conditions + `G5_plus_DR02_total_fallback` on **`D0 dev-v0` (`30` real items)** and **`D4_moves` (`20` controlled relocation/split/merge/1C probes)** using two independent frozen verifiers:
 1. **Frontier API verifier:** `deepseek-chat` (400 calls via `src/llm/deepseek.py` across the identical 8 packet conditions)
-2. **Open-weight local Colab GPU verifier:** `Qwen/Qwen2.5-7B-Instruct` 4-bit NF4 with exact `768`-token chunked KV-cache prefill up to `20,000` tokens ([study1_03_downstream_verifier_swap_colab_output.ipynb](../../../notebooks/study1_03_downstream_verifier_swap_colab_output.ipynb), `4.18` CCUs)
+2. **Open-weight local Colab GPU verifier:** `Qwen/Qwen2.5-7B-Instruct` 4-bit NF4 with exact `768`-token chunked KV-cache prefill up to `20,000` tokens ([03_downstream_verifier_swap_colab.ipynb](notebooks/03_downstream_verifier_swap_colab.ipynb), `4.18` CCUs)
 
 ### 7.1 Dual-Verifier End-to-End Swap Table
 
@@ -283,9 +283,9 @@ All GPU experiments ran on isolated Colab CLI state (`--config .agent/colab-stud
 |---|---|---|---:|---:|---:|---:|
 | Starting balance | — | Pre-Study 1 baseline | — | — | `0.00` | `3,272.72` |
 | **Phase 0 & Phase 1** | Local CPU | 85 pairs (13 issuers), 9 classical arms, 705-factor `D2` audit | ~12 min | `0.00/hr` | **`0.00`** | `3,272.72` |
-| **Notebook 1** (`study1_01_*`) | Colab `Tesla T4` (`14.6 GB`) | 10-model tokenizer audit (`2,315` factors), **19 neural arms**, granularity + MRL sweeps, warmed throughput | ~2h 58m | `1.32/hr` | **`3.92`** | `3,268.80` |
-| **Notebook 2** (`study1_02_*`) | Colab `Tesla T4` (`14.6 GB`) | `G1`–`G5`, 3 rerankers (`BGE-v2-m3`, `Qwen3-0.6B`, `Qwen3-4B`), `k=10/20/40`, exhaustive `F2`/`F3`, packing + polarity audits | ~3h 15m | `1.32/hr` | **`4.29`** | `3,264.51` |
-| **Notebook 3** (`study1_03_*`) | Colab `Tesla T4` (`14.6 GB`) | Frozen `Qwen/Qwen2.5-7B-Instruct` 4-bit across 8 conditions + `DR-02` fallback (`400` total generations incl. 20k-tok `A4`) | ~3h 10m | `1.32/hr` | **`4.18`** | `3,260.33` |
+| **Notebook 1** (`notebooks/01_*`) | Colab `Tesla T4` (`14.6 GB`) | 10-model tokenizer audit (`2,315` factors), **19 neural arms**, granularity + MRL sweeps, warmed throughput | ~2h 58m | `1.32/hr` | **`3.92`** | `3,268.80` |
+| **Notebook 2** (`notebooks/02_*`) | Colab `Tesla T4` (`14.6 GB`) | `G1`–`G5`, 3 rerankers (`BGE-v2-m3`, `Qwen3-0.6B`, `Qwen3-4B`), `k=10/20/40`, exhaustive `F2`/`F3`, packing + polarity audits | ~3h 15m | `1.32/hr` | **`4.29`** | `3,264.51` |
+| **Notebook 3** (`notebooks/03_*`) | Colab `Tesla T4` (`14.6 GB`) | Frozen `Qwen/Qwen2.5-7B-Instruct` 4-bit across 8 conditions + `DR-02` fallback (`400` total generations incl. 20k-tok `A4`) | ~3h 10m | `1.32/hr` | **`4.18`** | `3,260.33` |
 | **DeepSeek Swap** | API (`deepseek-chat`) | Identical 8 conditions + `DR-02` fallback (`400` calls, `256` cached prefix tok/call) | ~4 min | API | `0.00` CCU | `3,260.33` |
 | **TOTAL STUDY 1** | **Colab `s1-t4` (STOPPED)** | **3 Colab notebooks + local CPU + API verifier cross-check** | **~9h 23m GPU** | **`0.00/hr` now** | **`12.39` CCUs (`3.1%` of 400 cap)** | **`3,260.33` (`0` active VMs)** |
 

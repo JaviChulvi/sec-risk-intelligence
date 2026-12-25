@@ -48,6 +48,6 @@
    - Diseño y universo de modelos: [`01-option-discovery-and-model-universe.md`](01-option-discovery-and-model-universe.md) · [`02-experimental-design-and-eval-protocol.md`](02-experimental-design-and-eval-protocol.md)
    - Registro de riesgos y auditoría: [`03-issues-risks-and-tracker.md`](03-issues-risks-and-tracker.md)
    - Notebooks ejecutados en Colab (`12,39` CCUs totales):
-     - [`notebooks/study1_01_dense_sparse_multivector_colab_output.ipynb`](../../../notebooks/study1_01_dense_sparse_multivector_colab_output.ipynb)
-     - [`notebooks/study1_02_rerankers_hybrids_exhaustive_colab_output.ipynb`](../../../notebooks/study1_02_rerankers_hybrids_exhaustive_colab_output.ipynb)
-     - [`notebooks/study1_03_downstream_verifier_swap_colab_output.ipynb`](../../../notebooks/study1_03_downstream_verifier_swap_colab_output.ipynb)
+     - [`notebooks/01_dense_sparse_multivector_colab.ipynb`](notebooks/01_dense_sparse_multivector_colab.ipynb)
+     - [`notebooks/02_rerankers_hybrids_exhaustive_colab.ipynb`](notebooks/02_rerankers_hybrids_exhaustive_colab.ipynb)
+     - [`notebooks/03_downstream_verifier_swap_colab.ipynb`](notebooks/03_downstream_verifier_swap_colab.ipynb)

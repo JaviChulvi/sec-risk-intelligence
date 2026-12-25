@@ -92,7 +92,7 @@ Statuses: `OPEN` · `MITIGATING` · `BLOCKED (Gated)` · `CLOSED`
 - [x] Record exact incremental `EC@2,048`, `DR-11` bypass audit (`56.93%` safe removal, `0/20` on `p12`), `DR-13` length bias (`r=+0.4806`), and CPU runtime on `D0`–`D4`.
 
 ### Phase 2 — Neural Screening (Colab `Tesla T4`, `3.92` CCU — DONE)
-- [x] Run `BGE-M3` (dense + sparse + multi-vector), `Qwen3-Embedding-0.6B/4B/8B`, `Arctic-Embed-L-v2`, `ModernBERT-Embed-Large`, `E5`, `FinLang/investopedia` vs `bge-base-en-v1.5` (after verifying `FinE5` stub), `SEC-BERT`/`FinBERT`, `SPLADE`, `ColBERTv2` (`19` neural arms in `notebooks/study1_01_dense_sparse_multivector_colab_output.ipynb`, `DR-15`).
+- [x] Run `BGE-M3` (dense + sparse + multi-vector), `Qwen3-Embedding-0.6B/4B/8B`, `Arctic-Embed-L-v2`, `ModernBERT-Embed-Large`, `E5`, `FinLang/investopedia` vs `bge-base-en-v1.5` (after verifying `FinE5` stub), `SEC-BERT`/`FinBERT`, `SPLADE`, `ColBERTv2` (`19` neural arms in `studies/dense-retrieval/notebooks/01_dense_sparse_multivector_colab.ipynb`, `DR-15`).
 - [x] Measure unique recall vs `B5` (`+42.9` to `+53.6 pp` on real S&P 500 `Item 1C`), granularity ablations (`H2`), and MRL/scale curves (`H12`).
 
 ### Phase 3 — Cross-Encoders & Exhaustive Feasibility (Colab `Tesla T4`, `4.29` CCU — DONE)
