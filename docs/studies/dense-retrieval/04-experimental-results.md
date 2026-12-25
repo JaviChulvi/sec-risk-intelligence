@@ -116,7 +116,7 @@ Using dynamic CIK resolution via `SecCompanyClient.company_reference()` in sibli
 
 ## 4. Phase 1 — Classical Baseline Decomposition (Pure CPU, `0` Colab CCUs)
 
-All Phase 1 benchmarks ran deterministically on CPU via [study1_phase1.py](../../../src/evals/study1_phase1.py) with train-only IDF (`DR-04`) and strict separation between real benchmarks (`D0`, `D1`, `D3 MAG7 1C`, `D3 S&P 500 1C`) and synthetic counterfactuals (`D4`, `12` probes × `10` source factors = `120` queries).
+All Phase 1 benchmarks ran deterministically on CPU via the classical retrieval modules in `src/retrieval/` and `src/evals/retrieval_eval.py` with train-only IDF (`DR-04`) and strict separation between real benchmarks (`D0`, `D1`, `D3 MAG7 1C`, `D3 S&P 500 1C`) and synthetic counterfactuals (`D4`, `12` probes × `10` source factors = `120` queries).
 
 ### 4.1 Step-by-Step Classical Ablation Ladder (`EC@2,048`)
 
@@ -245,7 +245,7 @@ Executed cleanly on Colab `Tesla T4` in [study1_02_rerankers_hybrids_exhaustive_
 ## 7. Phase 4 — End-to-End Fixed-Verifier Swap Across Two Independent Verifiers (`H10`, `H11`, `DR-02`)
 
 We froze the entire verification stack (Definition v0 A–D prompt, JSON schema, greedy decoding `temperature=0.0`, prior factor presentation) and swapped **ONLY** the current-year evidence packet across 8 controlled conditions + `G5_plus_DR02_total_fallback` on **`D0 dev-v0` (`30` real items)** and **`D4_moves` (`20` controlled relocation/split/merge/1C probes)** using two independent frozen verifiers:
-1. **Frontier API verifier:** `deepseek-chat` ([study1_deepseek_swap.py](../../../src/evals/study1_deepseek_swap.py))
+1. **Frontier API verifier:** `deepseek-chat` (400 calls via `src/llm/deepseek.py` across the identical 8 packet conditions)
 2. **Open-weight local Colab GPU verifier:** `Qwen/Qwen2.5-7B-Instruct` 4-bit NF4 with exact `768`-token chunked KV-cache prefill up to `20,000` tokens ([study1_03_downstream_verifier_swap_colab_output.ipynb](../../../notebooks/study1_03_downstream_verifier_swap_colab_output.ipynb), `4.18` CCUs)
 
 ### 7.1 Dual-Verifier End-to-End Swap Table
